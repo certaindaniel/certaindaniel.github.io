@@ -15,7 +15,8 @@
 
     <p>ISBN Book Manager is a personal book collection and resale tracking tool. No accounts are
     required. Ads shown in the app are served by Google AdMob (see the Advertising section below);
-    the developer itself does not collect or sell your personal data.</p>
+    the developer does not sell your personal data. If you include personal information in feedback, or in the book
+    fields described under “Cloud Book Cache (iOS only)”, it may be sent to and stored by the developer.</p>
 
     <p>This policy covers the iOS and Android versions. Parts marked “iOS only” do not apply to
     Android. For the Android version, see <a href="#android">Android version</a> below; where it
@@ -35,7 +36,7 @@
 
     <h2>Your book data</h2>
     <p>Everything you catalog (title, author, publisher, buy and sell prices, reading progress,
-    tags) is stored by default in a database on your device only. The developer cannot read this
+    tags) is stored in a database on your device. The developer cannot read this
     database. On iOS, some book details are sent to the Cloud Book Cache, as described below. Deleting the
     app deletes its database from that device, but not copies in iCloud sync or device backups, or records
     in the Cloud Book Cache.</p>
@@ -44,13 +45,14 @@
     <p>If you unlock the full version and turn on iCloud Sync, your book data is stored via
     Apple CloudKit in <strong>your own iCloud account's private database</strong> so it can sync
     between your own devices. That data lives on Apple's infrastructure and counts against your
-    own iCloud storage. The developer <strong>cannot read</strong> your library. You can turn
+    own iCloud storage. The developer <strong>cannot read</strong> the data in your private iCloud database. You can turn
     sync off in the app at any time, or remove the app's data under iOS Settings → Apple Account
     → iCloud.</p>
 
     <h2>Book lookups</h2>
     <p>When you look up an ISBN, the app sends it to the lookup sources enabled in Settings (Google Books,
-    Open Library and the developer's Cloud Book Cache); if all are turned off, it uses all three. To find a
+    Open Library and the developer's Cloud Book Cache); if all are turned off, it uses all three.
+    On iOS, an ISBN lookup from a book's edit page can use all three sources even if some are turned off; this can also send the ISBN and app language to the Cloud Book Cache and register an ISBN that was not found. To find a
     cover or Lexile score, the app may also send the ISBN to Open Library or Kinokuniya, even if Open Library
     is turned off. A title search always sends the title and any author you enter to Google Books and Open
     Library. Cover images are downloaded from the servers that host them. These services can see your IP
@@ -58,12 +60,12 @@
 
     <h2>Cloud Book Cache (iOS only)</h2>
     <p>The developer runs this cache on Google Apps Script and Google Sheets so that users can share public
-    book details and look up more books. It is not used to collect personal information.</p>
+    book details and look up more books. It is meant for book details, not personal information. However, <strong>any personal information you enter in a book's title, author, publisher or description on iOS may be sent to the cache, stored there and shared with other users. Do not enter personal information in these fields.</strong></p>
     <ul>
       <li><strong>Lookups.</strong> When public sources find no usable record, or the record has no author or cover, the app sends the cache the ISBN and app language. The cache may look up the ISBN in Google Books; if the book is still not found, it registers the ISBN with the language, number of requests and request times. The app may check the cache again for ISBNs that were not found, at least 20 hours apart, for up to 30 days or 10 attempts, even if the cache is turned off. You can remove waiting ISBNs in Settings.</li>
-      <li><strong>Lookup results.</strong> If the cache is turned on and a lookup finds a book, the app may send its ISBN, title, author, publisher, cover URL, description and language to the cache, whether or not you save the book.</li>
-      <li><strong>Saving and editing.</strong> Current iOS versions also send these same fields when you save a new book or edit one, <strong>including your changes to them, even if the cache is turned off</strong>.</li>
-      <li><strong>Not sent to the cache.</strong> Prices, reading and borrowing records, tags and cover photos stored on your device. Cache records have no account, device identifier or contact fields.</li>
+      <li><strong>Lookup results.</strong> If the cache is turned on and a lookup finds a book, the app may send its ISBN, title, author, publisher, web cover URL, description and language to the cache, whether or not you save the book. <strong>If you scan or enter the ISBN of a book already in your library in the scanner, the app may send the saved details, including your changes to them.</strong> If you have entered a Google Books API key, looking up an ISBN from a book's edit page may also send the result, <strong>even if the cache is turned off</strong>.</li>
+      <li><strong>Saving and editing.</strong> iOS versions available as of November 29, 2026 may also send these same fields when you save a new book or edit one, <strong>including your changes to them, even if the cache is turned off</strong>. This can also happen when a recheck finds a book and adds it automatically.</li>
+      <li><strong>Not sent to the cache.</strong> Prices, reading and borrowing records, tags and cover photos stored on your device. Cache records have no separate fields for accounts, device identifiers or contact details, but book text fields may contain personal information you entered.</li>
       <li><strong>Sharing.</strong> Book records are shared with other users through lookups. Anyone with access to the cache endpoint may also be able to view the lists of cached books and missing ISBNs. If you enter your own endpoint, these requests go there instead, and its operator handles the data.</li>
     </ul>
 
@@ -73,17 +75,19 @@
     lookups you make and is never transmitted to the developer.</p>
 
     <h2>Camera and photos</h2>
-    <p>Camera access is used only to scan book ISBN barcodes and take cover photos. Photo library
-    access is used only so you can pick a cover image. Images are processed on your device and are
-    never uploaded to any server of ours.</p>
+    <p>Camera access is used only to scan book ISBN barcodes and take cover photos. Photo selection is
+    used only to choose a cover image or, on iOS, a feedback screenshot. Barcode scans and cover photos you
+    take or choose are processed on your device and are never uploaded to any server of ours. If you attach
+    a feedback screenshot on iOS, it is sent through Slack as described below.</p>
 
     <h2>Feedback (iOS only; optional, sent through Slack)</h2>
     <p>If you choose to use Settings → Feedback and tap Send, the app sends the message you typed, a screenshot if you choose one from your photo library, and the app version and build number, iOS version and language/region setting. It goes to a private channel in the developer's Slack workspace. Slack (Slack Technologies, LLC) delivers and stores it on our behalf as a service provider (processor), under <a href="https://slack.com/trust/privacy/privacy-policy">Slack's Privacy Policy</a>. Nothing is sent until you tap Send, and the form has no name or email field: we only get your contact details if you type them into the message. We keep reports only as long as needed to answer and fix the issue; to have one deleted, email <a href="mailto:certain.daniel+support@gmail.com">certain.daniel+support@gmail.com</a>.</p>
 
     <h2>Personal information</h2>
-    <p>The app requires no account and the developer does not collect or store personally
-    identifiable information (PII) such as name, email, phone number, or location, unless you
-    volunteer it in a feedback message. See the Advertising section above for how ad-related
+    <p>The app requires no account, and the developer does not ask for your name, email, phone number or
+    location. However, if you include personal information in feedback, the developer may receive and store
+    it. On iOS, personal information in a book's title, author, publisher or description may also be sent to
+    and stored in the Cloud Book Cache and shared with other users. See the Advertising section above for how ad-related
     device identifiers are handled by Google.</p>
 
     <h2>Payments (iOS only)</h2>
