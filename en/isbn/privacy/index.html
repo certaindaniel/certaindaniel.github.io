@@ -35,8 +35,10 @@
 
     <h2>Your book data</h2>
     <p>Everything you catalog (title, author, publisher, buy and sell prices, reading progress,
-    tags) is stored by default in a database on your device only. We run no servers and cannot
-    read any of it. Deleting the app deletes the data with it.</p>
+    tags) is stored by default in a database on your device only. The developer cannot read this
+    database. On iOS, some book details are sent to the Cloud Book Cache, as described below. Deleting the
+    app deletes its database from that device, but not copies in iCloud sync or device backups, or records
+    in the Cloud Book Cache.</p>
 
     <h2>iCloud sync (iOS only; paid feature, off by default)</h2>
     <p>If you unlock the full version and turn on iCloud Sync, your book data is stored via
@@ -46,11 +48,24 @@
     sync off in the app at any time, or remove the app's data under iOS Settings → Apple Account
     → iCloud.</p>
 
-    <h2>Book lookups (third-party services)</h2>
-    <p>When you scan a barcode or search by title, the app sends that ISBN or search term to the
-    lookup sources you have enabled in Settings (such as Google Books or Open Library) to retrieve
-    book information. Only what the lookup itself requires is sent — never your library contents
-    or any personally identifiable information. Those services have their own privacy policies.</p>
+    <h2>Book lookups</h2>
+    <p>When you look up an ISBN, the app sends it to the lookup sources enabled in Settings (Google Books,
+    Open Library and the developer's Cloud Book Cache); if all are turned off, it uses all three. To find a
+    cover or Lexile score, the app may also send the ISBN to Open Library or Kinokuniya, even if Open Library
+    is turned off. A title search always sends the title and any author you enter to Google Books and Open
+    Library. Cover images are downloaded from the servers that host them. These services can see your IP
+    address. Your prices, reading and borrowing records, and tags are not sent. Third-party services have their own privacy policies.</p>
+
+    <h2>Cloud Book Cache (iOS only)</h2>
+    <p>The developer runs this cache on Google Apps Script and Google Sheets so that users can share public
+    book details and look up more books. It is not used to collect personal information.</p>
+    <ul>
+      <li><strong>Lookups.</strong> When public sources find no usable record, or the record has no author or cover, the app sends the cache the ISBN and app language. The cache may look up the ISBN in Google Books; if the book is still not found, it registers the ISBN with the language, number of requests and request times. The app may check the cache again for ISBNs that were not found, at least 20 hours apart, for up to 30 days or 10 attempts, even if the cache is turned off. You can remove waiting ISBNs in Settings.</li>
+      <li><strong>Lookup results.</strong> If the cache is turned on and a lookup finds a book, the app may send its ISBN, title, author, publisher, cover URL, description and language to the cache, whether or not you save the book.</li>
+      <li><strong>Saving and editing.</strong> Current iOS versions also send these same fields when you save a new book or edit one, <strong>including your changes to them, even if the cache is turned off</strong>.</li>
+      <li><strong>Not sent to the cache.</strong> Prices, reading and borrowing records, tags and cover photos stored on your device. Cache records have no account, device identifier or contact fields.</li>
+      <li><strong>Sharing.</strong> Book records are shared with other users through lookups. Anyone with access to the cache endpoint may also be able to view the lists of cached books and missing ISBNs. If you enter your own endpoint, these requests go there instead, and its operator handles the data.</li>
+    </ul>
 
     <h2>API keys (iOS only)</h2>
     <p>If you supply your own Google Books API key, it is stored encrypted in the device Keychain
