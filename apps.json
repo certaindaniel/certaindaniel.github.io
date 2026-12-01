@@ -795,7 +795,7 @@
             "Writes directly into HealthKit on your device",
             "No account — data generation is fully on-device; the free version shows ads, Pro removes them",
             "Built for developers & QA testing HealthKit apps",
-          "On Android, writes steps, distance and exercise sessions to Health Connect",
+            "On Android, writes steps, distance and exercise sessions to Health Connect",
             "Pick the sample shape: one sample per session, or a per-minute split in an HKWorkout"
           ],
           "qa": [
@@ -835,7 +835,7 @@
             "直接寫入裝置上的 HealthKit",
             "免註冊——資料產生完全在裝置上完成；免費版含廣告，升級 Pro 即移除",
             "專為開發者與 QA 測試 HealthKit App 設計",
-          "Android 版將步數、距離與運動時段寫入 Health Connect",
+            "Android 版將步數、距離與運動時段寫入 Health Connect",
             "可選樣本寫法：整段寫成一筆，或拆成每分鐘樣本並包進 HKWorkout"
           ],
           "qa": [
@@ -875,7 +875,7 @@
             "直接写入设备上的 HealthKit",
             "免注册——数据生成完全在设备上完成；免费版含广告，升级 Pro 即移除",
             "专为开发者与 QA 测试 HealthKit App 设计",
-          "Android 版将步数、距离与运动时段写入 Health Connect",
+            "Android 版将步数、距离与运动时段写入 Health Connect",
             "可选样本写法：整段写成一条，或拆成每分钟样本并包进 HKWorkout"
           ],
           "qa": [
@@ -1831,13 +1831,13 @@
       "flagship": true,
       "platform": "Mac",
       "icon": "assets/tinykanban/icon.png",
-      "comingSoon": true,
+      "appStoreUrl": "https://apps.apple.com/us/app/tinykanban-for-google-tasks/id6762180664",
       "locales": {
         "en": {
           "name": "TinyKanban",
           "tagline": "Turn Google Tasks into a Kanban board on your Mac.",
           "promo": "Drag your Google Tasks across To Do, In Progress, and Done. Move a card to Done and it is completed in Google Tasks. TinyKanban also adds menu bar access and connects directly to your Google account, with no server of its own.",
-          "cta": "Coming Soon",
+          "cta": "View on the Mac App Store",
           "features": [
             "Kanban board for any Google Tasks list: drag cards across To Do, In Progress, and Done",
             "See multiple lists together, grouped by status",
@@ -1875,7 +1875,7 @@
           "name": "TinyKanban",
           "tagline": "在 Mac 上把 Google Tasks 變成看板。",
           "promo": "把 Google Tasks 拖到 To Do、In Progress 和 Done。卡片移到 Done，Google Tasks 裡的任務也會完成。TinyKanban 也提供選單列快速存取，並直接連線到你的 Google 帳號，沒有自己的伺服器。",
-          "cta": "即將推出",
+          "cta": "在 Mac App Store 查看",
           "features": [
             "任何 Google Tasks 清單都能用看板：在 To Do、In Progress、Done 之間拖曳卡片",
             "把多份清單放在一起，依狀態分組",
@@ -1913,7 +1913,7 @@
           "name": "TinyKanban",
           "tagline": "在 Mac 上把 Google Tasks 变成看板。",
           "promo": "把 Google Tasks 拖到 To Do、In Progress 和 Done。卡片移到 Done，Google Tasks 里的任务也会完成。TinyKanban 也提供菜单栏快速访问，并直接连接你的 Google 账号，没有自己的服务器。",
-          "cta": "即将推出",
+          "cta": "在 Mac App Store 查看",
           "features": [
             "任何 Google Tasks 列表都能用看板：在 To Do、In Progress、Done 之间拖动卡片",
             "把多个列表放在一起，按状态分组",
