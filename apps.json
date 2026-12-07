@@ -512,93 +512,93 @@
       "locales": {
         "en": {
           "name": "EpubAloud",
-          "tagline": "Turn any EPUB into an audiobook — auto-detected language, offline.",
+          "tagline": "Turn any EPUB into an audiobook with automatic language detection and offline voices.",
           "promo": "Turn any EPUB into an audiobook. The book's language is detected automatically — Polish, English, Chinese, Japanese and more — and you can pick a voice per language.",
           "cta": "View on the App Store",
           "features": [
             "Auto-detects the book's language, per chapter",
             "Pick a different voice for each language",
-            "Works fully offline",
+            "Listen offline with an offline voice",
             "Remembers exactly where you left off"
           ],
           "qa": [
             {
               "q": "Does this app need an internet connection?",
-              "a": "No — reading, text-to-speech, and progress tracking all happen on your device."
+              "a": "You can open EPUBs, save your place, and listen offline with an offline voice. Android voices that require a network connection, ads, and Google Play purchases use online services."
             },
             {
               "q": "Is my data uploaded anywhere?",
-              "a": "No. Your EPUB files, reading progress, and settings never leave your device."
+              "a": "The app keeps your EPUB files, reading progress, and preferences on your device. On Android, network-based voices may send text to the voice provider. For ads, language detection diagnostics, and optional feedback, see the privacy policy."
             },
             {
-              "q": "Is this a subscription?",
-              "a": "No. EpubAloud is a one-time purchase on the App Store — no subscriptions or in-app purchases."
+              "q": "How much does EpubAloud cost?",
+              "a": "On iOS, the Full Version is a one-time App Store purchase. On Android, the app is free to download and contains ads. A one-time Google Play in-app purchase removes ads and unlocks unlimited listening."
             },
             {
               "q": "How do I delete my data?",
-              "a": "Since everything is stored only on your device, deleting the app removes all of it — there's nothing stored elsewhere to request deletion of."
+              "a": "Uninstalling the app removes its local data. Copies of feedback you choose to share are handled by the service you send them through."
             }
           ],
           "playCta": "Get it on Google Play"
         },
         "zh-hant": {
           "name": "EpubAloud",
-          "tagline": "把任何 epub 電子書變成有聲書，自動偵測語言、完全離線。",
-          "promo": "把任何 epub 電子書變成有聲書。自動偵測書本語言，波蘭文、英文、中文、日文都能唸，每種語言還能各自指定聲音。完全離線，自動記住聽到哪裡。",
+          "tagline": "把任何 EPUB 電子書變成有聲書，自動偵測語言，支援離線語音。",
+          "promo": "把任何 epub 電子書變成有聲書。自動偵測書本語言，波蘭文、英文、中文、日文都能唸，每種語言還能各自指定聲音。支援離線語音，自動記住聽到哪裡。",
           "cta": "在 App Store 查看",
           "features": [
             "自動偵測每個章節的語言",
             "各語言可指定不同朗讀聲音",
-            "完全離線使用",
+            "使用離線語音即可離線聆聽",
             "自動記住上次聽到哪裡"
           ],
           "qa": [
             {
               "q": "這個 App 需要網路連線嗎？",
-              "a": "不需要——朗讀、語音合成與進度記錄都在你的裝置上完成。"
+              "a": "開啟 EPUB、記錄進度和使用離線語音聆聽時，都可以離線進行。Android 的連線語音、廣告和 Google Play 購買功能會使用網路服務。"
             },
             {
               "q": "我的資料會被上傳到哪裡嗎？",
-              "a": "不會。你的 EPUB 檔案、閱讀進度與設定都不會離開你的裝置。"
+              "a": "App 會將 EPUB 檔案、閱讀進度與設定保存在你的裝置上。Android 的連線語音可能會將文字傳給語音服務提供者。廣告、語言偵測的診斷資料和選擇分享的問題回報，請見隱私權政策。"
             },
             {
-              "q": "這是訂閱制嗎？",
-              "a": "不是。EpubAloud 是 App Store 單次付費購買，沒有訂閱也沒有內購。"
+              "q": "EpubAloud 如何收費？",
+              "a": "iOS 版可在 App Store 一次買斷完整版。Android 版可免費下載，內含廣告。在 Google Play 透過 App 內購買一次解鎖完整版，即可移除廣告並不限時間聆聽。"
             },
             {
               "q": "要怎麼刪除我的資料？",
-              "a": "因為所有資料只存在你的裝置上，刪除 App 就會一併清除——沒有其他地方存有你的資料需要另外申請刪除。"
+              "a": "解除安裝 App 會移除 App 在裝置上儲存的資料。你選擇分享的問題回報由接收的服務處理。"
             }
           ],
           "playCta": "在 Google Play 下載"
         },
         "zh-hans": {
           "name": "EpubAloud",
-          "tagline": "把任何 epub 电子书变成有声书，自动侦测语言、完全离线。",
-          "promo": "把任何 epub 电子书变成有声书。自动侦测书本语言，波兰文、英文、中文、日文都能念，每种语言还能各自指定声音。完全离线，自动记住听到哪里。",
+          "tagline": "把任何 EPUB 电子书变成有声书，自动侦测语言，支持离线语音。",
+          "promo": "把任何 epub 电子书变成有声书。自动侦测书本语言，波兰文、英文、中文、日文都能念，每种语言还能各自指定声音。支持离线语音，自动记住听到哪里。",
           "cta": "在 App Store 查看",
           "features": [
             "自动侦测每个章节的语言",
             "各语言可指定不同朗读声音",
-            "完全离线使用",
+            "使用离线语音即可离线聆听",
             "自动记住上次听到哪里"
           ],
           "qa": [
             {
               "q": "这个 App 需要网络连接吗？",
-              "a": "不需要——朗读、语音合成与进度记录都在你的设备上完成。"
+              "a": "打开 EPUB、记录进度和使用离线语音聆听时，都可以离线进行。Android 的联网语音、广告和 Google Play 购买功能会使用网络服务。"
             },
             {
               "q": "我的数据会被上传到哪里吗？",
-              "a": "不会。你的 EPUB 文件、阅读进度与设置都不会离开你的设备。"
+              "a": "App 会将 EPUB 文件、阅读进度与设置保存在你的设备上。Android 的联网语音可能会将文字发送给语音服务提供方。有关广告、语言识别的诊断数据和选择分享的问题反馈，请查看隐私政策。"
             },
             {
-              "q": "这是订阅制吗？",
-              "a": "不是。EpubAloud 是 App Store 一次性付费购买，没有订阅也没有内购。"
+              "q": "EpubAloud 如何收费？",
+              "a": "iOS 版可在 App Store 一次性买断完整版。Android 版可免费下载，内含广告。在 Google Play 通过应用内购一次性解锁完整版，即可移除广告并不限时间收听。"
             },
             {
               "q": "要怎么删除我的数据？",
-              "a": "因为所有数据只存在你的设备上，删除 App 就会一并清除——没有其他地方存有你的数据需要另外申请删除。"
+              "a": "卸载 App 会移除 App 在设备上存储的数据。你选择分享的问题反馈由接收的服务处理。"
             }
           ],
           "playCta": "在 Google Play 下载"
