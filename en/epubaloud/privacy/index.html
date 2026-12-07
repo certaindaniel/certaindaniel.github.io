@@ -21,6 +21,13 @@
     <p>See the <a href="/en/epublisten/privacy/">Apple-platform privacy policy</a> for details about ads, tracking choices, and feedback.</p>
     <h2>Payments (iOS only)</h2>
     <p>The Full Version is a one-time purchase processed by Apple through the App Store. The developer does not receive or store your payment details.</p>
+    <h2 id="ios-ads">Advertising (iOS)</h2>
+    <ul>
+      <!-- iOS evidence: epubListen/ios/epubListen/AdService.swift:33–39,90–110,126–151; epubListen/ios/epubListen/ListeningQuota.swift:8–9,37–42; epubListen/ios/project.yml:84. -->
+      <li><strong>Advertising (Google AdMob).</strong> The free iOS version shows banner ads in the reader and offers optional rewarded ads. Each completed rewarded ad adds 15 minutes of listening time, up to 10 rewards per day. The Full Version removes ads. See <a href="https://developers.google.com/admob/ios/privacy/data-disclosure">Google’s iOS SDK data disclosure</a> for the data the advertising SDK may collect.</li>
+      <!-- iOS evidence: epubListen/ios/epubListen/epubListenApp.swift:20–25; epubListen/ios/epubListen/AdService.swift:43–54; epubListen/ios/epubListen/AdStartup.swift:39–54; epubListen/ios/project.yml:85. -->
+      <li><strong>Tracking choices (Apple App Tracking Transparency).</strong> If you have not made a tracking choice, EpubAloud asks through Apple’s App Tracking Transparency (ATT) before starting the Google Mobile Ads SDK. You can decline tracking and still watch ads and earn listening time. To change your choice, open iOS Settings → Privacy &amp; Security → Tracking.</li>
+    </ul>
     <h2 id="android">Android version</h2>
     <ul>
       <li><strong>Books and local storage.</strong> Android opens the EPUB you select and keeps a copy, your reading position, voice and playback settings, and listening-time balance in the app’s private storage. The app does not upload EPUB files to the developer. The Android backup rules exclude these books and preferences from cloud backup and device transfer. Clearing the app’s storage or uninstalling it removes its local data.</li>

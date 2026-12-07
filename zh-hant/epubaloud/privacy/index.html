@@ -21,6 +21,13 @@
     <p>廣告、追蹤選項與意見回饋的處理方式，請見<a href="/zh-hant/epublisten/privacy/">Apple 平台隱私權政策</a>。</p>
     <h2>付款（僅限 iOS）</h2>
     <p>完整版的一次性購買由 Apple 透過 App Store 處理。開發者不會取得或儲存你的付款資料。</p>
+    <h2 id="ios-ads">廣告（iOS）</h2>
+    <ul>
+      <!-- iOS evidence: epubListen/ios/epubListen/AdService.swift:33–39,90–110,126–151; epubListen/ios/epubListen/ListeningQuota.swift:8–9,37–42; epubListen/ios/project.yml:84. -->
+      <li><strong>廣告（Google AdMob）。</strong> iOS 免費版在閱讀器顯示橫幅廣告，也提供可自行選擇觀看的獎勵廣告。每看完一支獎勵廣告可增加 15 分鐘聆聽時間，每天最多領取 10 次。完整版會移除廣告。廣告 SDK 可能收集的資料，請見 <a href="https://developers.google.com/admob/ios/privacy/data-disclosure">Google iOS SDK 資料揭露說明</a>。</li>
+      <!-- iOS evidence: epubListen/ios/epubListen/epubListenApp.swift:20–25; epubListen/ios/epubListen/AdService.swift:43–54; epubListen/ios/epubListen/AdStartup.swift:39–54; epubListen/ios/project.yml:85. -->
+      <li><strong>追蹤選項（Apple App 追蹤透明度）。</strong> 若你還未選擇是否允許追蹤，EpubAloud 會先透過 Apple 的 App 追蹤透明度（ATT）詢問，再啟動 Google Mobile Ads SDK。拒絕追蹤後仍可觀看廣告及獲得聆聽時間。若要變更選擇，請前往 iOS「設定 → 隱私權與安全性 → 追蹤」。</li>
+    </ul>
     <h2 id="android">Android 版</h2>
     <ul>
       <li><strong>書籍與本機儲存。</strong>Android 會開啟你選擇的 EPUB，並將副本、閱讀進度、語音與播放設定，以及剩餘聆聽時間保存在 App 的私有儲存空間。App 不會將 EPUB 檔案上傳給開發者。Android 備份規則會將這些書籍及偏好設定排除在雲端備份和裝置移轉之外。清除 App 儲存空間或解除安裝會移除 App 的本機資料。</li>
