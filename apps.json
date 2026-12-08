@@ -510,7 +510,7 @@
       },
       "showOnHub": false,
       "flagship": true,
-      "platform": "iOS + Android",
+      "platform": "Mac + iOS + Android",
       "icon": "assets/epubaloud/icon.png",
       "appStoreUrl": "https://apps.apple.com/us/app/epubaloud-epub-to-audiobook/id6761471444",
       "locales": {
