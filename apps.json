@@ -1782,63 +1782,6 @@
       }
     },
     {
-      "id": "epublisten",
-      "island": {
-        "group": "reading",
-        "scene": "book",
-        "accent": "#413aa6",
-        "order": 2
-      },
-      "flagship": true,
-      "platform": "Mac + iOS",
-      "icon": "assets/epublisten/icon.png",
-      "appStoreUrl": "https://apps.apple.com/app/id6761471444",
-      "locales": {
-        "en": {
-          "name": "EpubAloud: EPUB to Audiobook",
-          "tagline": "Turn any EPUB into an audiobook with the natural voices built into your iPhone and Mac.",
-          "promo": "Open an EPUB and listen. The book's language is detected automatically and the most natural installed voice is used — Polish, English, Chinese, Japanese and more.",
-          "cta": "View on the App Store",
-          "features": [
-            "Detects the book's language and picks the most natural installed voice",
-            "Enhanced and Premium voices are labelled, with steps to download them",
-            "Optional auto-continue to the next chapter, even with the screen locked",
-            "Remembers where you stopped; reading aloud works offline",
-            "Free to download: 15 free minutes every day (60 minutes on first launch); on iPhone, watch an ad for 15 more",
-            "Full Version, one-time purchase: unlimited listening and no ads, on iPhone and Mac"
-          ]
-        },
-        "zh-hant": {
-          "name": "Epub 大聲朗讀 - 電子書變有聲書",
-          "tagline": "用 iPhone 與 Mac 內建的自然語音，把任何 EPUB 電子書變成有聲書。",
-          "promo": "打開 EPUB 就能聽。自動偵測書本語言，並使用已安裝中最自然的語音——繁中、簡中、英文、日文、波蘭文都能念。",
-          "cta": "在 App Store 查看",
-          "features": [
-            "自動偵測書本語言，挑選已安裝中最自然的語音",
-            "標示「增強音質」「高音質」語音，並附下載步驟",
-            "可選擇念完自動接下一章，鎖定螢幕也會接著念",
-            "自動記住聽到哪裡；朗讀不需網路",
-            "免費下載：每天免費 15 分鐘（第一次使用送 60 分鐘），iPhone 看一支廣告再多聽 15 分鐘",
-            "完整版一次買斷：不限時間、沒有廣告，iPhone 與 Mac 通用"
-          ]
-        },
-        "zh-hans": {
-          "name": "Epub 大声朗读 - 电子书变有声书",
-          "tagline": "用 iPhone 与 Mac 内置的自然语音，把任何 EPUB 电子书变成有声书。",
-          "promo": "打开 EPUB 就能听。自动检测书本语言，并使用已安装中最自然的语音——简中、繁中、英文、日文、波兰文都能念。",
-          "cta": "在 App Store 查看",
-          "features": [
-            "自动检测书本语言，挑选已安装中最自然的语音",
-            "标示“增强音质”“高音质”语音，并附下载步骤",
-            "可选择念完自动接下一章，锁定屏幕也会接着念",
-            "自动记住听到哪里；朗读不需网络",
-            "免费下载：每天免费 15 分钟（第一次使用送 60 分钟），iPhone 看一支广告再多听 15 分钟",
-            "完整版一次买断：不限时间、没有广告，iPhone 与 Mac 通用"
-          ]
-        }
-      }
-    },
-    {
       "id": "tinykanban",
       "island": {
         "group": "utility",
