@@ -53,6 +53,16 @@
     <h2>個人資訊</h2>
     <p>本 App 不需要註冊帳號，不會收集姓名、電子郵件、電話號碼、位置資訊或裝置識別碼。你輸入的飼育員名稱與魚隻暱稱僅儲存在你自己的裝置上，不會傳送給開發者。唯一會送到開發者手上的資料是你主動送出的意見回饋（見上一節）。iOS 版的廣告請求（見「獎勵式廣告」）與 iCloud 同步（見「iCloud 同步」）分別由 Google 與 Apple 處理，不經過我們。</p>
 
+    <h2 id="android">Android 版本</h2>
+    <ul>
+      <li><strong>步數</strong>：透過 Health Connect（<code>READ_STEPS</code>，唯讀、僅在 App 處於前景時）讀取當日步數總和；Health Connect 不可用或未獲授權時，改用裝置內建的計步感測器。步數只在本機計算，不會離開你的裝置。</li>
+      <li><strong>本機儲存與備份</strong>：遊戲存檔存於裝置本機；若你的裝置開啟 Android Auto Backup，僅備份遊戲存檔資料夾，透過你自己 Google 帳號的備份進行。</li>
+      <li><strong>近場交換</strong>：透過 Google Nearby Connections 以藍牙／Wi-Fi 在兩台 Android 裝置間直傳，不經過任何伺服器；交換握手只與對方裝置分享魚缸顯示名稱與一組隨機產生的裝置識別碼。</li>
+      <li><strong>廣告（Google AdMob）</strong>：提供自願觀看的獎勵式影片廣告（每日最多 5 次）。Google Mobile Ads SDK 可能向 Google 傳送數據用於廣告、分析與防作弊，包括 IP 位址（可指示概略位置）、App 與廣告互動、診斷資料，以及廣告識別碼等裝置識別碼。詳見 <a href="https://developers.google.com/admob/android/privacy/play-data-disclosure">Google SDK 資料揭露</a>。</li>
+      <li><strong>廣告同意與選擇</strong>：首次播放廣告前會依規定顯示 Google 的同意表單（User Messaging Platform），之後可在商店頁的「廣告隱私選項」更改選擇。已購買 TinyAquarium Pro 的玩家可免看廣告直接領取相同的每日獎勵。</li>
+      <li><strong>購買（Google Play Billing）</strong>：泡泡幣儲值包與 Pro 解鎖為一次購買，透過 Google Play Billing 處理；開發者不會經手你的付款資料。</li>
+    </ul>
+
     <h2>兒童</h2>
     <p>本 App 並非針對兒童設計，也不會刻意收集 13 歲以下兒童的資料。</p>
 

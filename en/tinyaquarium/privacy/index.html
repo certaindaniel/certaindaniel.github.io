@@ -53,6 +53,16 @@
     <h2>Personal Information</h2>
     <p>This app requires no account registration and does not collect your name, email address, phone number, location, or device identifiers. The keeper name and fish nicknames you enter are stored only on your own device and are never sent to the developer. The only data that reaches the developer is feedback you actively send (see the section above). Ad requests on iOS (see Rewarded Advertisements) and iCloud sync (see iCloud Sync) are handled by Google and Apple, not by us.</p>
 
+    <h2 id="android">Android version</h2>
+    <ul>
+      <li><strong>Steps.</strong> The Android build reads today's step total through Health Connect (<code>READ_STEPS</code>, read-only, foreground only) and falls back to the device's built-in step-counter sensor when Health Connect is unavailable or not permitted. Step data is processed on your device and never leaves it.</li>
+      <li><strong>Local storage and backup.</strong> Game saves are stored locally on your device; if Android Auto Backup is enabled, only the game save folder is backed up through your own Google account's backup.</li>
+      <li><strong>Nearby trading.</strong> Uses Google Nearby Connections over Bluetooth and local Wi-Fi, directly between two Android devices — no server involved. The handshake shares your tank's display name and a random per-device install id with the other device only.</li>
+      <li><strong>Advertising (Google AdMob).</strong> Optional rewarded video ads (up to 5 per day) are served by Google AdMob. The Google Mobile Ads SDK may send data to Google for advertising, analytics, and fraud prevention, including IP address (which can indicate approximate location), app and ad interactions, diagnostics, and device identifiers such as the advertising ID. See <a href="https://developers.google.com/admob/android/privacy/play-data-disclosure">Google's SDK data disclosure</a>.</li>
+      <li><strong>Ad consent and choices.</strong> Before the first ad, Google's User Messaging Platform (UMP) shows a consent form where required; you can change your choice later in the shop screen under "Ad privacy choices". Players with TinyAquarium Pro claim the same daily bonuses without watching ads.</li>
+      <li><strong>Purchases (Google Play Billing).</strong> Coin packs and the Pro unlock are one-time purchases processed through Google Play Billing. The developer does not receive your payment details.</li>
+    </ul>
+
     <h2>Children</h2>
     <p>This app is not designed for children and does not knowingly collect data from children under the age of 13.</p>
 

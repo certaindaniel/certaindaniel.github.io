@@ -39,9 +39,10 @@
         "order": 1
       },
       "flagship": true,
-      "platform": "Mac + iOS",
+      "platform": "Mac + iOS + Android",
       "icon": "assets/tinyaquarium/icon.png",
       "appStoreUrl": "https://apps.apple.com/app/id6805879120",
+      "playStoreUrl": "https://play.google.com/store/apps/details?id=com.daniel.tinyaquarium",
       "locales": {
         "en": {
           "name": "AquaStep: Walk to Hatch Fish",
@@ -56,7 +57,8 @@
             "Lo-Fi Focus & White Noise — Original ambient water soundscapes and Pomodoro timer for stress-free focus & sleep",
             "Serverless P2P Nearby Trade — Tap & trade rare fish directly with nearby friends using Apple Multipeer Connectivity",
             "iOS 17+ Interactive & Lock Screen Widgets — Tap to feed directly from your Home Screen, monitor egg step progress on Lock Screen, and sync with iCloud",
-            "36 Achievements — 4 categories (Collection / Action / Breeding / Interaction), passive no-daily-reset tracking + 3 exclusive achievement-only decor items"
+            "36 Achievements — 4 categories (Collection / Action / Breeding / Interaction), passive no-daily-reset tracking + 3 exclusive achievement-only decor items",
+            "Free with rewarded ads; coin packs and the Pro unlock are one-time purchases — no subscription"
           ],
           "qa": [
             {
@@ -94,7 +96,8 @@
             "Lo-Fi 專注番茄鐘與水聲白噪音 — 原創深海平靜曲目與環境音效，助你高效工作與放鬆入眠",
             "無伺服器近場 P2P 神魚交易 — 透過 Apple Multipeer 免註冊秒速近場交換珍稀魚卵，極致隱私安全",
             "iOS 17+ 互動桌面與鎖定畫面 Widget — 支援桌面一鍵投餵，鎖定畫面即時查看孵蛋步數與水族動態",
-            "36 條成就系統 — 收集／行動／繁育進化／互動四組，純被動累計無每日重置，含 3 件限定成就飾品（商城不賣）"
+            "36 條成就系統 — 收集／行動／繁育進化／互動四組，純被動累計無每日重置，含 3 件限定成就飾品（商城不賣）",
+            "免費含獎勵式廣告；金幣包與 Pro 解鎖為一次購買，無訂閱"
           ],
           "qa": [
             {
@@ -132,7 +135,8 @@
             "Lo-Fi 专注番茄钟与水声白噪音 — 原创深海平静曲目与环境音效，助你高效工作与放松入眠",
             "无服务器近场 P2P 神鱼交易 — 通过 Apple Multipeer 免注册秒速近场交换珍稀鱼卵，极致隐私安全",
             "iOS 17+ 互动桌面与锁定屏幕 Widget — 支持桌面一键投喂，锁定屏幕实时查看孵蛋步数与水族动态",
-            "36 条成就系统 — 收集／行动／繁育进化／互动四组，纯被动累计无每日重置，含 3 件限定成就饰品（商城不卖）"
+            "36 条成就系统 — 收集／行动／繁育进化／互动四组，纯被动累计无每日重置，含 3 件限定成就饰品（商城不卖）",
+            "免费含奖励式广告；金币包与 Pro 解锁为一次购买，无订阅"
           ],
           "qa": [
             {
@@ -929,9 +933,10 @@
         "order": 3
       },
       "flagship": true,
-      "platform": "iOS",
+      "platform": "iOS + Android",
       "icon": "assets/tinynettool/icon.png",
       "appStoreUrl": "https://apps.apple.com/us/app/tiny-net-tool-diagnostic/id6761614766",
+      "playStoreUrl": "https://play.google.com/store/apps/details?id=com.daniel.nettool",
       "locales": {
         "en": {
           "name": "Tiny Net Tool",
@@ -942,7 +947,7 @@
             "Check NAT type (1-4) in one tap",
             "Detect CGNAT (carrier-grade NAT) status",
             "Ping / latency & jitter chart",
-            "No subscriptions"
+            "Free with banner ads; one purchase removes ads — no subscription"
           ],
           "qa": [
             {
@@ -972,7 +977,7 @@
             "一鍵檢測 NAT 1-4 類型",
             "偵測 CGNAT（電信大內網）狀態",
             "Ping、延遲與 Jitter 圖表",
-            "不需訂閱"
+            "免費版含橫幅廣告；一次購買即去廣告，無訂閱"
           ],
           "qa": [
             {
@@ -1002,7 +1007,7 @@
             "一键检测 NAT 1-4 类型",
             "侦测 CGNAT（电信大内网）状态",
             "Ping、延迟与 Jitter 图表",
-            "无需订阅"
+            "免费版含横幅广告；一次购买即去广告，无订阅"
           ],
           "qa": [
             {
