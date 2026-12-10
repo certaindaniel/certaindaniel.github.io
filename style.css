@@ -121,15 +121,90 @@ a:hover { text-decoration: underline; }
   scroll-snap-type: x mandatory;
   scrollbar-width: thin;
 }
-.screenshots img {
+/* Screenshots are <button class="shot"> elements so they are keyboard-focusable
+   and open the lightbox. Keep width:auto: the width/height attributes on the
+   <img> exist for layout-shift prevention, and width:auto + a fixed height
+   is what preserves each screenshot's own aspect ratio (see the 2026-12-10
+   distortion bug: height-only CSS + a width attribute squashed portraits). */
+.screenshots .shot {
+  flex-shrink: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  border-radius: 18px;
+  cursor: zoom-in;
+  scroll-snap-align: start;
+}
+.screenshots .shot img {
+  display: block;
   height: 380px;
   width: auto;
   border-radius: 18px;
   border: 1px solid var(--border);
-  scroll-snap-align: start;
-  flex-shrink: 0;
   box-shadow: var(--shadow-1);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
+.screenshots .shot:hover img,
+.screenshots .shot:focus-visible img {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-2);
+}
+.screenshots .shot:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* ---------- screenshot lightbox ---------- */
+.lightbox {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  max-width: 94vw;
+  max-height: 92vh;
+  overflow: visible;
+}
+.lightbox::backdrop {
+  background: rgba(10, 12, 16, 0.88);
+}
+.lightbox-inner { position: relative; }
+.lightbox-img {
+  display: block;
+  max-width: 92vw;
+  max-height: 82vh;
+  width: auto;
+  height: auto;
+  border-radius: 12px;
+  background: var(--card-bg);
+}
+.lightbox-counter {
+  margin: 12px 0 0;
+  text-align: center;
+  color: #fff;
+  font-size: 0.85rem;
+}
+.lightbox-close,
+.lightbox-prev,
+.lightbox-next {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.92);
+  color: #16181d;
+  font-size: 1.4rem;
+  line-height: 1;
+  cursor: pointer;
+}
+.lightbox-close { top: 10px; right: 10px; }
+.lightbox-prev { left: 10px; top: 50%; transform: translateY(-50%); }
+.lightbox-next { right: 10px; top: 50%; transform: translateY(-50%); }
+.lightbox-close:hover,
+.lightbox-prev:hover,
+.lightbox-next:hover { background: #fff; }
 
 .features { list-style: none; margin: 0 auto 56px; padding: 0; max-width: 560px; }
 .features li {
@@ -182,5 +257,8 @@ a:hover { text-decoration: underline; }
 /* two-up cards on phones: one column wastes the vertical space of 16 apps */
 @media (max-width: 560px) {
   .wrap { padding: 0 18px; }
-  .screenshots img { height: 300px; border-radius: 14px; }
+  .screenshots .shot img { height: 300px; border-radius: 14px; }
+  .lightbox-img { max-height: 78vh; }
+  .lightbox-prev { left: 6px; }
+  .lightbox-next { right: 6px; }
 }
