@@ -181,7 +181,15 @@ def optimize_icons():
             fav_image = source.convert("RGBA")
             fav_image.thumbnail((64, 64), Image.Resampling.LANCZOS)
             fav_path = os.path.join(ROOT, app_favicon_path(app["icon"]))
-            fav_image.save(fav_path, format="PNG")
+            # Skip the write when the bytes are identical: re-saving every
+            # run only changed the file mtime, which churned the ?v= cache
+            # key on every generated page for no reason.
+            fav_output = BytesIO()
+            fav_image.save(fav_output, format="PNG")
+            fav_content = fav_output.getvalue()
+            if not (os.path.exists(fav_path) and open(fav_path, "rb").read() == fav_content):
+                with open(fav_path, "wb") as target:
+                    target.write(fav_content)
 
             for size in sizes:
                 image = source.convert("RGBA")
@@ -254,22 +262,74 @@ def support_html(app, locale):
   </section>"""
 
 
+LIGHTBOX_LABELS = {
+    "en": {
+        "enlarge": "Enlarge screenshot {n} of {total}",
+        "dialog": "Screenshot viewer",
+        "close": "Close",
+        "prev": "Previous screenshot",
+        "next": "Next screenshot",
+        "counter": "Screenshot {n} of {total}",
+    },
+    "zh-hant": {
+        "enlarge": "放大第 {n} 張截圖，共 {total} 張",
+        "dialog": "截圖放大檢視",
+        "close": "關閉",
+        "prev": "上一張截圖",
+        "next": "下一張截圖",
+        "counter": "第 {n} / {total} 張",
+    },
+    "zh-hans": {
+        "enlarge": "放大第 {n} 张截图，共 {total} 张",
+        "dialog": "截图放大查看",
+        "close": "关闭",
+        "prev": "上一张截图",
+        "next": "下一张截图",
+        "counter": "第 {n} / {total} 张",
+    },
+}
+
+
 def app_html(app, locale):
     loc = app["locales"][locale]
     hub = SITE["hub"][locale]
+    labels = LIGHTBOX_LABELS.get(locale, LIGHTBOX_LABELS["en"])
     shot_files = sorted(glob.glob(os.path.join(ROOT, "assets", app["id"], locale, "*.png")))
     # Screenshots sit below the hero, so they lazy-load; width/height from the
     # file itself prevents layout shift while they load (they used to be
     # 1 MB+ PNGs with no dimensions and no lazy loading).
+    # Each shot is a <button> so it is keyboard-focusable and opens the
+    # lightbox; the <img> keeps width:auto in CSS so its aspect ratio is
+    # preserved (see style.css note about the 2026-12-10 distortion bug).
     shot_tags = []
-    for f in shot_files:
+    total_shots = len(shot_files)
+    for i, f in enumerate(shot_files):
         with Image.open(f) as shot_img:
             w, h = shot_img.size
+        src = asset_url(f"assets/{app['id']}/{locale}/{os.path.basename(f)}")
+        aria = labels["enlarge"].replace("{n}", str(i + 1)).replace("{total}", str(total_shots))
         shot_tags.append(
-            f'<img src="{e(asset_url(f"assets/{app["id"]}/{locale}/{os.path.basename(f)}"))}" '
+            f'<button type="button" class="shot" data-full="{e(src)}" aria-label="{e(aria)}">'
+            f'<img src="{e(src)}" '
             f'alt="{e(loc["name"])} screenshot" width="{w}" height="{h}" loading="lazy" decoding="async">'
+            f"</button>"
         )
     shots = "".join(shot_tags)
+    lightbox = ""
+    script = ""
+    if shot_files:
+        counter = labels["counter"]
+        lightbox = (
+            f'<dialog class="lightbox" id="shot-lightbox" aria-label="{e(labels["dialog"])}">'
+            f'<div class="lightbox-inner">'
+            f'<img class="lightbox-img" src="" alt="">'
+            f'<p class="lightbox-counter" data-template="{e(counter)}"></p>'
+            f'<button type="button" class="lightbox-close" aria-label="{e(labels["close"])}">×</button>'
+            f'<button type="button" class="lightbox-prev" aria-label="{e(labels["prev"])}">‹</button>'
+            f'<button type="button" class="lightbox-next" aria-label="{e(labels["next"])}">›</button>'
+            f"</div></dialog>"
+        )
+        script = f'<script src="{e(asset_url("app-lightbox.js"))}" defer></script>'
     features = "".join(f"<li>{e(feat)}</li>" for feat in loc["features"])
     qa_items = loc.get("qa") or []
     qa_html = (
@@ -346,6 +406,10 @@ def app_html(app, locale):
     icon_src = asset_url(icon_path(app['icon'], 192))
     legal_links = "".join([f"\n    {l}" for l in [privacy_link, terms_link, support_link] if l])
 
+    # Pages with no screenshots (e.g. coming-soon apps) get no dialog and no
+    # script at all, so regenerating them leaves their HTML byte-identical.
+    lightbox_block = f"\n  {lightbox}" if lightbox else ""
+    script_block = f"\n{script}" if script else ""
     body = f"""<div class="wrap">
   {lang_switch(locale, app_id=app['id'])}
   <section class="hero">
@@ -357,12 +421,12 @@ def app_html(app, locale):
       {cta}{play_cta}{android_test_link}{live_demo_link}{guide_link}
     </div>{legal_links}
   </section>
-  <div class="screenshots">{shots}</div>
+  <div class="screenshots">{shots}</div>{lightbox_block}
   <ul class="features">{features}</ul>
   {qa_html}
   {support_html(app, locale)}
   <a class="back-link" href="/{locale}/">← {e(hub['title'])}</a>
-</div>"""
+</div>{script_block}"""
     # Square icon, not a 9:16 screenshot: share cards center-crop portrait images badly.
     # Optional per-app `ogImage` (ideally 1200x630) overrides it.
     og_image = app.get("ogImage") or app["icon"]
