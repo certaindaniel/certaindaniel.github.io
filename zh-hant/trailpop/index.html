@@ -11,7 +11,7 @@
 <link rel="alternate" hreflang="zh-hant" href="https://certaindaniel.github.io/zh-hant/trailpop/">
 <link rel="alternate" hreflang="zh-hans" href="https://certaindaniel.github.io/zh-hans/trailpop/">
 <link rel="alternate" hreflang="x-default" href="https://certaindaniel.github.io/en/trailpop/">
-<link rel="icon" type="image/png" href="/assets/trailpop/icon-64.png?v=1796879808">
+<link rel="icon" type="image/png" href="/assets/trailpop/icon-64.png?v=1796884141">
 <link rel="apple-touch-icon" href="/assets/trailpop/icon.png?v=1796879315">
 <meta name="description" content="TrailPop 讀取旅遊照片裡的 GPS 與拍攝時間，自動排序停靠點，用 Apple 地圖算出真實道路路線，生成 9:16 的軌跡影片。地圖迷霧隨路線推進逐段點亮，每個停靠點相片彈出特寫，影片在你的裝置上算圖，照片不會上傳。">
 <meta property="og:type" content="website">
@@ -40,7 +40,8 @@
     </div>
     <a class="legal-link" href="/zh-hant/trailpop/privacy/">隱私權政策</a>
   </section>
-  <div class="screenshots"><img src="/assets/trailpop/zh-hant/mkt-01.png?v=1796879315" alt="TrailPop screenshot" width="554" height="1200" loading="lazy" decoding="async"><img src="/assets/trailpop/zh-hant/mkt-02.png?v=1796879315" alt="TrailPop screenshot" width="554" height="1200" loading="lazy" decoding="async"><img src="/assets/trailpop/zh-hant/mkt-03.png?v=1796879315" alt="TrailPop screenshot" width="554" height="1200" loading="lazy" decoding="async"></div>
+  <div class="screenshots"><button type="button" class="shot" data-full="/assets/trailpop/zh-hant/mkt-01.png?v=1796879315" aria-label="放大第 1 張截圖，共 3 張"><img src="/assets/trailpop/zh-hant/mkt-01.png?v=1796879315" alt="TrailPop screenshot" width="554" height="1200" loading="lazy" decoding="async"></button><button type="button" class="shot" data-full="/assets/trailpop/zh-hant/mkt-02.png?v=1796879315" aria-label="放大第 2 張截圖，共 3 張"><img src="/assets/trailpop/zh-hant/mkt-02.png?v=1796879315" alt="TrailPop screenshot" width="554" height="1200" loading="lazy" decoding="async"></button><button type="button" class="shot" data-full="/assets/trailpop/zh-hant/mkt-03.png?v=1796879315" aria-label="放大第 3 張截圖，共 3 張"><img src="/assets/trailpop/zh-hant/mkt-03.png?v=1796879315" alt="TrailPop screenshot" width="554" height="1200" loading="lazy" decoding="async"></button></div>
+  <dialog class="lightbox" id="shot-lightbox" aria-label="截圖放大檢視"><div class="lightbox-inner"><img class="lightbox-img" src="" alt=""><p class="lightbox-counter" data-template="第 {n} / {total} 張"></p><button type="button" class="lightbox-close" aria-label="關閉">×</button><button type="button" class="lightbox-prev" aria-label="上一張截圖">‹</button><button type="button" class="lightbox-next" aria-label="下一張截圖">›</button></div></dialog>
   <ul class="features"><li>自動讀取照片 EXIF 的 GPS 座標與拍攝時間</li><li>真實道路 turn-by-turn 導航軌跡（MapKit）</li><li>地圖迷霧隨路線推進逐段點亮</li><li>每個景點相片 3D 彈出特寫</li><li>5 種交通工具：汽車、飛機、徒步健行、火車、輪船</li><li>3 種視覺主題，15 秒～5 分鐘匯出，9:16 適合 Reels/TikTok</li><li>程序生成的背景音樂</li><li>影片在裝置上算圖，照片不上傳</li></ul>
   <div class="qa" id="faq"><div class="qa-item"><h3>TrailPop 需要連網嗎？</h3><p>地圖部分需要。道路路線、地名與地圖圖資來自 Apple 地圖，需要連網；讀取照片與算圖影片則在你的裝置上完成。</p></div><div class="qa-item"><h3>我的資料會被上傳嗎？</h3><p>你的照片與輸出的影片不會離開你的裝置，TrailPop 也沒有自己的伺服器。為了繪製路線與標示地名，停靠點座標會傳給 Apple 地圖（Apple MapKit 服務）。iOS 免費版會顯示 Google AdMob 的獎勵廣告，AdMob 可能依 Google 隱私權政策收集裝置與廣告資料，詳見隱私權政策。</p></div><div class="qa-item"><h3>這是訂閱制嗎？</h3><p>不是必須。在 iPhone 與 iPad 上，免費版每天可免費匯出 3 支影片，之後每次匯出需觀看一則簡短的獎勵廣告；免費版可用 10 個停靠點、30fps、帶浮水印。選購 PRO（訂閱或一次買斷，透過 Apple 付款）沒有廣告，並可解鎖每趟 50 張照片、無限專案、全部主題與交通工具、60fps、無浮水印，以及最長 5 分鐘影片。Mac 版沒有廣告，也沒有匯出次數限制。</p></div><div class="qa-item"><h3>TrailPop 會追蹤我的位置嗎？</h3><p>不會，它從不存取裝置的即時 GPS，只會讀取你選取的照片裡本來就有的 GPS 資料。</p></div></div>
   <section class="support" id="support">
@@ -50,5 +51,6 @@
   </section>
   <a class="back-link" href="/zh-hant/">← Daniel Lu — App 群島</a>
 </div>
+<script src="/app-lightbox.js?v=1796884047" defer></script>
 </body>
 </html>
