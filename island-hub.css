@@ -1,6 +1,10 @@
 .archipelago-page {
   --sea-ink: #173e40;
-  --sea-muted: #5d807a;
+  /* AA-checked: #2f5a52 is 7.0:1 on the sea background and 7.6:1 on paper.
+     The old #5d807a was 3.15:1 on sea / 4.29:1 on paper — below AA for
+     normal text — and the same failure repeated in the eyebrow, brand
+     small print, nameplate platform and index headings. */
+  --sea-muted: #2f5a52;
   --sea-description: #315f57;
   --sea-paper: #fffef3;
   --sea-line: rgba(53, 112, 99, .16);
@@ -10,7 +14,13 @@
   background-image: radial-gradient(circle, rgba(64, 132, 119, .13) 1px, transparent 1.5px), radial-gradient(ellipse at 16% 5%, rgba(255,255,241,.55), transparent 36%), linear-gradient(150deg, #d3ede3, #b7ded7 52%, #c7e9df);
   background-size: 28px 28px, auto, auto;
   background-attachment: scroll;
+  overflow-x: clip;
 }
+.archipelago-page :focus-visible { outline: 3px solid #b96140; outline-offset: 3px; border-radius: 8px; }
+/* Skip link: keyboard users used to land in the topbar and tab through
+   every filter / index link before reaching the islands. */
+.skip-link { position: absolute; left: 16px; top: -60px; z-index: 20; padding: 10px 16px; border-radius: 999px; background: #173e40; color: #fffef3; font-size: 13px; font-weight: 700; text-decoration: none; transition: top .18s ease; }
+.skip-link:focus-visible { top: 12px; color: #fffef3; text-decoration: none; outline-offset: 2px; }
 .archipelago-page [hidden] { display: none !important; }
 .archipelago { width: min(100% - 64px, 1400px); margin: 0 auto; }
 .map-topbar { position: relative; z-index: 5; display: flex; align-items: center; justify-content: space-between; gap: 20px; min-height: 78px; margin: 12px 0 16px; padding: 10px 12px 10px 16px; border: 1px solid rgba(255,255,244,.88); border-radius: 23px; background: linear-gradient(110deg, rgba(255,254,243,.9), rgba(239,247,231,.76)); box-shadow: 0 10px 28px rgba(35,83,74,.09), inset 0 1px 0 rgba(255,255,255,.7); backdrop-filter: blur(14px); }
@@ -21,10 +31,10 @@
 .brand-emblem::after { content: ""; position: absolute; top: 4px; right: 4px; width: 7px; height: 7px; border: 1px solid #fff8e6; border-radius: 50%; background: #e3bb68; box-shadow: 0 0 0 2px #285e5b; }
 .map-brand strong, .map-brand small { display: block; }
 .map-brand strong { font-size: 16px; letter-spacing: -.03em; line-height: 1.15; }
-.map-brand small { margin-top: 5px; color: #638d81; font: 700 9px/1 ui-monospace, monospace; letter-spacing: .15em; }
+.map-brand small { margin-top: 5px; color: #3f6b62; font: 700 9px/1 ui-monospace, monospace; letter-spacing: .15em; }
 .map-brand small::before { content: ""; display: inline-block; width: 11px; height: 2px; margin-right: 6px; border-radius: 2px; background: #d4a34f; vertical-align: middle; }
 .map-navigation { display: flex; align-items: center; gap: 10px; }
-.map-filters { display: flex; gap: 3px; padding: 4px; border: 1px solid rgba(53,112,99,.18); border-radius: 15px; background: rgba(224,238,225,.72); }
+.map-filters { display: flex; flex-wrap: wrap; gap: 3px; padding: 4px; border: 1px solid rgba(53,112,99,.18); border-radius: 15px; background: rgba(224,238,225,.72); }
 .map-filters button { display: inline-flex; align-items: center; gap: 7px; border: 0; border-radius: 11px; padding: 9px 12px; color: #537e74; background: transparent; font: 700 12px/1.1 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; cursor: pointer; transition: background-color .18s ease, color .18s ease, box-shadow .18s ease; }
 .map-filters button::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: #87a99a; box-shadow: 0 0 0 2px rgba(135,169,154,.16); }
 .map-filters button[data-filter="game"]::before { background: #dfa94f; box-shadow: 0 0 0 2px rgba(223,169,79,.18); }
@@ -37,31 +47,42 @@
 .map-index summary:hover { background: #fffef3; }
 .index-panel { position: absolute; z-index: 9; top: calc(100% + 10px); right: 0; width: min(340px, calc(100vw - 32px)); max-height: min(70vh, 640px); overflow: auto; padding: 12px; border: 1px solid #d6e8d8; border-radius: 20px; background: #fffef5; box-shadow: 0 18px 55px rgba(30,83,73,.2); }
 .index-group + .index-group { border-top: 1px solid #e8eee0; padding-top: 8px; }
-.index-group h3 { margin: 8px 9px 6px; color: #759187; font-size: 11px; font-weight: 700; }
+.index-group h3 { margin: 8px 9px 6px; color: #46695f; font-size: 11px; font-weight: 700; }
 .index-link { display: flex; align-items: center; gap: 10px; padding: 7px 9px; border-radius: 10px; color: #244b47; font-size: 12px; line-height: 1.35; text-decoration: none; }
 .index-link:hover { color: #244b47; background: #eff5e8; text-decoration: none; }
 .index-link img { flex: 0 0 30px; width: 30px; height: 30px; border-radius: 8px; }
-.archipelago-page .lang-switch { margin: 0; padding: 4px; border-radius: 15px; background: rgba(224,238,225,.72); border-color: rgba(53,112,99,.18); }
-.archipelago-page .lang-switch a { padding: 8px 10px; color: var(--sea-muted); font-size: 10px; }
+/* The hub no longer loads style.css, so its language switcher is fully
+   defined here (base layout + sea palette), not just overridden. */
+.archipelago-page .lang-switch { display: inline-flex; gap: 2px; margin: 0; padding: 4px; border: 1px solid rgba(53,112,99,.18); border-radius: 15px; background: rgba(224,238,225,.72); font: 600 .72rem/1 ui-monospace, "SF Mono", monospace; letter-spacing: .06em; text-transform: uppercase; }
+.archipelago-page .lang-switch a { padding: 8px 10px; border-radius: 11px; color: var(--sea-muted); font-size: 10px; text-decoration: none; transition: color .2s ease, background-color .2s ease; }
+.archipelago-page .lang-switch a:hover { color: var(--sea-ink); text-decoration: none; }
 .archipelago-page .lang-switch a.current { color: #fffef3; background: #428174; box-shadow: 0 2px 7px rgba(43,91,77,.16); }
 
 .map-intro { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 32px; min-height: 250px; padding: 28px clamp(20px, 5vw, 76px); border: 1px solid rgba(255,255,244,.7); border-radius: 32px; background: rgba(250,251,237,.46); overflow: hidden; }
 .map-intro::after { content: ""; position: absolute; right: 14%; bottom: -100px; width: 470px; height: 210px; border: 1px dashed rgba(82,151,135,.23); border-radius: 50%; transform: rotate(-12deg); pointer-events: none; }
-.map-eyebrow, .region-heading p { margin: 0 0 15px; color: #5e9588; font: 700 10px/1.3 ui-monospace, monospace; letter-spacing: .16em; }
+.map-eyebrow, .region-heading p { margin: 0 0 15px; color: #3f6b62; font: 700 10px/1.3 ui-monospace, monospace; letter-spacing: .16em; }
 .map-intro h1 { margin: 0; color: var(--sea-ink); font-size: clamp(2.55rem, 3.8vw, 3.6rem); font-weight: 750; line-height: 1.06; letter-spacing: -.07em; }
+/* One serif word in the headline is the whole type system: the rest of the
+   page stays in the system sans, so the italic "island" reads as a deliberate
+   editorial mark instead of a font download. */
+.map-intro h1 em { font-family: "Iowan Old Style", Palatino, "Palatino Linotype", Georgia, "Songti TC", "STSong", serif; font-style: italic; font-weight: 600; letter-spacing: -.02em; }
+.map-strip { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 10px; margin: 18px 0 0; color: var(--sea-muted); font: 700 11px/1.6 ui-monospace, monospace; letter-spacing: .08em; }
+.map-strip strong { color: var(--sea-ink); font-size: 13px; }
 html[lang="en"] .map-intro h1 { letter-spacing: -.04em; }
 .map-intro-copy { max-width: 600px; margin: 17px 0 0; color: var(--sea-muted); font-size: clamp(.95rem, 1.3vw, 1.08rem); line-height: 1.75; text-wrap: pretty; }
 .explore-link { display: inline-flex; align-items: center; gap: 18px; margin-top: 16px; padding: 9px 15px; border: 1px solid rgba(52,114,99,.2); border-radius: 999px; color: #326e63; background: rgba(255,254,243,.8); font-size: 12px; font-weight: 700; text-decoration: none; }
 .explore-link:hover { color: #245b53; background: #fffef3; text-decoration: none; }
 .intro-compass { position: relative; z-index: 1; display: grid; place-items: center; flex: 0 0 min(26vw, 245px); color: #75a99c; text-align: center; }
-.intro-compass img { display: block; width: 100%; height: auto; object-fit: contain; filter: drop-shadow(0 12px 10px rgba(38,91,78,.1)); }
+.intro-compass img { display: block; width: 100%; height: auto; object-fit: contain; filter: drop-shadow(0 12px 10px rgba(38,91,78,.1)); animation: compass-drift 14s ease-in-out infinite; }
+@keyframes compass-drift { 0%, 100% { transform: translateY(0) rotate(-1.2deg); } 50% { transform: translateY(-7px) rotate(1.2deg); } }
 .intro-compass > .compass-north { position: absolute; top: 0; font: 700 10px/1 ui-monospace, monospace; }
 .compass-count { position: absolute; z-index: 2; top: 50%; left: 50%; display: flex; align-items: baseline; gap: 6px; padding: 7px 11px; border: 1px solid rgba(57,109,96,.18); border-radius: 999px; color: #447f73; background: rgba(255,254,243,.94); box-shadow: 0 3px 12px rgba(37,96,81,.15); white-space: nowrap; transform: translate(-50%, -50%); }
 .compass-count strong { color: inherit; font: 700 clamp(20px, 2.5vw, 30px)/1 ui-monospace, monospace; }
-.compass-count small { color: #4e786e; font-size: 11px; font-weight: 700; }
+.compass-count small { color: #3f6b62; font-size: 11px; font-weight: 700; }
 
-.archipelago-map { position: relative; }
-.sea-region { position: relative; isolation: isolate; padding: 52px clamp(6px, 2vw, 28px) 58px; border-bottom: 1px solid rgba(255,255,248,.45); }
+.archipelago-map { position: relative; overflow: clip; }
+.archipelago-map:focus { outline: none; }
+.sea-region { position: relative; isolation: isolate; padding: 52px clamp(6px, 2vw, 28px) 58px; border-bottom: 1px solid rgba(255,255,248,.45); content-visibility: auto; contain-intrinsic-size: auto 720px; }
 .sea-region::before { content: ""; position: absolute; z-index: -1; inset: 88px 2% 15px; border: 1px dashed rgba(255,255,246,.58); border-radius: 50%; background: radial-gradient(ellipse at 50% 50%, rgba(250,255,241,.17), transparent 68%); pointer-events: none; }
 .region-heading { display: flex; align-items: end; justify-content: space-between; gap: 24px; margin: 0 clamp(6px, 2vw, 28px) 30px; }
 .region-heading p { margin-bottom: 8px; }
@@ -71,33 +92,40 @@ html[lang="en"] .map-intro h1 { letter-spacing: -.04em; }
 .map-island { position: relative; display: flex; flex: 0 1 calc(30% - 20px); flex-direction: column; align-items: center; max-width: 320px; min-width: 0; padding: 0 0 14px; color: #244944; text-decoration: none; transition: transform .24s ease; }
 .map-island:hover { color: #244944; text-decoration: none; transform: translateY(-6px); }
 .map-island:focus-visible { outline: 3px solid #b96140; outline-offset: 4px; border-radius: 22px; }
+/* Scroll-driven entrance: islands rise as they enter the viewport, and the
+   state follows scroll position — never a clock — so content is fully
+   visible in print / snapshots / reduced-motion, exactly like .app-card. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    /* fill backwards, not both: with `both` the finished keyframe keeps
+       overriding the hover lift (transform) after the entrance ends. */
+    .map-island { animation: island-rise linear backwards; animation-timeline: view(); animation-range: entry 0% entry 45%; }
+    .map-island:nth-child(3n + 2) { animation-range: entry 10% entry 55%; }
+    .map-island:nth-child(3n) { animation-range: entry 20% entry 65%; }
+  }
+}
+@keyframes island-rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
+/* The card used to give no affordance that it was a link. The CTA pill
+   appears on hover / keyboard focus; on touch devices there is no hover,
+   so it is always visible there. */
+.island-cta { display: inline-flex; align-items: center; gap: 4px; margin-top: 10px; padding: 5px 11px; border: 1px solid rgba(52,114,99,.28); border-radius: 999px; color: #2f5a52; background: rgba(255,254,243,.85); font-size: 11px; font-weight: 700; opacity: 0; transform: translateY(3px); transition: opacity .2s ease, transform .2s ease, background-color .2s ease; }
+.map-island:hover .island-cta, .map-island:focus-visible .island-cta { opacity: 1; transform: translateY(0); }
+.map-island:hover .island-cta { background: #fffef3; }
+@media (hover: none) { .island-cta { opacity: 1; transform: none; } }
 .map-island:nth-child(3n + 2) { margin-top: 30px; }
 .sea-region--game .map-island { flex-basis: min(38%, 320px); }
-.island-landmark { display: block; width: 100%; aspect-ratio: 5 / 4; }
+.island-landmark { display: block; width: 100%; aspect-ratio: 5 / 4; transition: transform .3s cubic-bezier(.2,.7,.2,1); transform-origin: 50% 100%; }
+.map-island:hover .island-landmark { transform: scale(1.045); }
 .island-landmark--generated { background-image: var(--art-url); background-position: var(--art-position); background-repeat: no-repeat; background-size: var(--art-size); filter: drop-shadow(0 13px 8px rgba(42,99,86,.1)); }
 .island-landmark svg { display: block; width: 100%; height: auto; overflow: visible; filter: drop-shadow(0 13px 8px rgba(42,99,86,.1)); }
 .island-nameplate { position: relative; display: inline-flex; align-items: center; gap: 10px; max-width: min(100%, 270px); min-height: 56px; margin-top: -9px; padding: 7px 12px 7px 7px; border: 1px solid rgba(57,109,96,.12); border-radius: 15px; color: #244944; background: #fffef3; box-shadow: 0 7px 18px rgba(37,96,81,.12); text-align: left; }
 .island-nameplate img { flex: 0 0 40px; width: 40px; height: 40px; border-radius: 11px; }
 .island-nameplate span { min-width: 0; }
 .island-nameplate strong { display: block; font-size: .79rem; line-height: 1.32; overflow-wrap: anywhere; }
-.island-nameplate small { display: block; margin-top: 3px; color: #719187; font-size: .65rem; line-height: 1.2; }
+.island-nameplate small { display: block; margin-top: 3px; color: #46695f; font-size: .65rem; line-height: 1.2; }
 .island-summary { display: block; width: min(100%, 290px); margin: 10px auto 0; padding: 0 5px; color: var(--sea-description); font-size: .88rem; line-height: 1.6; text-align: center; text-wrap: pretty; overflow-wrap: anywhere; }
-.map-footer { padding: 40px 0 52px; color: var(--sea-muted); font-size: .8rem; text-align: center; }
+.map-footer { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 40px 0 52px; color: var(--sea-muted); font-size: .8rem; text-align: center; }
 .map-footer a { color: #376f65; font-weight: 700; }
-
-.island-dialog { position: fixed; inset: auto 28px 28px auto; width: min(410px, calc(100% - 32px)); margin: 0; padding: 0; border: 1px solid #dce8d8; border-radius: 25px; color: #173e3b; background: #fffef4; box-shadow: 0 24px 80px rgba(21,66,62,.3); }
-.island-dialog::backdrop { background: rgba(20,65,64,.27); }
-.dialog-content { padding: 27px; }
-.dialog-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-.dialog-kicker { color: #65988b; font: 700 10px/1 ui-monospace, monospace; letter-spacing: .14em; }
-.dialog-close { width: 36px; height: 36px; border: 0; border-radius: 50%; background: #edf3e6; color: #426e64; font-size: 20px; cursor: pointer; }
-.dialog-heading { display: flex; align-items: center; gap: 15px; margin-top: 21px; }
-.dialog-heading img { flex: 0 0 64px; width: 64px; height: 64px; border-radius: 16px; box-shadow: 0 5px 15px rgba(26,71,62,.2); }
-.dialog-heading h2 { margin: 0; font-size: 1.18rem; letter-spacing: -.04em; line-height: 1.3; overflow-wrap: anywhere; }
-.dialog-heading span { display: block; margin-top: 6px; color: #66877b; font-size: 12px; }
-.dialog-content > p { margin: 20px 0 22px; color: #5b7972; font-size: 14px; line-height: 1.8; }
-.dialog-link { display: flex; align-items: center; justify-content: space-between; padding: 13px 17px; border-radius: 13px; background: #245e59; color: #fffef4; font-size: 13px; font-weight: 700; text-decoration: none; }
-.dialog-link:hover { color: #fffef4; background: #33786d; text-decoration: none; }
 
 @media (prefers-color-scheme: dark) {
   .archipelago-page { --sea-ink: #ecf5e8; --sea-muted: #bad1c3; --sea-description: #d0e4d2; --sea-line: rgba(220,240,220,.15); background-color: #173b3d; background-image: radial-gradient(circle, rgba(217,244,220,.1) 1px, transparent 1.5px), radial-gradient(ellipse at 16% 5%, rgba(81,152,137,.2), transparent 36%), linear-gradient(150deg, #1c4444, #153639 52%, #214942); }
@@ -120,6 +148,14 @@ html[lang="en"] .map-intro h1 { letter-spacing: -.04em; }
   .sea-region { border-color: rgba(234,249,227,.13); }
   .sea-region::before { border-color: rgba(234,249,227,.2); background: radial-gradient(ellipse at 50% 50%, rgba(211,246,210,.06), transparent 68%); }
   .map-footer a { color: #b5dfc8; }
+  .map-strip strong { color: #ecf5e8; }
+  .island-cta { color: #d7f1d8; background: rgba(38,83,72,.85); border-color: rgba(215,241,216,.25); }
+  .map-island:hover .island-cta { background: #386f60; }
+  .index-panel { background: #203c3d; border-color: rgba(220,240,220,.14); box-shadow: 0 18px 55px rgba(0,0,0,.45); }
+  .index-group + .index-group { border-color: rgba(220,240,220,.12); }
+  .index-group h3 { color: #95cbb6; }
+  .index-link { color: #d8ecdf; }
+  .index-link:hover { color: #fff; background: rgba(255,255,255,.06); }
 }
 @media (max-width: 900px) {
   .archipelago { width: min(100% - 40px, 1400px); }
@@ -154,12 +190,13 @@ html[lang="en"] .map-intro h1 { letter-spacing: -.04em; }
   .island-nameplate strong { font-size: .7rem; }
   .island-nameplate small { font-size: .59rem; }
   .island-summary { margin-top: 8px; font-size: .8rem; line-height: 1.55; }
-  .island-dialog { inset: auto 16px 16px; width: auto; }
 }
 @media (max-width: 360px) {
   .intro-compass { display: none; }
   .map-filters button { padding-right: 9px; padding-left: 9px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .map-island { transition: none; }
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .map-island { animation: none !important; opacity: 1 !important; transform: none !important; }
 }
