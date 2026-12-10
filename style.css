@@ -123,6 +123,7 @@ a:hover { text-decoration: underline; }
 }
 .screenshots img {
   height: 380px;
+  width: auto;
   border-radius: 18px;
   border: 1px solid var(--border);
   scroll-snap-align: start;
