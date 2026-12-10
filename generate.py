@@ -32,22 +32,30 @@ def lang_switch(locale, app_id=None):
     links = []
     for loc in LOCALES:
         cls = ' class="current"' if loc == locale else ""
+        current = ' aria-current="page"' if loc == locale else ""
         href = f"/{loc}/{app_id}/" if app_id else f"/{loc}/"
         label = SITE["localeLabels"][loc]
         if locale == "zh-hant" and loc == "zh-hans":
             label = "簡體中文"
-        links.append(f'<a href="{href}"{cls}>{e(label)}</a>')
-    return '<nav class="lang-switch">' + "".join(links) + "</nav>"
+        links.append(f'<a href="{href}"{cls}{current} lang="{loc}">{e(label)}</a>')
+    return '<nav class="lang-switch" aria-label="Language">' + "".join(links) + "</nav>"
 
 
 def app_favicon_path(path):
     return f"{os.path.splitext(path)[0]}-64.png"
 
 
-def seo_meta(title, locale, path, description=None, image=None, app_store_url=None, icon=None):
+def seo_meta(title, locale, path, description=None, image=None, app_store_url=None, icon=None,
+               theme_light="#f6f7f9", theme_dark="#0b0d12", json_ld=None):
     """SEO / share-card / Smart App Banner tags. `path` is the page's site-relative URL."""
     url = SITE_URL + path
-    tags = [f'<link rel="canonical" href="{e(url)}">']
+    tags = [
+        f'<meta name="theme-color" content="{theme_light}" media="(prefers-color-scheme: light)">',
+        f'<meta name="theme-color" content="{theme_dark}" media="(prefers-color-scheme: dark)">',
+        f'<link rel="canonical" href="{e(url)}">',
+    ]
+    if json_ld:
+        tags.append(f'<script type="application/ld+json">{json_ld}</script>')
     alt_path = path.split("/", 2)[2] if path.count("/") >= 2 else ""
     for loc in LOCALES:
         tags.append(f'<link rel="alternate" hreflang="{loc}" href="{e(SITE_URL)}/{loc}/{e(alt_path)}">')
@@ -72,7 +80,12 @@ def seo_meta(title, locale, path, description=None, image=None, app_store_url=No
         tags.append(f'<meta property="og:description" content="{e(description)}">')
     if image:
         tags.append(f'<meta property="og:image" content="{e(SITE_URL + "/" + image.lstrip("/"))}">')
-    tags.append('<meta name="twitter:card" content="summary">')
+        tags.append('<meta property="og:image:width" content="1200">')
+        tags.append('<meta property="og:image:height" content="630">')
+        tags.append('<meta property="og:image:alt" content="Daniel Lu — App Archipelago">')
+        tags.append('<meta name="twitter:card" content="summary_large_image">')
+    else:
+        tags.append('<meta name="twitter:card" content="summary">')
     # Safari Smart App Banner: only for pages of an app that is actually live on the Store.
     m = re.search(r"/id(\d+)", app_store_url or "")
     if m:
@@ -80,16 +93,18 @@ def seo_meta(title, locale, path, description=None, image=None, app_store_url=No
     return "\n".join(tags) + "\n"
 
 
-def page(title, body, locale, head_extra="", body_class=""):
+def page(title, body, locale, head_extra="", body_class="", base_css=True):
+    # The archipelago hub has its own stylesheet; loading style.css there as well
+    # shipped ~24 KB of unused rules (old app-grid / hub-page styles) on every visit.
     body_attr = f' class="{e(body_class)}"' if body_class else ""
+    base = '<link rel="stylesheet" href="/style.css">\n' if base_css else ""
     return f"""<!doctype html>
 <html lang="{locale}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{e(title)}</title>
-{head_extra}<link rel="stylesheet" href="/style.css">
-</head>
+{head_extra}{base}</head>
 <body{body_attr}>
 {body}
 </body>
@@ -112,8 +127,42 @@ def icon_path(path, size):
     return f"{os.path.splitext(path)[0]}-{size}.webp"
 
 
+def build_og_image():
+    """1200x630 share card for the hub: sea gradient + compass, no text baked in
+    (the title/description come from the og:* meta tags, so it stays correct in
+    every locale). Regenerated from the same compass art as the favicon."""
+    compass_path = os.path.join(ROOT, "assets/island-hub/hero-compass.png")
+    if not os.path.exists(compass_path):
+        # The repo currently ships only the WebP compass; the PNG the README
+        # mentions is not in the clone. WebP opens fine in Pillow.
+        compass_path = os.path.join(ROOT, "assets/island-hub/hero-compass.webp")
+    out_path = os.path.join(ROOT, "assets/island-hub/og-archipelago.png")
+    if not os.path.exists(compass_path):
+        return
+    top = (211, 237, 227)   # #d3ede3
+    bottom = (183, 222, 215)  # #b7ded7
+    img = Image.new("RGB", (1200, 630))
+    px = img.load()
+    for y in range(630):
+        t = y / 629
+        c = tuple(round(top[i] + (bottom[i] - top[i]) * t) for i in range(3))
+        for x in range(1200):
+            px[x, y] = c
+    # Soft paper disc behind the compass, echoing the hero's compass badge.
+    from PIL import ImageDraw
+    draw = ImageDraw.Draw(img, "RGBA")
+    draw.ellipse([120, 75, 1080, 555], fill=(255, 254, 243, 255))
+    draw.ellipse([120, 75, 1080, 555], outline=(53, 112, 99, 45), width=2)
+    with Image.open(compass_path) as c_img:
+        rgba = c_img.convert("RGBA")
+        rgba.thumbnail((400, 400), Image.Resampling.LANCZOS)
+        img.paste(rgba, ((1200 - rgba.width) // 2, (630 - rgba.height) // 2), rgba)
+    img.save(out_path, format="PNG", optimize=True)
+
+
 def optimize_icons():
     """Keep source icons and generate Retina-sized copies and favicons for the static pages."""
+    build_og_image()
     compass_path = os.path.join(ROOT, "assets/island-hub/hero-compass.png")
     if os.path.exists(compass_path):
         with Image.open(compass_path) as c_img:
@@ -209,10 +258,18 @@ def app_html(app, locale):
     loc = app["locales"][locale]
     hub = SITE["hub"][locale]
     shot_files = sorted(glob.glob(os.path.join(ROOT, "assets", app["id"], locale, "*.png")))
-    shots = "".join(
-        f'<img src="{e(asset_url(f"assets/{app["id"]}/{locale}/{os.path.basename(f)}"))}" alt="{e(loc["name"])} screenshot">'
-        for f in shot_files
-    )
+    # Screenshots sit below the hero, so they lazy-load; width/height from the
+    # file itself prevents layout shift while they load (they used to be
+    # 1 MB+ PNGs with no dimensions and no lazy loading).
+    shot_tags = []
+    for f in shot_files:
+        with Image.open(f) as shot_img:
+            w, h = shot_img.size
+        shot_tags.append(
+            f'<img src="{e(asset_url(f"assets/{app["id"]}/{locale}/{os.path.basename(f)}"))}" '
+            f'alt="{e(loc["name"])} screenshot" width="{w}" height="{h}" loading="lazy" decoding="async">'
+        )
+    shots = "".join(shot_tags)
     features = "".join(f"<li>{e(feat)}</li>" for feat in loc["features"])
     qa_items = loc.get("qa") or []
     qa_html = (
@@ -374,4 +431,16 @@ for locale in LOCALES:
             else:
                 write(f"{locale}/{app['id']}/index.html", app_html(app, locale))
 
-print(f"Generated {len(LOCALES)} hub(s) + {sum(1 for a in APPS if a.get('flagship')) * len(LOCALES)} app page(s).")
+# Sitemap for the pages this generator owns (hubs + flagship app pages + root).
+_sitemap_urls = ["", "/en/", "/zh-hant/", "/zh-hans/"]
+for locale in LOCALES:
+    for app in APPS:
+        if app.get("flagship"):
+            _sitemap_urls.append(f"/{locale}/{app['id']}/")
+_sitemap = ('<?xml version="1.0" encoding="UTF-8"?>\n'
+            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
+            "".join(f'  <url><loc>{SITE_URL}{u}</loc></url>\n' for u in sorted(set(_sitemap_urls))) +
+            '</urlset>\n')
+write("sitemap.xml", _sitemap)
+
+print(f"Generated {len(LOCALES)} hub(s) + {sum(1 for a in APPS if a.get('flagship')) * len(LOCALES)} app page(s) + sitemap.")

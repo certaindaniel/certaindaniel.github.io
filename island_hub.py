@@ -9,10 +9,13 @@ def esc(value):
 
 UI = {
     "en": {
-        "eyebrow": "A LITTLE WORLD OF APPS", "headline": "One island.<br>One app.",
+        "eyebrow": "A LITTLE WORLD OF APPS", "headline": "One <em>island</em>.<br>One app.",
         "explore": "Explore the islands", "count": "islands", "filter": "Explore by type",
-        "all": "All", "game": "Games", "tool": "Tools", "list": "Island index",
-        "close": "Close", "visit": "Explore this app", "map_label": "App archipelago",
+        "all": "All", "game": "Play", "reading": "Reading", "creative": "Create", "utility": "Everyday",
+        "list": "Island index",
+        "close": "Close", "visit": "Explore this app", "go": "Explore", "map_label": "App archipelago",
+        "skip": "Skip to the islands", "strip_islands": "islands", "strip_languages": "languages",
+        "strip_maker": "1 maker", "footer_note": "Small apps, made by hand.",
         "groups": {
             "game": ("01 / PLAY & UNWIND", "Games & cozy escapes", "Little worlds to play in and unwind."),
             "reading": ("02 / READING & SOUND", "Reading & sound", "Stories, books and voices close together."),
@@ -21,10 +24,13 @@ UI = {
         },
     },
     "zh-hant": {
-        "eyebrow": "WELCOME TO THE APP ARCHIPELAGO", "headline": "一座島，<br>一個 App。",
+        "eyebrow": "WELCOME TO THE APP ARCHIPELAGO", "headline": "一座<em>島</em>，<br>一個 App。",
         "explore": "開始探索", "count": "座島", "filter": "依類型探索",
-        "all": "全部", "game": "遊戲", "tool": "工具", "list": "島嶼清單",
-        "close": "關閉", "visit": "前往 App 介紹", "map_label": "App 群島地圖",
+        "all": "全部", "game": "遊戲", "reading": "閱讀", "creative": "創作", "utility": "日常",
+        "list": "島嶼清單",
+        "close": "關閉", "visit": "前往 App 介紹", "go": "前往", "map_label": "App 群島地圖",
+        "skip": "跳到島嶼清單", "strip_islands": "座島", "strip_languages": "種語言",
+        "strip_maker": "一位開發者", "footer_note": "小而專注的 App，親手打造。",
         "groups": {
             "game": ("01 / PLAY & UNWIND", "遊戲與療癒", "來這裡走走，玩一下、放鬆一下。"),
             "reading": ("02 / READING & SOUND", "閱讀與聲音", "書、故事與聲音，在這片海域相遇。"),
@@ -33,10 +39,13 @@ UI = {
         },
     },
     "zh-hans": {
-        "eyebrow": "WELCOME TO THE APP ARCHIPELAGO", "headline": "一座岛，<br>一个 App。",
+        "eyebrow": "WELCOME TO THE APP ARCHIPELAGO", "headline": "一座<em>岛</em>，<br>一个 App。",
         "explore": "开始探索", "count": "座岛", "filter": "按类型探索",
-        "all": "全部", "game": "游戏", "tool": "工具", "list": "岛屿清单",
-        "close": "关闭", "visit": "前往 App 介绍", "map_label": "App 群岛地图",
+        "all": "全部", "game": "游戏", "reading": "阅读", "creative": "创作", "utility": "日常",
+        "list": "岛屿清单",
+        "close": "关闭", "visit": "前往 App 介绍", "go": "前往", "map_label": "App 群岛地图",
+        "skip": "跳到岛屿清单", "strip_islands": "座岛", "strip_languages": "种语言",
+        "strip_maker": "一位开发者", "footer_note": "小而专注的 App，亲手打造。",
         "groups": {
             "game": ("01 / PLAY & UNWIND", "游戏与治愈", "来这里走走，玩一下、放松一下。"),
             "reading": ("02 / READING & SOUND", "阅读与声音", "书、故事与声音，在这片海域相遇。"),
@@ -130,7 +139,6 @@ def render_hub(locale, site, apps, asset_url, icon_path, lang_switch, seo_meta, 
     for group, entries in groups.items():
         if not entries:
             continue
-        kind = "game" if group == "game" else "tool"
         kicker, heading, description = ui["groups"][group]
         nodes, index_links = [], []
         for app in entries:
@@ -141,45 +149,73 @@ def render_hub(locale, site, apps, asset_url, icon_path, lang_switch, seo_meta, 
             icon = asset_url(icon_path(app["icon"], 112))
             status = coming_soon_label.get(locale, "Coming Soon") if app.get("comingSoon") else app["platform"]
             href = f'/{locale}/{app["id"]}/' if app.get("flagship") else (app.get("appStoreUrl") if not app.get("comingSoon") else None)
-            attrs = f'data-name="{esc(loc["name"])}" data-description="{esc(loc["tagline"])}" data-status="{esc(status)}" data-icon="{esc(icon)}"'
             ground, side = blended(accent), blended(accent, "#897c6a", 0.12)
             label = f'<span class="island-nameplate"><img src="{esc(icon)}" alt="" width="40" height="40" loading="lazy" decoding="async"><span><strong>{esc(loc["name"])}</strong><small>{esc(status)}</small></span></span>'
             summary = f'<span class="island-summary">{esc(loc["tagline"])}</span>'
+            cta = f'<span class="island-cta">{esc(ui["go"])} <span aria-hidden="true">↗</span></span>'
             art = island_art(scene, asset_url)
             style = f'--accent:{accent};--island-ground:{ground};--island-side:{side}'
             if href:
-                link_attrs = f'href="{esc(href)}" {attrs}'
-                nodes.append(f'<a class="map-island island-detail-trigger" {link_attrs} style="{style}">{art}{label}{summary}</a>')
-                index_links.append(f'<a class="island-detail-trigger index-link" {link_attrs} aria-label="{esc(loc["name"])}"><img src="{esc(icon)}" alt="" width="30" height="30" loading="lazy"><span>{esc(loc["name"])}</span></a>')
+                # Island cards navigate directly: the old preview dialog showed only
+                # the name / tagline / platform already printed on the card, so it
+                # cost every visitor an extra click and a modal to reach the app.
+                nodes.append(f'<a class="map-island" href="{esc(href)}" style="{style}">{art}{label}{summary}{cta}</a>')
+                index_links.append(f'<a class="index-link" href="{esc(href)}" aria-label="{esc(loc["name"])}"><img src="{esc(icon)}" alt="" width="30" height="30" loading="lazy"><span>{esc(loc["name"])}</span></a>')
             else:
                 nodes.append(f'<div class="map-island" style="{style}">{art}{label}{summary}</div>')
                 index_links.append(f'<span class="index-link"><img src="{esc(icon)}" alt="" width="30" height="30" loading="lazy"><span>{esc(loc["name"])} · {esc(status)}</span></span>')
-        sections.append(f'''<section class="sea-region sea-region--{group}" data-region="{kind}" aria-labelledby="region-{group}">
+        sections.append(f'''<section class="sea-region sea-region--{group}" data-region="{group}" aria-labelledby="region-{group}">
           <div class="region-heading"><div><p>{esc(kicker)}</p><h2 id="region-{group}">{esc(heading)}</h2></div><span>{esc(description)}</span></div>
           <div class="island-cluster">{"".join(nodes)}</div>
         </section>''')
-        index_groups.append(f'<div class="index-group" data-index-region="{kind}"><h3>{esc(heading)}</h3>{"".join(index_links)}</div>')
+        index_groups.append(f'<div class="index-group" data-index-region="{group}"><h3>{esc(heading)}</h3>{"".join(index_links)}</div>')
 
+    # Filters now match the four map regions exactly. Before, "Tools" hid the
+    # reading, creative and utility regions all at once, so filtering could
+    # never show a single region on its own.
+    filter_buttons = "".join(
+        f'<button type="button" data-filter="{g}" aria-pressed="{str(g == "all").lower()}">{esc(ui["all"] if g == "all" else ui[g])}</button>'
+        for g in ("all", "game", "reading", "creative", "utility")
+    )
+    n_islands = len(visible_apps)
+    n_locales = len(site["locales"])
+    strip = (f'<p class="map-strip"><span><strong>{n_islands:02}</strong> {esc(ui["strip_islands"])}</span>'
+             f'<span aria-hidden="true">·</span><span><strong>{n_locales}</strong> {esc(ui["strip_languages"])}</span>'
+             f'<span aria-hidden="true">·</span><span>{esc(ui["strip_maker"])}</span></p>')
+    import json as _json
+    ld_items = [{"@type": "ListItem", "position": i + 1,
+                 "name": app["locales"][locale]["name"],
+                 "url": f"https://{site['githubUser']}.github.io/{locale}/{app['id']}/"}
+                for i, app in enumerate(visible_apps)]
+    ld = _json.dumps({"@context": "https://schema.org", "@type": "WebSite",
+                      "name": hub["title"], "url": f"https://{site['githubUser']}.github.io/{locale}/",
+                      "inLanguage": locale,
+                      "mainEntity": {"@type": "ItemList", "itemListElement": ld_items}},
+                     ensure_ascii=False)
     css = f'<link rel="stylesheet" href="{esc(asset_url("island-hub.css"))}">\n'
     hero_art_url = esc(asset_url("assets/island-hub/hero-compass.webp"))
-    body = f'''<div class="archipelago">
+    head = (f'<link rel="preload" as="image" href="{hero_art_url}" fetchpriority="high">\n' +
+            seo_meta(hub["title"], locale, f"/{locale}/", description=hub.get("subtitle"),
+                     image="assets/island-hub/og-archipelago.png",
+                     theme_light="#bfe3dc", theme_dark="#173b3d", json_ld=ld) + css)
+    body = f'''<a class="skip-link" href="#islands">{esc(ui["skip"])}</a>
+    <div class="archipelago">
       <header class="map-topbar">
         <a class="map-brand" href="/{locale}/"><span class="brand-emblem" aria-hidden="true">DL</span><span><strong>Daniel Lu</strong><small>THE APP ARCHIPELAGO</small></span></a>
         <div class="map-navigation">
-          <nav class="map-filters" aria-label="{esc(ui['filter'])}" hidden><button type="button" data-filter="all" aria-pressed="true">{esc(ui["all"])}</button><button type="button" data-filter="game" aria-pressed="false">{esc(ui["game"])}</button><button type="button" data-filter="tool" aria-pressed="false">{esc(ui["tool"])}</button></nav>
+          <nav class="map-filters" aria-label="{esc(ui['filter'])}" hidden>{filter_buttons}</nav>
           <details class="map-index"><summary>☰ {esc(ui["list"])}</summary><div class="index-panel">{"".join(index_groups)}</div></details>
           {lang_switch(locale)}
         </div>
       </header>
       <main>
         <section class="map-intro" aria-labelledby="map-title">
-          <div><p class="map-eyebrow">{esc(ui["eyebrow"])}</p><h1 id="map-title">{ui["headline"]}</h1><p class="map-intro-copy">{esc(hub["subtitle"])}</p><a class="explore-link" href="#islands">{esc(ui["explore"])} <span aria-hidden="true">↓</span></a></div>
-          <div class="intro-compass" aria-hidden="true"><span class="compass-north">N</span><img src="{hero_art_url}" alt="" width="256" height="256" fetchpriority="high" decoding="async"><span class="compass-count"><strong>{len(visible_apps):02}</strong><small>{esc(ui["count"])}</small></span></div>
+          <div><p class="map-eyebrow">{esc(ui["eyebrow"])}</p><h1 id="map-title">{ui["headline"]}</h1><p class="map-intro-copy">{esc(hub["subtitle"])}</p>{strip}<a class="explore-link" href="#islands">{esc(ui["explore"])} <span aria-hidden="true">↓</span></a></div>
+          <div class="intro-compass" aria-hidden="true"><span class="compass-north">N</span><img src="{hero_art_url}" alt="" width="256" height="256" fetchpriority="high" decoding="async"><span class="compass-count"><strong>{n_islands:02}</strong><small>{esc(ui["count"])}</small></span></div>
         </section>
-        <div id="islands" class="archipelago-map" aria-label="{esc(ui["map_label"])}">{"".join(sections)}</div>
+        <div id="islands" class="archipelago-map" aria-label="{esc(ui["map_label"])}" tabindex="-1">{"".join(sections)}</div>
       </main>
-      <footer class="map-footer">© {esc(site["owner"])} · <a href="https://github.com/{esc(site["githubUser"])}">GitHub</a></footer>
-      <dialog class="island-dialog" aria-labelledby="dialog-title"><div class="dialog-content"><div class="dialog-top"><span class="dialog-kicker">THE APP ARCHIPELAGO</span><form method="dialog"><button class="dialog-close" aria-label="{esc(ui["close"])}">×</button></form></div><div class="dialog-heading"><img id="dialog-icon" alt="" width="64" height="64"><div><h2 id="dialog-title"></h2><span id="dialog-status"></span></div></div><p id="dialog-description"></p><a id="dialog-link" class="dialog-link" href="/">{esc(ui["visit"])} <span aria-hidden="true">↗</span></a></div></dialog>
+      <footer class="map-footer"><span>{esc(ui["footer_note"])}</span><span>© {esc(site["owner"])} · <a href="https://github.com/{esc(site["githubUser"])}">GitHub</a></span></footer>
     </div>
     <script src="{esc(asset_url("island-hub.js"))}" defer></script>'''
-    return page(hub["title"], body, locale, seo_meta(hub["title"], locale, f"/{locale}/", description=hub.get("subtitle")) + css, body_class="archipelago-page")
+    return page(hub["title"], body, locale, head, body_class="archipelago-page", base_css=False)
