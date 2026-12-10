@@ -9,7 +9,7 @@ def esc(value):
 
 UI = {
     "en": {
-        "eyebrow": "A LITTLE WORLD OF APPS", "headline": "One <em>island</em>.<br>One app.",
+        "eyebrow": "A LITTLE WORLD OF APPS", "headline": "One <em>island</em>.<br>One job. Done well.",
         "explore": "Explore the islands", "count": "islands", "filter": "Explore by type",
         "all": "All", "game": "Play", "reading": "Reading", "creative": "Create", "utility": "Everyday",
         "list": "Island index",
@@ -24,7 +24,7 @@ UI = {
         },
     },
     "zh-hant": {
-        "eyebrow": "WELCOME TO THE APP ARCHIPELAGO", "headline": "一座<em>島</em>，<br>一個 App。",
+        "eyebrow": "WELCOME TO THE APP ARCHIPELAGO", "headline": "小而<em>專注</em>，<br>一座島只解決一件事。",
         "explore": "開始探索", "count": "座島", "filter": "依類型探索",
         "all": "全部", "game": "遊戲", "reading": "閱讀", "creative": "創作", "utility": "日常",
         "list": "島嶼清單",
@@ -39,7 +39,7 @@ UI = {
         },
     },
     "zh-hans": {
-        "eyebrow": "WELCOME TO THE APP ARCHIPELAGO", "headline": "一座<em>岛</em>，<br>一个 App。",
+        "eyebrow": "WELCOME TO THE APP ARCHIPELAGO", "headline": "小而<em>专注</em>，<br>一座岛只解决一件事。",
         "explore": "开始探索", "count": "座岛", "filter": "按类型探索",
         "all": "全部", "game": "游戏", "reading": "阅读", "creative": "创作", "utility": "日常",
         "list": "岛屿清单",
