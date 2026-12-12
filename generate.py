@@ -20,7 +20,7 @@ with open(os.path.join(ROOT, "apps.json"), encoding="utf-8") as f:
 SITE = data["site"]
 LOCALES = SITE["locales"]
 APPS = data["apps"]
-SITE_URL = f"https://{SITE['githubUser']}.github.io"
+SITE_URL = island_hub.SITE_URL
 OG_LOCALE = {"en": "en_US", "zh-hant": "zh_TW", "zh-hans": "zh_CN"}
 
 

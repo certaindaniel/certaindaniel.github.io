@@ -2,6 +2,10 @@
 import html
 import re
 
+# The site's main address. Canonical links, hreflang, the sitemap and JSON-LD all use it.
+# certaindaniel.github.io keeps serving the same pages and points here.
+SITE_URL = "https://certaindaniel.com"
+
 
 def esc(value):
     return html.escape(str(value), quote=True)
@@ -185,10 +189,10 @@ def render_hub(locale, site, apps, asset_url, icon_path, lang_switch, seo_meta, 
     import json as _json
     ld_items = [{"@type": "ListItem", "position": i + 1,
                  "name": app["locales"][locale]["name"],
-                 "url": f"https://{site['githubUser']}.github.io/{locale}/{app['id']}/"}
+                 "url": f"{SITE_URL}/{locale}/{app['id']}/"}
                 for i, app in enumerate(visible_apps)]
     ld = _json.dumps({"@context": "https://schema.org", "@type": "WebSite",
-                      "name": hub["title"], "url": f"https://{site['githubUser']}.github.io/{locale}/",
+                      "name": hub["title"], "url": f"{SITE_URL}/{locale}/",
                       "inLanguage": locale,
                       "mainEntity": {"@type": "ItemList", "itemListElement": ld_items}},
                      ensure_ascii=False)
