@@ -4,4 +4,4 @@ Allow: /app-ads.txt
 User-agent: *
 Allow: /
 
-Sitemap: https://certaindaniel.github.io/sitemap.xml
+Sitemap: https://certaindaniel.com/sitemap.xml
