@@ -11,8 +11,8 @@
   <nav class="lang-switch"><a href="/en/tinykanban/privacy/" class="current">English</a><a href="/zh-hant/tinykanban/privacy/">繁體中文</a><a href="/zh-hans/tinykanban/privacy/">简体中文</a></nav>
   <div class="legal">
     <h1>TinyKanban — Privacy Policy</h1>
-    <p class="updated">Last updated: November 28, 2026</p>
-    <p>TinyKanban is a macOS client for Google Tasks. It has no server of its own: data travels directly between your Mac and Google. The developer cannot see your tasks or your account data.</p>
+    <p class="updated">Last updated: December 14, 2026</p>
+    <p>TinyKanban is a macOS client for Google Tasks. Your tasks travel directly between your Mac and Google; the developer runs no server that receives them and cannot see your tasks or your account data. The only thing that reaches the developer is a problem report you choose to send (see “Report a Problem”).</p>
     <h2>Google user data TinyKanban accesses</h2>
     <p>When you sign in, TinyKanban asks Google for these permissions:</p>
     <p>• <strong>Google Tasks</strong> (<code>https://www.googleapis.com/auth/tasks</code>): your task lists and tasks, including titles, notes, due dates, completion status, and subtasks.</p>
@@ -23,7 +23,7 @@
     <p>• Your email address and basic profile are used only to show which Google account is signed in.</p>
     <p>TinyKanban does not use Google user data for advertising, does not use it to train AI or machine-learning models, and does not let any person read it.</p>
     <h2>Sharing, transfer, and disclosure</h2>
-    <p>TinyKanban does not sell, share, transfer, or disclose Google user data to any third party. The data goes only between your Mac and Google's servers. The developer runs no server, so the developer never receives your data and has none to disclose.</p>
+    <p>TinyKanban does not sell, share, transfer, or disclose Google user data to any third party. Google user data goes only between your Mac and Google's servers. A problem report does not include Google user data, so the developer never receives your tasks or account data unless you type them into the report yourself.</p>
     <h2>Google API Services User Data Policy</h2>
     <p>TinyKanban's use and transfer to any other app of information received from Google APIs will adhere to the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including the Limited Use requirements.</p>
     <h2>How your data is protected</h2>
@@ -31,7 +31,7 @@
     <p>• All requests to Google use encrypted HTTPS connections.</p>
     <p>• Sign-in tokens are stored in the macOS Keychain, which macOS encrypts and protects.</p>
     <p>• Tasks are kept only in memory while the app runs. TinyKanban does not write your tasks to disk and has no offline task database.</p>
-    <p>• Preferences, such as window and display settings, are stored in local app settings and contain no Google user data.</p>
+    <p>• Preferences, such as window and display settings, are stored in local app settings. Today's Focus also stores there the IDs of up to 3 tasks you pin; it stores no titles or notes, and it clears at midnight.</p>
     <p>• If you allow notifications, reminders are scheduled locally through macOS.</p>
     <h2>Data retention and deletion</h2>
     <p>• Task data in memory is discarded when you quit TinyKanban.</p>
@@ -39,8 +39,10 @@
     <p>• You can revoke TinyKanban's access at any time on your <a href="https://myaccount.google.com/permissions">Google Account permissions page</a>. After that, TinyKanban can no longer read or change your data.</p>
     <p>• Your tasks stay in Google Tasks, where Google keeps them until you delete them. TinyKanban stores priority, reminder times, and Kanban status as text in a task's notes, because the Google Tasks API has no fields for them. Other Google Tasks apps may show this text. To remove it, edit the note or delete the task.</p>
     <p>• Deleting the app removes its local settings. TinyKanban keeps no copy of your data anywhere else.</p>
+    <h2>Report a Problem (optional, sent through Cloudflare and Slack)</h2>
+    <p>If you open Settings → Report a Problem and click Send, TinyKanban sends the message you typed, a screenshot only if you choose one, and the app version and build number, your macOS version and your language/region setting. It does not include your Google account, email address, tasks or sign-in tokens. It goes through our relay service on Cloudflare to the developer's Slack workspace, which is for internal use only. The relay briefly uses your IP address to limit how often reports can be sent, and our relay code does not save your message or IP address. Cloudflare (Cloudflare, Inc.) runs the relay on our behalf as a service provider (processor), under <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare's Privacy Policy</a>. Slack (Slack Technologies, LLC) delivers and stores it on our behalf as a service provider (processor), under <a href="https://slack.com/trust/privacy/privacy-policy">Slack's Privacy Policy</a>. Nothing is sent until you click Send, and the form has no name or email field: we only get your contact details if you type them into the message. We keep reports only as long as needed to answer and fix the issue; to have one deleted, email <a href="mailto:certain.daniel@gmail.com">certain.daniel@gmail.com</a>.</p>
     <h2>Third-party services</h2>
-    <p>TinyKanban has no analytics, advertising, or tracking SDKs. It connects only to Google's sign-in and API services.</p>
+    <p>TinyKanban has no analytics, advertising, or tracking SDKs. It connects to Google's sign-in and API services, and to Cloudflare and Slack only when you send a problem report.</p>
     <h2>Children</h2>
     <p>TinyKanban is a general-purpose productivity app and is not directed at children under 13.</p>
     <h2>Contact</h2>

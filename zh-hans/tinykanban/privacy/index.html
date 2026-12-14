@@ -11,8 +11,8 @@
   <nav class="lang-switch"><a href="/en/tinykanban/privacy/">English</a><a href="/zh-hant/tinykanban/privacy/">繁體中文</a><a href="/zh-hans/tinykanban/privacy/" class="current">简体中文</a></nav>
   <div class="legal">
     <h1>TinyKanban — 隐私政策</h1>
-    <p class="updated">最后更新：2026 年 11 月 28 日</p>
-    <p>TinyKanban 是 Google Tasks 的 macOS 客户端，没有自己的服务器，数据直接在你的 Mac 与 Google 之间传输。开发者看不到你的任务或账号数据。</p>
+    <p class="updated">最后更新：2026 年 12 月 14 日</p>
+    <p>TinyKanban 是 Google Tasks 的 macOS 客户端，你的任务直接在你的 Mac 与 Google 之间传输；开发者没有接收这些数据的服务器，看不到你的任务或账号数据。唯一会送到开发者手上的，是你自己选择发送的问题反馈（见“反馈问题”）。</p>
     <h2>TinyKanban 访问的 Google 用户数据</h2>
     <p>登录时，TinyKanban 会向 Google 请求以下权限：</p>
     <p>• <strong>Google Tasks</strong>（<code>https://www.googleapis.com/auth/tasks</code>）：你的任务列表与任务，包括标题、备注、截止日期、完成状态和子任务。</p>
@@ -23,7 +23,7 @@
     <p>• 电子邮件地址与基本个人资料只用于显示当前登录的是哪个 Google 账号。</p>
     <p>TinyKanban 不会把 Google 用户数据用于广告，不会用于训练 AI 或机器学习模型，也不会让任何人阅读。</p>
     <h2>分享、传输与披露</h2>
-    <p>TinyKanban 不会出售、分享、传输或披露 Google 用户数据给任何第三方。数据只在你的 Mac 与 Google 服务器之间传输。开发者没有服务器，所以从不会收到你的数据，也没有数据可以披露。</p>
+    <p>TinyKanban 不会出售、分享、传输或披露 Google 用户数据给任何第三方。Google 用户数据只在你的 Mac 与 Google 服务器之间传输。问题反馈不含 Google 用户数据，所以除非你自己把任务或账号数据写进反馈，开发者不会收到它们。</p>
     <h2>Google API 服务用户数据政策</h2>
     <p>TinyKanban 对从 Google API 获取的信息的使用及向其他 App 的传输，将遵守 <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>，包括其中的 Limited Use 要求。</p>
     <h2>数据保护方式</h2>
@@ -31,7 +31,7 @@
     <p>• 所有对 Google 的请求都使用加密的 HTTPS 连接。</p>
     <p>• 登录凭证存储在 macOS 钥匙串，由 macOS 加密保护。</p>
     <p>• 任务只在 App 运行时保留在内存中。TinyKanban 不会把任务写入磁盘，也没有离线任务数据库。</p>
-    <p>• 偏好设置（例如窗口与显示设置）存储在本地 App 设置中，不含 Google 用户数据。</p>
+    <p>• 偏好设置（例如窗口与显示设置）存储在本地 App 设置中。“今日焦点”也会在这里存下你固定的最多 3 项任务的 ID，不存标题或备注，每天午夜清空。</p>
     <p>• 如果你允许通知，提醒会通过 macOS 在本地安排。</p>
     <h2>数据保留与删除</h2>
     <p>• 内存中的任务数据会在你退出 TinyKanban 时清除。</p>
@@ -39,8 +39,10 @@
     <p>• 你可以随时到 <a href="https://myaccount.google.com/permissions">Google 账号权限页面</a>撤销 TinyKanban 的访问权限。撤销后，TinyKanban 就无法再读取或更改你的数据。</p>
     <p>• 任务留在 Google Tasks，由 Google 保存到你删除为止。由于 Google Tasks API 没有对应字段，TinyKanban 会把优先级、提醒时间和看板状态以文字存入任务备注，其他 Google Tasks App 可能会显示这些文字。要移除，请编辑备注或删除任务。</p>
     <p>• 删除 App 会一并移除它的本地设置。TinyKanban 不会在其他地方保留你的数据副本。</p>
+    <h2>反馈问题（可选，经 Cloudflare 与 Slack 发送）</h2>
+    <p>当你打开“设置 → 反馈问题”并点击发送，TinyKanban 会发送你输入的文字、你选择附上的截图（没选就不发），以及 App 版本与构建号、macOS 版本和语言／地区设置。内容不含你的 Google 账号、Email、任务或登录凭证。反馈会经由我们在 Cloudflare 上的转发服务，送到开发者内部使用的 Slack 工作区。转发服务会短暂使用你的 IP 地址来限制发送频率，我们的转发程序不会保存你的消息或 IP 地址。Cloudflare（Cloudflare, Inc.）以服务提供者（受托处理者）身份代我们执行转发，适用 <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare 隐私政策</a>。Slack（Slack Technologies, LLC）以服务提供者（受托处理者）身份代我们传递并保存反馈，适用 <a href="https://slack.com/trust/privacy/privacy-policy">Slack 隐私政策</a>。点击发送前不会发出任何内容；表单没有姓名或 Email 栏位，除非你自己写在消息里，我们不会取得你的联系方式。反馈只保留到回复并修复问题为止；如需删除，请发邮件到 <a href="mailto:certain.daniel@gmail.com">certain.daniel@gmail.com</a>。</p>
     <h2>第三方服务</h2>
-    <p>TinyKanban 没有分析、广告或跟踪 SDK，只连接 Google 的登录与 API 服务。</p>
+    <p>TinyKanban 没有分析、广告或跟踪 SDK。它会连接 Google 的登录与 API 服务；只有在你发送问题反馈时，才会连接 Cloudflare 与 Slack。</p>
     <h2>儿童</h2>
     <p>TinyKanban 是通用的效率 App，并非面向未满 13 岁的儿童。</p>
     <h2>联系方式</h2>
