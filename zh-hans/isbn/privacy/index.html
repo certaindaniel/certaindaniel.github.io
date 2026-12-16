@@ -54,10 +54,10 @@
     （设置为仅限本机、不进入 iCloud 备份），只会用于你发出的查询请求，不会发送给开发者。</p>
 
     <h2>相机与照片</h2>
-    <p>相机权限仅用于扫描书籍 ISBN 条码与拍摄封面照片。选取照片只用于选择封面图片，或在 iOS 版中选择意见反馈截图。条码扫描影像及你拍摄或选择的封面照片只在设备上处理，不会上传到开发者的任何服务器。若你在 iOS 版的意见反馈中附上截图，截图会按下方说明通过 Slack 发送。</p>
+    <p>相机权限仅用于扫描书籍 ISBN 条码与拍摄封面照片。选取照片只用于选择封面图片，或在 iOS 版中选择意见反馈截图。条码扫描影像及你拍摄或选择的封面照片只在设备上处理，不会上传到开发者的任何服务器。若你在 iOS 版的意见反馈中附上截图，截图会按下方说明发送。</p>
 
-    <h2>意见反馈（仅限 iOS；可选，通过 Slack 发送）</h2>
-    <p>若你在“设置 → 意见反馈”按下发送，App 会发送你输入的消息、你自行从相册选择的截图（如有），以及 App 版本与构建号、iOS 版本、语言与地区设置。这些内容会发送到开发者 Slack 工作区中的私有频道。Slack（Slack Technologies, LLC）以服务提供商（数据处理者）的身份代我们传送并保存，适用 <a href="https://slack.com/trust/privacy/privacy-policy">Slack 隐私政策</a>。在你按下“发送”之前不会发送任何内容；表单没有姓名或电子邮件字段；只有在你于消息或截图中提供联系方式时，我们才会通过此表单获得。反馈只保留到回复并修复问题所需的时间；如需删除某条反馈，请发邮件至 <a href="mailto:certain.daniel+support@gmail.com">certain.daniel+support@gmail.com</a>。</p>
+    <h2>意见反馈（iOS 版；可选，经 Cloudflare 与 Slack 发送）</h2>
+    <p>若你在“设置 → 意见反馈”按下发送，App 会发送你输入的消息、你自行从相册选择的截图（如有），以及 App 版本与构建号、iOS 版本、语言与地区设置。这些内容会经由我们在 Cloudflare 上的转发服务，发送到开发者 Slack 工作区中的私有频道（1.6 及更早版本直接发送到 Slack）。转发服务会短暂使用你的 IP 地址来限制发送频率，我们的转发程序不会存储你的消息或 IP 地址。Cloudflare（Cloudflare, Inc.）以服务提供商（数据处理者）的身份代我们执行转发，适用 <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare 隐私政策</a>。Slack（Slack Technologies, LLC）以服务提供商（数据处理者）的身份代我们传送并保存，适用 <a href="https://slack.com/trust/privacy/privacy-policy">Slack 隐私政策</a>。在你按下“发送”之前不会发送任何内容；表单没有姓名或电子邮件字段；只有在你于消息或截图中提供联系方式时，我们才会通过此表单获得。反馈只保留到回复并修复问题所需的时间；如需删除某条反馈，请发邮件至 <a href="mailto:certain.daniel+support@gmail.com">certain.daniel+support@gmail.com</a>。</p>
 
     <h2>个人信息</h2>
     <p>本 App 不需要注册账号，开发者也不会要求你提供姓名、电子邮件、电话号码或位置信息。不过，若你在意见反馈中提供个人数据，开发者可能会收到并储存这些内容。在 iOS 版中，书名、作者、出版社或简介中的个人数据也可能会发送并储存到云端书库缓存，并提供给其他用户。广告相关设备标识符的处理见上方「广告」章节。</p>
@@ -79,7 +79,7 @@
       <li><strong>传输安全。</strong>App 本身只允许 HTTPS 连接（已停用明文 HTTP 流量），包括与 Google Books、Open Library、纪伊国屋及云端书库缓存的连接。Google Mobile Ads SDK／UMP、Google Play 结算服务与 Google ML Kit 等第三方 SDK 会依 Google 的政策自行处理其数据传输。</li>
       <li><strong>相机与照片。</strong>相机只用来扫描条码。Google ML Kit 会在你的设备上处理相机影像，App 不会储存或上传影像。ML Kit 可能会将设备与 App 信息、每次安装专属的标识符，以及性能与诊断数据发送给 Google，用于诊断与使用情况分析，但不会发送影像或扫描结果（详见 <a href="https://developers.google.com/ml-kit/android-data-disclosure">ML Kit 数据披露说明</a>）。你会通过 Android 照片选择工具选取封面图片，因此 App 不会要求相册访问权限。选取的封面会储存在 App 的储存空间中，不会上传给开发者，但可能会如上所述纳入 Android 备份。</li>
       <li><strong>通知与日历。</strong>提醒由 App 在你的设备上安排及显示，不是由服务器发送。在 Android 13 以上版本，App 会要求通知权限。若你选择将到期日加入日历，App 会打开你的日历 App，并预先填入书名、作者、ISBN、到期日与出借人姓名（如有）。只有在你于日历 App 中确认后，才会新增活动；App 不会要求日历访问权限。日历 App 可能会按其设置与政策同步该活动。</li>
-      <li><strong>意见反馈。</strong>意见反馈为可选功能。只有在你于「设置 → 问题反馈」按下「发送」时，App 才会发送你的消息、App 名称、版本与构建号、Android 版本与 API 级别、设备品牌与型号，以及语言与地区设置。不会发送截图。这些内容会发送到开发者 Slack 工作区中的频道。Slack（Slack Technologies, LLC）代我们传送并保存，适用 <a href="https://slack.com/trust/privacy/privacy-policy">Slack 隐私政策</a>。反馈只保留到回复并修复问题所需的时间；如需删除某条反馈，请发邮件至 <a href="mailto:certain.daniel+support@gmail.com">certain.daniel+support@gmail.com</a>。</li>
+      <li><strong>意见反馈。</strong>意见反馈为可选功能。只有在你于「设置 → 问题反馈」按下「发送」时，App 才会发送你的消息、App 名称、版本与构建号、Android 版本与 API 级别、设备品牌与型号，以及语言与地区设置。不会发送截图。这些内容会经由我们在 Cloudflare 上的转发服务，发送到开发者 Slack 工作区中的频道（1.0.1 及更早版本直接发送到 Slack）。转发服务会短暂使用你的 IP 地址来限制发送频率，不会存储你的消息或 IP 地址。Cloudflare（Cloudflare, Inc.）代我们执行转发，适用 <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare 隐私政策</a>；Slack（Slack Technologies, LLC）代我们传送并保存，适用 <a href="https://slack.com/trust/privacy/privacy-policy">Slack 隐私政策</a>。反馈只保留到回复并修复问题所需的时间；如需删除某条反馈，请发邮件至 <a href="mailto:certain.daniel+support@gmail.com">certain.daniel+support@gmail.com</a>。</li>
       <li><strong>删除数据。</strong>卸载 App，或在 Android「设置」中清除 App 数据，会删除 App 储存在该设备上的数据。<strong>这不一定会删除 Google 账号备份或其他设备上的副本；重新安装 App 时，Android 也可能会恢复备份。</strong>你可以在设备的备份设置或 Google 云端硬盘中管理或删除备份。你新增的日历活动与分享出去的图片须另外删除。删除 App 数据不会移除已发送的意见反馈，也不会移除云端书库缓存中的书籍数据与缺少 ISBN 的登记记录；这些数据不含账号或设备标识符。</li>
     </ul>
 
