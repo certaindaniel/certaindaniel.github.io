@@ -812,7 +812,7 @@
             "No account — data generation is fully on-device; the free version shows ads, Pro removes them",
             "Built for developers & QA testing apps that read HealthKit or Health Connect",
             "On Android, writes steps, distance and exercise sessions to Health Connect",
-            "Pick the sample shape: one sample per session, or a per-minute split in an HKWorkout"
+            "Pick the sample shape: one sample per session, or a per-minute split wrapped in a workout (HKWorkout on iPhone, exercise session on Android)"
           ],
           "qa": [
             {
@@ -829,11 +829,11 @@
             },
             {
               "q": "Does it cost anything?",
-              "a": "The 100-step and 1,000-step datasets are free forever. Unlocking 2,000+ step datasets is a one-time purchase, no subscription."
+              "a": "The 100-step and 1,000-step datasets are free, with a daily limit (watching an optional ad adds uses). A one-time purchase unlocks the 2,000+ step datasets, removes the daily limit and the ads — no subscription. Same on iPhone and Android."
             },
             {
               "q": "Can I control how the samples are written?",
-              "a": "Yes. Sample Shape writes a session either as one step sample covering the whole window, or split into per-minute samples bundled in an HKWorkout — so you can exercise both paths your app might take. Whether distance is written alongside, and whether samples are tagged user-entered or device-recorded, are separate switches."
+              "a": "Yes. Sample Shape writes a session either as one step sample covering the whole window, or split into per-minute samples wrapped in a workout — an HKWorkout on iPhone, an exercise session in Health Connect on Android — so you can exercise both paths your app might take. Whether distance is written alongside, and whether samples are tagged user-entered or not, are separate switches."
             },
             {
               "q": "Another app doesn't count the steps TinyWalk wrote — why?",
@@ -852,7 +852,7 @@
             "免註冊——資料產生完全在裝置上完成；免費版含廣告，升級 Pro 即移除",
             "專為開發者與 QA 測試讀取 HealthKit 或 Health Connect 的 App 設計",
             "Android 版將步數、距離與運動時段寫入 Health Connect",
-            "可選樣本寫法：整段寫成一筆，或拆成每分鐘樣本並包進 HKWorkout"
+            "可選樣本寫法：整段寫成一筆，或拆成每分鐘樣本並包進運動紀錄（iPhone 為 HKWorkout，Android 為運動時段）"
           ],
           "qa": [
             {
@@ -869,11 +869,11 @@
             },
             {
               "q": "需要付費嗎？",
-              "a": "100 步與 1,000 步的資料集永久免費；解鎖 2,000 步以上的資料集是一次性購買，沒有訂閱。"
+              "a": "100 步與 1,000 步的資料集免費，每天有使用次數上限（可自選看廣告增加次數）；一次性購買解鎖 2,000 步以上的資料集，並取消每日上限與廣告，沒有訂閱。iPhone 與 Android 相同。"
             },
             {
               "q": "可以控制資料怎麼寫入嗎？",
-              "a": "可以。「樣本寫法」能把一次產生寫成涵蓋整段時間的單一步數樣本，或拆成每分鐘樣本並包進 HKWorkout，讓你測試 App 兩種可能的讀取路徑。距離要不要一併寫入、樣本標記為手動輸入或裝置自動記錄，也都是各自獨立的開關。"
+              "a": "可以。「樣本寫法」能把一次產生寫成涵蓋整段時間的單一步數樣本，或拆成每分鐘樣本並包進運動紀錄——iPhone 是 HKWorkout，Android 是 Health Connect 的運動時段——讓你測試 App 兩種可能的讀取路徑。距離要不要一併寫入、樣本是否標記為手動輸入，也都是各自獨立的開關。"
             },
             {
               "q": "其他 App 沒有算到 TinyWalk 寫入的步數？",
@@ -892,7 +892,7 @@
             "免注册——数据生成完全在设备上完成；免费版含广告，升级 Pro 即移除",
             "专为开发者与 QA 测试读取 HealthKit 或 Health Connect 的 App 设计",
             "Android 版将步数、距离与运动时段写入 Health Connect",
-            "可选样本写法：整段写成一条，或拆成每分钟样本并包进 HKWorkout"
+            "可选样本写法：整段写成一条，或拆成每分钟样本并包进运动记录（iPhone 为 HKWorkout，Android 为运动时段）"
           ],
           "qa": [
             {
@@ -909,11 +909,11 @@
             },
             {
               "q": "需要付费吗？",
-              "a": "100 步与 1,000 步的数据集永久免费；解锁 2,000 步以上的数据集是一次性购买，没有订阅。"
+              "a": "100 步与 1,000 步的数据集免费，每天有使用次数上限（可自选看广告增加次数）；一次性购买解锁 2,000 步以上的数据集，并取消每日上限与广告，没有订阅。iPhone 与 Android 相同。"
             },
             {
               "q": "可以控制数据怎么写入吗？",
-              "a": "可以。「样本写法」能把一次生成写成涵盖整段时间的单条步数样本，或拆成每分钟样本并包进 HKWorkout，让你测试 App 两种可能的读取路径。距离要不要一并写入、样本标记为手动输入或设备自动记录，也都是各自独立的开关。"
+              "a": "可以。「样本写法」能把一次生成写成涵盖整段时间的单条步数样本，或拆成每分钟样本并包进运动记录——iPhone 是 HKWorkout，Android 是 Health Connect 的运动时段——让你测试 App 两种可能的读取路径。距离要不要一并写入、样本是否标记为手动输入，也都是各自独立的开关。"
             },
             {
               "q": "其他 App 没有算到 TinyWalk 写入的步数？",
