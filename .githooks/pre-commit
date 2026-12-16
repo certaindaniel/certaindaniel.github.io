@@ -6,3 +6,8 @@ python3 "$(git rev-parse --show-toplevel)/tools/check_i18n.py" || {
   echo "pre-commit: i18n check failed — fix every FAIL above (all three languages), then commit again." >&2
   exit 1
 }
+# An app on Google Play must not read as iOS-only (and its closed-test page must be a redirect).
+python3 "$(git rev-parse --show-toplevel)/tools/check_platform_copy.py" || {
+  echo "pre-commit: platform copy check failed — an app with playStoreUrl still reads iOS-only; fix apps.json copy in all three languages." >&2
+  exit 1
+}

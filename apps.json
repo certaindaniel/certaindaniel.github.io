@@ -637,43 +637,43 @@
       "locales": {
         "en": {
           "name": "ISBN Book Manager",
-          "tagline": "Scan a barcode, get the book cataloged instantly. Track buy price, sell price and profit, with iCloud sync — one purchase, no subscription.",
-          "promo": "Scan a barcode, get the book cataloged instantly. Track buy price, sell price and profit — with iCloud sync across your devices in the full version.",
+          "tagline": "Scan a barcode, get the book cataloged instantly. Track buy price, sell price and profit — one purchase, no subscription.",
+          "promo": "Scan a barcode, get the book cataloged instantly. Track buy price, sell price and profit. On iPhone and iPad the full version also syncs your library via iCloud (not available on Android).",
           "cta": "View on the App Store",
           "features": [
             "Scan an ISBN barcode to auto-catalog the book",
             "Track buy price, sell price and profit per book",
             "Prices shown in your region's currency",
             "Sales statistics at a glance",
-            "iCloud sync across your iPhone and iPad (full version)",
+            "iOS full version: iCloud sync across your iPhone and iPad (not available on Android)",
             "Free for up to 20 books; one purchase unlocks unlimited — no subscription"
           ]
         },
         "zh-hant": {
           "name": "ISBN 書籍管理",
-          "tagline": "掃一下條碼，書籍自動建檔。買賣價格與利潤一目了然，iCloud 跨裝置同步，一次買斷無訂閱。",
-          "promo": "掃一下條碼，書籍自動建檔。買入價、售出價與利潤一目了然——完整版還能用 iCloud 在你的裝置間共用同一份書庫。",
+          "tagline": "掃一下條碼，書籍自動建檔。買賣價格與利潤一目了然，一次買斷無訂閱。",
+          "promo": "掃一下條碼，書籍自動建檔。買入價、售出價與利潤一目了然——iPhone 與 iPad 的完整版還能用 iCloud 共用同一份書庫（Android 版不支援同步）。",
           "cta": "在 App Store 查看",
           "features": [
             "掃描 ISBN 條碼自動建檔",
             "記錄每本書的買入價、售出價與利潤",
             "金額以你所在地區的幣別顯示",
             "銷售統計一目了然",
-            "iCloud 跨裝置同步，iPhone 與 iPad 共用同一份書庫（完整版）",
+            "iOS 完整版：iCloud 跨裝置同步，iPhone 與 iPad 共用同一份書庫（Android 版不支援）",
             "免費版可建檔 20 本；一次購買解鎖無上限，無訂閱"
           ]
         },
         "zh-hans": {
           "name": "ISBN 书籍管理",
-          "tagline": "扫一下条码，书籍自动建档。买卖价格与利润一目了然，iCloud 跨设备同步，一次买断无订阅。",
-          "promo": "扫一下条码，书籍自动建档。买入价、售出价与利润一目了然——完整版还能用 iCloud 在你的设备间共用同一份书库。",
+          "tagline": "扫一下条码，书籍自动建档。买卖价格与利润一目了然，一次买断无订阅。",
+          "promo": "扫一下条码，书籍自动建档。买入价、售出价与利润一目了然——iPhone 与 iPad 的完整版还能用 iCloud 共用同一份书库（Android 版不支持同步）。",
           "cta": "在 App Store 查看",
           "features": [
             "扫描 ISBN 条码自动建档",
             "记录每本书的买入价、售出价与利润",
             "金额以你所在地区的币别显示",
             "销售统计一目了然",
-            "iCloud 跨设备同步，iPhone 与 iPad 共用同一份书库（完整版）",
+            "iOS 完整版：iCloud 跨设备同步，iPhone 与 iPad 共用同一份书库（Android 版不支持）",
             "免费版可建档 20 本；一次购买解锁无上限，无订阅"
           ]
         }
@@ -804,24 +804,24 @@
         "en": {
           "name": "TinyWalk",
           "tagline": "Generate step count & health test data on iPhone and Android, for developers testing HealthKit and Health Connect apps.",
-          "promo": "Generate realistic HealthKit step and workout samples on-device, in seconds. No account needed.",
+          "promo": "Generate realistic step and workout samples on-device in seconds — into HealthKit on iPhone, Health Connect on Android. No account needed.",
           "cta": "View on the App Store",
           "features": [
             "Generate realistic step count & workout samples",
-            "Writes directly into HealthKit on your device",
+            "On iPhone, writes directly into HealthKit on your device",
             "No account — data generation is fully on-device; the free version shows ads, Pro removes them",
-            "Built for developers & QA testing HealthKit apps",
+            "Built for developers & QA testing apps that read HealthKit or Health Connect",
             "On Android, writes steps, distance and exercise sessions to Health Connect",
             "Pick the sample shape: one sample per session, or a per-minute split in an HKWorkout"
           ],
           "qa": [
             {
               "q": "What does this app actually do?",
-              "a": "TinyWalk is a tool for developers and QA testers: it generates structurally correct step and health test data on your own iPhone, so you can verify apps that read this kind of data."
+              "a": "TinyWalk is a tool for developers and QA testers: it generates structurally correct step and health test data on your own iPhone or Android phone, so you can verify apps that read this kind of data."
             },
             {
               "q": "Where does the generated data show up?",
-              "a": "It's written directly into the Health app, tagged as coming from TinyWalk, and can be deleted anytime from the Health app."
+              "a": "On iPhone it's written directly into the Health app; on Android, into Health Connect. Either way it's tagged as coming from TinyWalk and can be deleted anytime from the Health app or Health Connect."
             },
             {
               "q": "Is the data real?",
@@ -837,31 +837,31 @@
             },
             {
               "q": "Another app doesn't count the steps TinyWalk wrote — why?",
-              "a": "TinyWalk writes synthetic step data to the Health app. Whether other apps read that data, and how they count it, is up to each app and outside our control. TinyWalk is not supported for any use where steps earn rewards. If the steps don't appear in the Health app itself, check in iOS Settings that TinyWalk still has write access to Health data (worth re-checking after an iOS update), then let us know via Settings → Report a Problem in the app."
+              "a": "TinyWalk writes synthetic step data to the Health app (iPhone) or Health Connect (Android). Whether other apps read that data, and how they count it, is up to each app and outside our control. TinyWalk is not supported for any use where steps earn rewards. If the steps don't appear in the Health app or Health Connect itself, check that TinyWalk still has write access — on iPhone in iOS Settings → Health (worth re-checking after an iOS update), on Android in Health Connect's app permissions — then let us know via Settings → Report a Problem in the app."
             }
           ]
         },
         "zh-hant": {
           "name": "TinyWalk",
           "tagline": "在 iPhone 與 Android 上產生步數與健康測試資料，供開發者驗證讀取健康資料的 App。",
-          "promo": "iOS 開發者工具：在真機上產生結構正確的 HealthKit 合成測試資料，供開發與 QA 驗證讀取 HealthKit 的 App。",
+          "promo": "開發者工具：在 iPhone 寫入 HealthKit、在 Android 寫入 Health Connect，幾秒產生結構正確的合成步數測試資料，供開發與 QA 驗證讀取健康資料的 App。",
           "cta": "在 App Store 查看",
           "features": [
             "產生逼真的步數與運動測試資料",
-            "直接寫入裝置上的 HealthKit",
+            "iPhone 版直接寫入裝置上的 HealthKit",
             "免註冊——資料產生完全在裝置上完成；免費版含廣告，升級 Pro 即移除",
-            "專為開發者與 QA 測試 HealthKit App 設計",
+            "專為開發者與 QA 測試讀取 HealthKit 或 Health Connect 的 App 設計",
             "Android 版將步數、距離與運動時段寫入 Health Connect",
             "可選樣本寫法：整段寫成一筆，或拆成每分鐘樣本並包進 HKWorkout"
           ],
           "qa": [
             {
               "q": "這個 App 是做什麼的？",
-              "a": "TinyWalk 是給開發者、QA 測試人員用的工具：在你自己的 iPhone 上產生結構正確的步數與健康測試資料，方便驗證會讀取這類資料的 App。"
+              "a": "TinyWalk 是給開發者、QA 測試人員用的工具：在你自己的 iPhone 或 Android 手機上產生結構正確的步數與健康測試資料，方便驗證會讀取這類資料的 App。"
             },
             {
               "q": "產生的資料會出現在哪裡？",
-              "a": "會直接寫進「健康」App，來源標記為 TinyWalk，隨時可以在「健康」App 裡刪除。"
+              "a": "iPhone 會直接寫進「健康」App，Android 會寫進 Health Connect；來源都標記為 TinyWalk，隨時可以在「健康」App 或 Health Connect 裡刪除。"
             },
             {
               "q": "資料是真的嗎？",
@@ -877,31 +877,31 @@
             },
             {
               "q": "其他 App 沒有算到 TinyWalk 寫入的步數？",
-              "a": "TinyWalk 負責把合成的步數資料寫入「健康」App；其他 App 是否讀取、如何計算這些資料，由各 App 自行決定，我們無法控制。TinyWalk 不支援用於以步數換取獎勵的情境。如果連「健康」App 裡都沒有出現這些步數，請到 iOS「設定」的健康資料權限確認 TinyWalk 的寫入權限仍為開啟（iOS 更新後建議重新確認一次），並透過 App 內「設定 → 問題回報」告訴我們。"
+              "a": "TinyWalk 負責把合成的步數資料寫入「健康」App（iPhone）或 Health Connect（Android）；其他 App 是否讀取、如何計算這些資料，由各 App 自行決定，我們無法控制。TinyWalk 不支援用於以步數換取獎勵的情境。如果連「健康」App 或 Health Connect 裡都沒有出現這些步數，請確認 TinyWalk 的寫入權限仍為開啟——iPhone 在 iOS「設定」的健康資料權限（iOS 更新後建議重新確認一次），Android 在 Health Connect 的 App 權限——並透過 App 內「設定 → 問題回報」告訴我們。"
             }
           ]
         },
         "zh-hans": {
           "name": "TinyWalk",
           "tagline": "在 iPhone 与 Android 上生成步数与健康测试数据，供开发者验证读取健康数据的 App。",
-          "promo": "iOS 开发者工具：在真机上生成结构正确的 HealthKit 合成测试数据，供开发与 QA 验证读取 HealthKit 的 App。",
+          "promo": "开发者工具：在 iPhone 写入 HealthKit、在 Android 写入 Health Connect，几秒生成结构正确的合成步数测试数据，供开发与 QA 验证读取健康数据的 App。",
           "cta": "在 App Store 查看",
           "features": [
             "生成逼真的步数与运动测试数据",
-            "直接写入设备上的 HealthKit",
+            "iPhone 版直接写入设备上的 HealthKit",
             "免注册——数据生成完全在设备上完成；免费版含广告，升级 Pro 即移除",
-            "专为开发者与 QA 测试 HealthKit App 设计",
+            "专为开发者与 QA 测试读取 HealthKit 或 Health Connect 的 App 设计",
             "Android 版将步数、距离与运动时段写入 Health Connect",
             "可选样本写法：整段写成一条，或拆成每分钟样本并包进 HKWorkout"
           ],
           "qa": [
             {
               "q": "这个 App 是做什么的？",
-              "a": "TinyWalk 是给开发者、QA 测试人员用的工具：在你自己的 iPhone 上生成结构正确的步数与健康测试数据，方便验证会读取这类数据的 App。"
+              "a": "TinyWalk 是给开发者、QA 测试人员用的工具：在你自己的 iPhone 或 Android 手机上生成结构正确的步数与健康测试数据，方便验证会读取这类数据的 App。"
             },
             {
               "q": "生成的数据会出现在哪里？",
-              "a": "会直接写进「健康」App，来源标记为 TinyWalk，随时可以在「健康」App 里删除。"
+              "a": "iPhone 会直接写进「健康」App，Android 会写进 Health Connect；来源都标记为 TinyWalk，随时可以在「健康」App 或 Health Connect 里删除。"
             },
             {
               "q": "数据是真的吗？",
@@ -917,7 +917,7 @@
             },
             {
               "q": "其他 App 没有算到 TinyWalk 写入的步数？",
-              "a": "TinyWalk 负责把合成的步数数据写入「健康」App；其他 App 是否读取、如何计算这些数据，由各 App 自行决定，我们无法控制。TinyWalk 不支持用于以步数换取奖励的场景。如果连「健康」App 里都没有出现这些步数，请到 iOS「设置」的健康数据权限确认 TinyWalk 的写入权限仍为开启（iOS 更新后建议重新确认一次），并通过 App 内「设置 → 问题反馈」告诉我们。"
+              "a": "TinyWalk 负责把合成的步数数据写入「健康」App（iPhone）或 Health Connect（Android）；其他 App 是否读取、如何计算这些数据，由各 App 自行决定，我们无法控制。TinyWalk 不支持用于以步数换取奖励的场景。如果连「健康」App 或 Health Connect 里都没有出现这些步数，请确认 TinyWalk 的写入权限仍为开启——iPhone 在 iOS「设置」的健康数据权限（iOS 更新后建议重新确认一次），Android 在 Health Connect 的 App 权限——并通过 App 内「设置 → 问题反馈」告诉我们。"
             }
           ]
         }
