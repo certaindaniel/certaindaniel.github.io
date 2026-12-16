@@ -384,7 +384,9 @@ def app_html(app, locale):
     # Android closed-test guide, discovered by convention like privacy/support:
     # drop {locale}/{id}/android-test/index.html and the hero gets a button to it.
     android_test_link = ""
-    if os.path.isfile(os.path.join(ROOT, locale, app["id"], "android-test", "index.html")):
+    # Once the app is on Google Play the closed-test guide is obsolete; the old
+    # android-test/ pages stay only as redirects, so no button for them.
+    if not app.get("playStoreUrl") and os.path.isfile(os.path.join(ROOT, locale, app["id"], "android-test", "index.html")):
         android_test_labels = {
             "en": "Join the Android test",
             "zh-hant": "加入 Android 版測試",
