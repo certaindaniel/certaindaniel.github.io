@@ -498,11 +498,18 @@ for locale in LOCALES:
                 write(f"{locale}/{app['id']}/index.html", app_html(app, locale))
 
 # Sitemap for the pages this generator owns (hubs + flagship app pages + root).
+# An app with `siteUrl` gets only a noindex redirect at /{locale}/{id}/, and
+# listing a noindex page makes Search Console report "Submitted URL marked
+# 'noindex'"; list the app's own site instead when it lives on this domain.
 _sitemap_urls = ["", "/en/", "/zh-hant/", "/zh-hans/"]
 for locale in LOCALES:
     for app in APPS:
-        if app.get("flagship"):
+        if app.get("flagship") and not app.get("siteUrl"):
             _sitemap_urls.append(f"/{locale}/{app['id']}/")
+for app in APPS:
+    site_url = app.get("siteUrl") or ""
+    if app.get("flagship") and site_url.startswith("/") and not site_url.startswith("//"):
+        _sitemap_urls.append(site_url)
 _sitemap = ('<?xml version="1.0" encoding="UTF-8"?>\n'
             '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
             "".join(f'  <url><loc>{SITE_URL}{u}</loc></url>\n' for u in sorted(set(_sitemap_urls))) +
