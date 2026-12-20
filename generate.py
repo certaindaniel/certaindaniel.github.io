@@ -270,6 +270,7 @@ LIGHTBOX_LABELS = {
         "prev": "Previous screenshot",
         "next": "Next screenshot",
         "counter": "Screenshot {n} of {total}",
+        "alt": "{name} screenshot {n}",
     },
     "zh-hant": {
         "enlarge": "放大第 {n} 張截圖，共 {total} 張",
@@ -278,6 +279,7 @@ LIGHTBOX_LABELS = {
         "prev": "上一張截圖",
         "next": "下一張截圖",
         "counter": "第 {n} / {total} 張",
+        "alt": "{name} 截圖 {n}",
     },
     "zh-hans": {
         "enlarge": "放大第 {n} 张截图，共 {total} 张",
@@ -286,6 +288,7 @@ LIGHTBOX_LABELS = {
         "prev": "上一张截图",
         "next": "下一张截图",
         "counter": "第 {n} / {total} 张",
+        "alt": "{name} 截图 {n}",
     },
 }
 
@@ -308,10 +311,13 @@ def app_html(app, locale):
             w, h = shot_img.size
         src = asset_url(f"assets/{app['id']}/{locale}/{os.path.basename(f)}")
         aria = labels["enlarge"].replace("{n}", str(i + 1)).replace("{total}", str(total_shots))
+        # Alt text in the page's own language, numbered so each shot is distinct
+        # (it used to be the English "<name> screenshot" on every shot of every locale).
+        alt = labels["alt"].replace("{name}", loc["name"]).replace("{n}", str(i + 1))
         shot_tags.append(
             f'<button type="button" class="shot" data-full="{e(src)}" aria-label="{e(aria)}">'
             f'<img src="{e(src)}" '
-            f'alt="{e(loc["name"])} screenshot" width="{w}" height="{h}" loading="lazy" decoding="async">'
+            f'alt="{e(alt)}" width="{w}" height="{h}" loading="lazy" decoding="async">'
             f"</button>"
         )
     shots = "".join(shot_tags)
