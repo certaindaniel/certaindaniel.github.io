@@ -507,7 +507,9 @@ for locale in LOCALES:
 # An app with `siteUrl` gets only a noindex redirect at /{locale}/{id}/, and
 # listing a noindex page makes Search Console report "Submitted URL marked
 # 'noindex'"; list the app's own site instead when it lives on this domain.
-_sitemap_urls = ["", "/en/", "/zh-hant/", "/zh-hans/"]
+# The root "/" is a copy of /en/ whose canonical points to /en/, so it stays
+# out of the sitemap: listing a non-canonical URL is a mixed signal to Google.
+_sitemap_urls = ["/en/", "/zh-hant/", "/zh-hans/"]
 for locale in LOCALES:
     for app in APPS:
         if app.get("flagship") and not app.get("siteUrl"):

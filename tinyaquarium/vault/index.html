@@ -81,7 +81,18 @@
     </style>
 <!-- 語系走 ?lang= 而不是各自的路徑，所以要明確告訴搜尋引擎
      哪個是正規網址、三語各自在哪。 -->
-    <link rel="canonical" href="https://certaindaniel.com/tinyaquarium/vault/">
+    <!-- 標準網址依 ?lang= 決定：英文、簡中各自是標準網址（和上面的 hreflang 對得起來），
+         繁中與沒帶 ?lang= 的網址同一份內容，標準網址是不帶參數的那個。
+         不寫死在 HTML，免得原始 HTML 和執行後的標準網址互相矛盾。 -->
+    <script>(function () {
+      var base = "https://certaindaniel.com/tinyaquarium/vault/";
+      var q = (new URLSearchParams(location.search).get("lang") || "").toLowerCase();
+      var key = (q === "en" || q === "en-us") ? "en" : (q === "zh-hans" ? "zh-hans" : "");
+      var link = document.createElement("link");
+      link.rel = "canonical";
+      link.href = key ? base + "?lang=" + key : base;
+      document.head.appendChild(link);
+    })();</script>
     <link rel="alternate" hreflang="en" href="https://certaindaniel.com/tinyaquarium/vault/?lang=en">
     <link rel="alternate" hreflang="zh-Hant" href="https://certaindaniel.com/tinyaquarium/vault/?lang=zh-hant">
     <link rel="alternate" hreflang="zh-Hans" href="https://certaindaniel.com/tinyaquarium/vault/?lang=zh-hans">
