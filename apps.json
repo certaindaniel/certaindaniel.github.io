@@ -1408,6 +1408,105 @@
       }
     },
     {
+      "id": "tinycat",
+      "island": {
+        "group": "game",
+        "scene": "cat",
+        "accent": "#e2a05c",
+        "order": 3
+      },
+      "flagship": true,
+      "platform": "iOS",
+      "icon": "assets/tinycat/icon.png",
+      "comingSoon": true,
+      "locales": {
+        "en": {
+          "name": "TinyCat",
+          "tagline": "One cat, one cozy room, a little time together every day.",
+          "promo": "Bring one cat home and give it a name. Feed it, brush it, play with it and tuck it in, then look back at your days in the diary. The arcade has small games to earn yarn balls for snacks and room styles.",
+          "cta": "Coming Soon",
+          "features": [
+            "Care for one cat: meals, brushing, play and sleep",
+            "A diary that keeps your moments together",
+            "An arcade of small games that earn yarn balls",
+            "Room styles to unlock with yarn balls",
+            "Home Screen and Lock Screen widgets",
+            "Optional step rewards: steps are read only after you allow it"
+          ],
+          "qa": [
+            {
+              "q": "When can I download it?",
+              "a": "TinyCat is not on the App Store yet. This page will link to it when it is released."
+            },
+            {
+              "q": "Do I need an account?",
+              "a": "No. Your game is stored on your device."
+            },
+            {
+              "q": "Which devices will it support?",
+              "a": "iPhone and iPad with iOS 17 or later."
+            }
+          ]
+        },
+        "zh-hant": {
+          "name": "TinyCat",
+          "tagline": "一隻貓、一個小房間，每天陪牠一會兒。",
+          "promo": "帶一隻貓回家，幫牠取名字。餵飯、梳毛、逗貓、哄睡，再從日記回看一起過的日子。遊樂場有小遊戲可以賺毛線球，拿來換點心和房間風格。",
+          "cta": "即將推出",
+          "features": [
+            "照顧一隻貓：吃飯、梳毛、逗貓、哄睡",
+            "日記會留下你們相處的片段",
+            "遊樂場的小遊戲可以賺毛線球",
+            "用毛線球解鎖房間風格",
+            "主畫面與鎖定畫面小工具",
+            "步數小獎勵可自由選用，經你允許才會讀取步數"
+          ],
+          "qa": [
+            {
+              "q": "什麼時候可以下載？",
+              "a": "TinyCat 還沒在 App Store 上架，推出後這一頁會放上下載連結。"
+            },
+            {
+              "q": "需要註冊帳號嗎？",
+              "a": "不需要，遊戲資料存在你的裝置上。"
+            },
+            {
+              "q": "支援哪些裝置？",
+              "a": "iOS 17 以上的 iPhone 與 iPad。"
+            }
+          ]
+        },
+        "zh-hans": {
+          "name": "TinyCat",
+          "tagline": "一只猫、一个小房间，每天陪它一会儿。",
+          "promo": "带一只猫回家，给它取名字。喂饭、梳毛、逗猫、哄睡，再从日记回看一起过的日子。游乐场有小游戏可以赚毛线球，拿来换点心和房间风格。",
+          "cta": "即将推出",
+          "features": [
+            "照顾一只猫：吃饭、梳毛、逗猫、哄睡",
+            "日记会留下你们相处的片段",
+            "游乐场的小游戏可以赚毛线球",
+            "用毛线球解锁房间风格",
+            "主屏幕与锁定屏幕小组件",
+            "步数小奖励可自由选用，经你允许才会读取步数"
+          ],
+          "qa": [
+            {
+              "q": "什么时候可以下载？",
+              "a": "TinyCat 还没在 App Store 上架，推出后这一页会放上下载链接。"
+            },
+            {
+              "q": "需要注册账号吗？",
+              "a": "不需要，游戏数据保存在你的设备上。"
+            },
+            {
+              "q": "支持哪些设备？",
+              "a": "iOS 17 以上的 iPhone 与 iPad。"
+            }
+          ]
+        }
+      }
+    },
+    {
       "id": "morningpic",
       "island": {
         "group": "creative",
