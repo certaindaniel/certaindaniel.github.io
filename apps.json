@@ -1749,20 +1749,24 @@
       "comingSoon": true,
       "locales": {
         "en": {
-          "name": "TinyKeyboard — Zhuyin & Custom Root Keyboard",
-          "tagline": "Zhuyin typing, with a drawer of everyday tools.",
-          "promo": "A Taiwan-style Chinese keyboard with Zhuyin, English and custom root input. While you type, tap the four-square key at the bottom left to insert saved phrases, show your e-invoice carrier and membership barcodes, copy your own stickers, or add favorite emoji and kaomoji. Voice input is there when typing is awkward.",
+          "name": "TinyKeyboard — Phrases that change by place",
+          "title": "TinyKeyboard — Phrases that change by place — Tap to build sentences, work phrases, checkout barcodes",
+          "shortName": "TinyKeyboard",
+          "tagline": "Tap to build sentences・Work phrases・Checkout barcodes",
+          "promo": "“I'll be at the MRT station in ten minutes.” Next time the time or place changes, don't retype it: tap the choices and the sentence is built. At work, the keyboard switches to your work phrases on its own; your e-invoice carrier and loyalty cards are in the keyboard too — tap to show them.",
+          "description": "TinyKeyboard turns the things you type every day into choices, and they change with where you are: work phrases at the office, home phrases at home, your everyday phrases everywhere else. Tap choices to build a sentence; your e-invoice carrier and loyalty cards are in the keyboard too — tap to show them. Zhuyin, English and custom roots (Pro), plus voice input when typing is awkward.",
+          "ogDescription": "TinyKeyboard turns the things you type every day into choices, and they change with where you are: work phrases at the office, home phrases at home, your everyday phrases everywhere else. Tap choices to build a sentence; your e-invoice carrier and loyalty cards are in the keyboard too — tap to show them.",
           "cta": "Coming Soon",
           "features": [
-            "Zhuyin, English and custom roots — a Taiwan Zhuyin layout for everyday typing, with English and custom root modes one tap away",
-            "Four-square tool key — tap it at the bottom left while typing to open Carrier, Phrases, Stickers and Emoji without leaving the app you are in",
-            "Carrier and membership barcodes — save your phone carrier and loyalty cards, tap to insert the number, long-press to copy the barcode image, scan new ones with the camera, or show one full screen from a Home Screen widget",
-            "Saved phrases — keep tax IDs, addresses, emails and canned replies, and insert them with one tap",
-            "Your own stickers — save up to 100 images (GIFs included), then copy one and paste it into LINE, Messages and more",
-            "Emoji and kaomoji favorites — a short list of the ones you actually use",
-            "Custom root input — import your own .dict.yaml root table or add roots in My Roots; TinyKeyboard ships no root table of its own",
-            "Voice input — Apple's on-device recognition by default; optionally download the Whisper large-v3-turbo model (about 646 MB) for more accurate recognition",
-            "Free with ads, Pro once — the free version shows Google AdMob ads and has a daily voice-dictation allowance; a one-time Pro purchase (NT$660 in Taiwan; other regions follow App Store pricing) removes the ads and the allowance, and adds iCloud sync"
+            "Phrases that follow your place — on first launch, set where you work and where you live, then pick the sentences for Work, Home and Everyday; at work, the row above the keys shows your work phrases while you are not typing, at home it switches to Home, and everywhere else it goes back to Everyday",
+            "More scenes — add scenes like sports or shopping and switch them with Focus or Shortcuts; arrival is detected on your iPhone, and the places you set stay on this iPhone",
+            "Quick sentences — turn the parts that change, such as time and place, into choices and tap to build a message; the home screen has three examples (arriving, pickup, making plans), choose and copy the whole sentence, or tap Customize to edit the choices and save them to your phrases",
+            "Checkout scene — tap the four-square key at the bottom left to open your checkout barcodes: e-invoice carrier, loyalty cards, stamp cards; tap to enlarge for the cashier, or insert the number; put checkout barcodes in a shopping scene and they surface first when you arrive",
+            "Phrases — tax ID, address, replies you send often; tap to insert",
+            "Zhuyin and English — tap the top-left mode key to switch, or hold it to pick a mode; both work without Allow Full Access",
+            "Custom roots (Pro) — add your own words and codes in the app, or import a .dict.yaml table, and type by code",
+            "Voice input (optional) — tap the waveform key at the top right and speak; the text is inserted directly and recognition runs on your iPhone; the free version has a daily character limit",
+            "Free with ads, TinyKeyboard Pro once — the free version shows ads; Pro adds automatic switching for every scene, unlimited dictation and custom root input, removes the ads, and syncs your personal content through iCloud"
           ],
           "qa": [
             {
@@ -1771,109 +1775,138 @@
             },
             {
               "q": "Why does the keyboard ask for 'Allow Full Access'? What works without it?",
-              "a": "Zhuyin and English typing work without it. Full Access lets the keyboard read the phrases, barcodes, stickers, emoji favorites and custom roots you saved in the app (shared through an App Group on your iPhone), copy stickers and barcode images to the clipboard when you tap them, and record for voice input. The keyboard does not record your keystrokes or send anything over the internet. See the Privacy Policy."
+              "a": "Zhuyin and English typing work without it. Full Access lets the keyboard read the phrases, checkout barcodes and custom roots you saved in the app (shared through an App Group on your iPhone), copy barcode images to the clipboard when you tap them, and record for voice input. The keyboard does not record your keystrokes or send anything over the internet. See the Privacy Policy."
             },
             {
-              "q": "How do I use the four-square key?",
-              "a": "While typing, tap the four-square key at the bottom left. Pick Carrier, Phrases, Stickers or Emoji. Tapping a phrase, barcode number or emoji inserts it; tapping a sticker or long-pressing a barcode copies it, so touch and hold the text field and choose Paste."
+              "q": "How do phrases follow my place?",
+              "a": "On first launch, set the Work and Home places and the sentences for each (tap Later to skip and set them from the home screen afterwards). At work, the row above the keys shows your work phrases; at home it shows Home; everywhere else it shows Everyday. Arrival is detected only on your iPhone, and the places you set stay on this phone. Without location permission, everything else works and scenes switch manually."
             },
             {
-              "q": "How do I add a carrier or membership barcode?",
-              "a": "In the TinyKeyboard app, open Tools, then tap Scan Barcode to use the camera, or Add Barcode to type one in. The app stores up to 30 barcodes."
+              "q": "How do quick sentences work?",
+              "a": "Open Quick Sentences on the app's home screen and pick an example (arriving, pickup, making plans). Tap the choices for the parts that change, such as time and place, check the preview, then copy the whole sentence. Tap Customize to edit the choices and save them to your phrases; in the keyboard, open a saved sentence, change the choices, check the preview, then insert."
             },
             {
-              "q": "How do I turn on custom root input?",
-              "a": "In the app, open Settings › Keyboard Settings, then import a .dict.yaml root table or add entries in My Roots first. Then turn on Custom Root Input. The keyboard's input-mode menu will then include the root mode."
+              "q": "How do I use checkout barcodes?",
+              "a": "While typing, tap the four-square key at the bottom left and choose Checkout or Everyday. Checkout holds the barcodes you show at the register — e-invoice carrier, loyalty cards, stamp cards: tap to enlarge for the cashier, or insert the number. On iOS 18 or later, add Show Barcode to Control Center to open your barcode full screen with one tap. Barcodes are added and organized in the app."
+            },
+            {
+              "q": "How do I turn on custom roots?",
+              "a": "Custom roots are a Pro feature. In the app, go to Settings › My Roots to add your own words and codes, or import a .dict.yaml table, then turn on Custom Root Input. The keyboard's input-mode menu will then include the root mode. TinyKeyboard ships no root table of its own."
             },
             {
               "q": "How does voice input work?",
-              "a": "Turn on Full Access, tap Voice Input on the keyboard, press the microphone, speak, and press it again to finish. It uses Apple's on-device recognition by default. For the Whisper model, open Settings › Voice Input in the app and turn on Advanced Recognition; the first download is about 646 MB and it then needs roughly 8 minutes to optimize for your iPhone."
+              "a": "Turn on Full Access, tap the waveform key at the top right of the keyboard, speak, and tap it again to finish; the text is inserted directly. Recognition runs on your iPhone (Apple's on-device recognition). The free version has a daily character limit; Pro removes it."
+            },
+            {
+              "q": "How do I restore my Pro purchase on a new iPhone?",
+              "a": "Sign in with the same Apple ID you purchased with, open the app, go to Settings › More Settings, and tap Restore Purchases. No extra charge."
             }
           ]
         },
         "zh-hant": {
-          "name": "小抽屜鍵盤 - 注音與自訂字根輸入法",
-          "tagline": "注音打字，隨手一個小抽屜",
-          "promo": "專為台灣打字習慣打造的中文鍵盤，有注音、英文與自訂字根。打字時按左下角的四格鍵，就能插入常用語、出示發票載具與會員條碼、複製自己的貼圖，或插入 emoji 與顏文字收藏。不方便打字時，還有語音輸入。",
+          "name": "情境鍵盤 - 常用語跟著地點換",
+          "tagline": "點選組句・公司常用・發票載具",
+          "promo": "「我會在十分鐘後到捷運站。」下次換時間或地點，不用重打，點選選項就組好一句。到了公司，鍵盤自動換成公司常用的話；發票載具和會員卡也在鍵盤裡，點開就能出示。",
+          "description": "情境鍵盤把你每天要打的話做成選項，而且會跟著你在哪裡換：在公司是公司常用的話，在家是家裡常用的話，其他地方是你的日常常用語。點選選項就組好一句；發票載具和會員卡也在鍵盤裡，點開就能出示。注音、英文與自訂字根（Pro），不方便打字時還有語音輸入。",
+          "ogDescription": "情境鍵盤把你每天要打的話做成選項，而且會跟著你在哪裡換：在公司是公司常用的話，在家是家裡常用的話，其他地方是你的日常常用語。點選選項就組好一句；發票載具和會員卡也在鍵盤裡，點開就能出示。",
           "cta": "即將推出",
           "features": [
-            "注音、英文、自訂字根 — 台灣注音鍵盤排列，英文與自訂字根模式一鍵切換",
-            "左下四格鍵 — 打字時按一下，就能開啟載具、常用、貼圖、表情四個分頁，不必離開正在用的 App",
-            "載具與會員條碼 — 存好手機載具與會員卡，點一下插入號碼、長按複製條碼圖片，可用相機掃描新增，也能從主畫面小工具全螢幕出示",
-            "常用語 — 統一編號、地址、信箱、罐頭回覆，點一下直接插入",
-            "自己的貼圖 — 最多存 100 張圖片（含 GIF），複製後貼到 LINE、訊息等 App",
-            "emoji 與顏文字收藏 — 只留你真的常用的那幾個",
-            "自訂字根 — 匯入自己的 .dict.yaml 字表，或在「我的字根」新增；App 本身不附任何字表",
-            "語音輸入 — 預設使用 Apple 裝置端辨識；也可選擇下載 Whisper large-v3-turbo 進階模型（約 646 MB）",
-            "免費使用，Pro 一次買斷 — 免費版有 Google AdMob 廣告，語音輸入每天有免費額度；一次性購買 Pro（台灣 NT$660）可移除廣告與額度限制，並支援 iCloud 同步"
+            "跟著地點換的常用語 — 第一次打開時設定公司和家的位置，再挑「公司」「家」「常用」各自要放的句子；人在公司，鍵盤沒打字時那一列就是公司常用語，回到家換成「家」，其他地方自動換回「常用」",
+            "更多情境 — 也可以再加運動、買東西等情境，用專注模式或捷徑切換；是否到達只在手機上判斷，你設定的地點只存在這支手機上",
+            "快速組句 — 把常變的時間、地點做成選項，點一點就組好一句話；App 首頁有到站、取貨、約時間三種範例，選好就能複製整句，點「自訂」修改選項存進常用語",
+            "結帳情境 — 點鍵盤左下的四格鍵打開結帳條碼：發票載具、會員卡、集點卡，點一下放大給店員掃，或填入號碼；把結帳條碼放進「買東西」情境，到店自動排在最前面",
+            "常用語 — 統編、地址、常回的句子，點一下填入",
+            "台灣注音、英文 — 點左上模式鍵切換，長按可直接選；不需要「允許完整取用」就能使用",
+            "自訂字根（Pro）— 在 App 裡新增自己的字詞與根碼，或匯入 .dict.yaml 自訂碼表，用根碼打字",
+            "語音輸入（選用）— 點鍵盤右上的波形鍵說話，文字直接填入，辨識在手機上完成；免費版每天有字數額度",
+            "免費使用，情境鍵盤 Pro 一次買斷 — 免費版含廣告；Pro 提供每個情境都能自動切換、不限語音字數、自訂字根輸入、移除廣告，以及 iCloud 同步個人化資料"
           ],
           "qa": [
             {
               "q": "怎麼加入鍵盤？",
-              "a": "打開 iPhone「設定」›「一般」›「鍵盤」›「鍵盤」›「新增鍵盤⋯」，在「其他 iPhone 鍵盤」選「小抽屜鍵盤」。在任何輸入框按地球鍵就能切換過去。"
+              "a": "打開 iPhone「設定」›「一般」›「鍵盤」›「鍵盤」›「新增鍵盤⋯」，在「其他 iPhone 鍵盤」選「情境鍵盤」。在任何輸入框按地球鍵就能切換過去。"
             },
             {
               "q": "為什麼鍵盤要開「允許完整取用」？不開能用什麼？",
-              "a": "不開也能用注音與英文打字。開啟後，鍵盤才讀得到你在 App 裡存的常用語、條碼、貼圖、表情收藏與自訂字根（透過你手機上的 App Group 共用），才能在你點選時把貼圖與條碼圖片複製到剪貼簿，也才能使用語音輸入的錄音。鍵盤不會記錄你打的字，也不會連網傳送任何東西。詳見隱私權政策。"
+              "a": "不開也能用注音與英文打字。開啟後，鍵盤才讀得到你在 App 裡存的常用語、結帳條碼與自訂字根（透過你手機上的 App Group 共用），才能把條碼圖片複製到剪貼簿，也才能使用語音輸入的錄音。鍵盤不會記錄你打的字，也不會連網傳送任何東西。詳見隱私權政策。"
             },
             {
-              "q": "左下角的四格鍵怎麼用？",
-              "a": "打字時按左下角的四格鍵，選「載具」、「常用」、「貼圖」或「表情」。點常用語、條碼號碼或 emoji 會直接插入；點貼圖或長按條碼是複製，接著長按輸入框選「貼上」。"
+              "q": "常用語怎麼跟著地點換？",
+              "a": "第一次打開 App 時設定「公司」和「家」的位置與各自的句子（也可以點「稍後」跳過，之後再設）。到了公司，鍵盤沒打字時那一列就是公司常用語；回到家換成「家」；其他地方是「常用」。是否到達只在手機上判斷，地點只存在這支手機上。不給定位權限時，其他功能照常，情境改為手動切換。"
             },
             {
-              "q": "怎麼新增載具或會員條碼？",
-              "a": "打開「小抽屜鍵盤」App，進入「工具」，點「掃描條碼」用相機掃描，或點「加入條碼」手動輸入。最多可存 30 個條碼。"
+              "q": "快速組句怎麼用？",
+              "a": "打開 App 首頁的「快速組句」，選範例（到站、取貨、約時間），把時間、地點等選項點一點，看過預覽再複製整句。點「自訂」可以改選項並存進常用語；在鍵盤裡也能點開已存的句子，換好選項、看過預覽再插入。"
+            },
+            {
+              "q": "結帳條碼怎麼用？",
+              "a": "打字時按鍵盤左下的四格鍵，選「結帳」或「常用」。結帳放發票載具、會員卡等條碼：點一下放大給店員掃，或填入號碼。iOS 18 以上可把「出示條碼」加進控制中心，一按就全螢幕顯示條碼。條碼在 App 裡新增與整理。"
             },
             {
               "q": "自訂字根要怎麼開？",
-              "a": "在 App 裡進入「設定」›「鍵盤設定」，先匯入 .dict.yaml 字表，或到「我的字根」新增字根，再開啟「自訂字根輸入」。之後鍵盤的輸入模式選單就會出現字根模式。"
+              "a": "自訂字根是 Pro 功能。在 App 裡進入「設定」›「我的字根」新增字詞與根碼，或匯入 .dict.yaml 自訂碼表，再開啟「自訂字根輸入」。之後鍵盤的輸入模式選單就會出現字根模式。情境鍵盤本身不附任何字表。"
             },
             {
               "q": "語音輸入怎麼用？",
-              "a": "先開啟完整取用，在鍵盤上點「語音輸入」，按麥克風說話，說完再按一次。預設使用 Apple 裝置端辨識。想用 Whisper 進階模型，請到 App 的「設定」›「語音輸入」開啟「使用進階辨識」；第一次要下載約 646 MB，之後還需要約 8 分鐘為你的 iPhone 最佳化。"
+              "a": "先開啟完整取用，點鍵盤右上的波形鍵說話，說完再按一次，文字直接填入。辨識在你的 iPhone 上完成（Apple 裝置端辨識）。免費版每天有字數額度，Pro 不限。"
+            },
+            {
+              "q": "換手機後，如何恢復 Pro？",
+              "a": "登入原購買的 Apple ID，打開 App，進入「設定 › 更多設定」，點「恢復購買」即可，不會重複收費。"
             }
           ]
         },
         "zh-hans": {
-          "name": "小抽屉键盘 - 注音与自订字根输入法",
-          "tagline": "注音打字，随手一个小抽屉",
-          "promo": "专为台湾打字习惯打造的中文键盘，有注音、英文与自订字根。打字时按左下角的四格键，就能插入常用语、出示发票载具与会员条码、复制自己的贴图，或插入 emoji 与颜文字收藏。不方便打字时，还有语音输入。",
+          "name": "情境键盘 - 常用语跟着地点换",
+          "shortName": "情境键盘",
+          "tagline": "点选组句・公司常用・发票载具",
+          "promo": "“我会在十分钟后到捷运站。”下次换时间或地点，不用重打，点选选项就组好一句。到了公司，键盘自动换成公司常用的话；发票载具和会员卡也在键盘里，点开就能出示。",
+          "description": "情境键盘把你每天要打的话做成选项，而且会跟着你在哪里换：在公司是公司常用的话，在家是家里常用的话，其他地方是你的日常常用语。点选选项就组好一句；发票载具和会员卡也在键盘里，点开就能出示。注音、英文与自订字根（Pro），不方便打字时还有语音输入。",
+          "ogDescription": "情境键盘把你每天要打的话做成选项，而且会跟着你在哪里换：在公司是公司常用的话，在家是家里常用的话，其他地方是你的日常常用语。点选选项就组好一句；发票载具和会员卡也在键盘里，点开就能出示。",
           "cta": "即将推出",
           "features": [
-            "注音、英文、自订字根 — 台湾注音键盘排列，英文与自订字根模式一键切换",
-            "左下四格键 — 打字时按一下，就能打开载具、常用、贴图、表情四个分页，不必离开正在用的 App",
-            "载具与会员条码 — 存好手机载具与会员卡，点一下插入号码、长按复制条码图片，可用相机扫描新增，也能从主屏幕小组件全屏出示",
-            "常用语 — 统一编号、地址、邮箱、罐头回复，点一下直接插入",
-            "自己的贴图 — 最多存 100 张图片（含 GIF），复制后贴到 LINE、信息等 App",
-            "emoji 与颜文字收藏 — 只留你真的常用的那几个",
-            "自订字根 — 导入自己的 .dict.yaml 字表，或在“我的字根”新增；App 本身不附任何字表",
-            "语音输入 — 默认使用 Apple 设备端识别；也可选择下载 Whisper large-v3-turbo 进阶模型（约 646 MB）",
-            "免费使用，Pro 一次买断 — 免费版有 Google AdMob 广告，语音输入每天有免费额度；一次性购买 Pro（台湾 NT$660）可移除广告与额度限制，并支持 iCloud 同步"
+            "跟着地点换的常用语 — 第一次打开时设置公司和家的位置，再挑“公司”“家”“常用”各自要放的句子；人在公司，键盘没打字时那一列就是公司常用语，回到家换成“家”，其他地方自动换回“常用”",
+            "更多情境 — 也可以再加运动、买东西等情境，用专注模式或捷径切换；是否到达只在手机上判断，你设置的地点只存在这支手机上",
+            "快速组句 — 把常变的时间、地点做成选项，点一点就组好一句话；App 首页有到站、取货、约时间三种范例，选好就能复制整句，点“自订”修改选项存进常用语",
+            "结帐情境 — 点键盘左下的四格键打开结帐条码：发票载具、会员卡、集点卡，点一下放大给店员扫，或填入号码；把结帐条码放进“买东西”情境，到店自动排在最前面",
+            "常用语 — 统一编号、地址、常回的句子，点一下填入",
+            "台湾注音、英文 — 点左上模式键切换，长按可直接选；不需要“允许完全访问”就能使用",
+            "自订字根（Pro）— 在 App 里新增自己的字词与根码，或导入 .dict.yaml 自订码表，用根码打字",
+            "语音输入（选用）— 点键盘右上的波形键说话，文字直接填入，识别在手机上完成；免费版每天有字数额度",
+            "免费使用，情境键盘 Pro 一次买断 — 免费版含广告；Pro 提供每个情境都能自动切换、不限语音字数、自订字根输入、移除广告，以及 iCloud 同步个人化数据"
           ],
           "qa": [
             {
-              "q": "怎么添加键盘？",
-              "a": "打开 iPhone“设置”›“通用”›“键盘”›“键盘”›“添加新键盘…”，在“其他 iPhone 键盘”选“小抽屉键盘”。在任何输入框按地球键就能切换过去。"
+              "q": "怎么加入键盘？",
+              "a": "打开 iPhone“设置”›“通用”›“键盘”›“键盘”›“添加新键盘…”，在“其他 iPhone 键盘”选“情境键盘”。在任何输入框按地球键就能切换过去。"
             },
             {
               "q": "为什么键盘要开“允许完全访问”？不开能用什么？",
-              "a": "不开也能用注音与英文打字。开启后，键盘才读得到你在 App 里存的常用语、条码、贴图、表情收藏与自订字根（通过你手机上的 App Group 共享），才能在你点选时把贴图与条码图片复制到剪贴板，也才能使用语音输入的录音。键盘不会记录你打的字，也不会联网发送任何东西。详见隐私政策。"
+              "a": "不开也能用注音与英文打字。开启后，键盘才读得到你在 App 里存的常用语、结帐条码与自订字根（通过你手机上的 App Group 共用），才能把条码图片复制到剪贴板，也才能使用语音输入的录音。键盘不会记录你打的字，也不会连网发送任何东西。详见隐私政策。"
             },
             {
-              "q": "左下角的四格键怎么用？",
-              "a": "打字时按左下角的四格键，选“载具”、“常用”、“贴图”或“表情”。点常用语、条码号码或 emoji 会直接插入；点贴图或长按条码是复制，接着长按输入框选“粘贴”。"
+              "q": "常用语怎么跟着地点换？",
+              "a": "第一次打开 App 时设置“公司”和“家”的位置与各自要放的句子（点“稍后”可以跳过，之后在 App 首页再设）。到了公司，键盘没打字时那一列就是公司常用语；回到家换成“家”；其他地方是“常用”。是否到达只在手机上判断，你设置的地点只存在这支手机上。不给定位权限时，其他功能照常，情境改为手动切换。"
             },
             {
-              "q": "怎么新增载具或会员条码？",
-              "a": "打开“小抽屉键盘”App，进入“工具”，点“扫描条码”用相机扫描，或点“加入条码”手动输入。最多可存 30 个条码。"
+              "q": "快速组句怎么用？",
+              "a": "打开 App 首页的“快速组句”，选范例（到站、取货、约时间），把时间、地点等会变的部分点一点，看过预览再复制整句。点“自订”可以修改选项并存进常用语；在键盘里也能点开已存的句子，换好选项、看过预览再插入。"
+            },
+            {
+              "q": "结帐条码怎么用？",
+              "a": "打字时按键盘左下的四格键，选“结帐”或“常用”。结帐放发票载具、会员卡、集点卡等结帐要出示的条码：点一下放大给店员扫，或填入号码。iOS 18 以上可把“出示条码”加进控制中心，一按就全屏幕显示条码。条码在 App 里新增与整理。"
             },
             {
               "q": "自订字根要怎么开？",
-              "a": "在 App 里进入“设置”›“键盘设置”，先导入 .dict.yaml 字表，或到“我的字根”新增字根，再开启“自订字根输入”。之后键盘的输入模式菜单就会出现字根模式。"
+              "a": "自订字根是 Pro 功能。在 App 里进入“设置”›“我的字根”新增字词与根码，或导入 .dict.yaml 自订码表，再开启“自订字根输入”。之后键盘的输入模式菜单就会出现字根模式。情境键盘本身不附任何字表。"
             },
             {
               "q": "语音输入怎么用？",
-              "a": "先开启完全访问，在键盘上点“语音输入”，按麦克风说话，说完再按一次。默认使用 Apple 设备端识别。想用 Whisper 进阶模型，请到 App 的“设置”›“语音输入”开启“使用进阶识别”；第一次要下载约 646 MB，之后还需要约 8 分钟为你的 iPhone 优化。"
+              "a": "先开启完全访问，点键盘右上的波形键说话，说完再按一次，文字直接填入。识别在你的 iPhone 上完成（Apple 设备端识别）。免费版每天有字数额度，Pro 不限。"
+            },
+            {
+              "q": "换手机后，如何恢复 Pro？",
+              "a": "登录原购买的 Apple ID，打开 App，进入“设置 › 更多设置”，点“恢复购买”即可，不会重复收费。"
             }
           ]
         }

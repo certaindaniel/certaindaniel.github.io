@@ -46,9 +46,11 @@ def app_favicon_path(path):
 
 
 def seo_meta(title, locale, path, description=None, image=None, app_store_url=None, icon=None,
-               theme_light="#f6f7f9", theme_dark="#0b0d12", json_ld=None):
-    """SEO / share-card / Smart App Banner tags. `path` is the page's site-relative URL."""
+               theme_light="#f6f7f9", theme_dark="#0b0d12", json_ld=None, og_description=None):
+    """SEO / share-card / Smart App Banner tags. `path` is the page's site-relative URL.
+    `og_description` overrides the share-card text; it defaults to `description`."""
     url = SITE_URL + path
+    og_description = og_description or description
     tags = [
         f'<meta name="theme-color" content="{theme_light}" media="(prefers-color-scheme: light)">',
         f'<meta name="theme-color" content="{theme_dark}" media="(prefers-color-scheme: dark)">',
@@ -76,8 +78,8 @@ def seo_meta(title, locale, path, description=None, image=None, app_store_url=No
         f'<meta property="og:url" content="{e(url)}">',
         f'<meta property="og:locale" content="{OG_LOCALE.get(locale, "en_US")}">',
     ]
-    if description:
-        tags.append(f'<meta property="og:description" content="{e(description)}">')
+    if og_description:
+        tags.append(f'<meta property="og:description" content="{e(og_description)}">')
     if image:
         tags.append(f'<meta property="og:image" content="{e(SITE_URL + "/" + image.lstrip("/"))}">')
         tags.append('<meta property="og:image:width" content="1200">')
@@ -254,7 +256,10 @@ def support_html(app, locale):
     if not email:
         return ""
     s = SUPPORT.get(locale, SUPPORT["en"])
-    subject = urllib.parse.quote(f"{app['locales'][locale]['name']} support")
+    # Optional per-locale `shortName` keeps the mail subject short when `name` is a
+    # long store title (e.g. "TinyKeyboard support" instead of the full subtitle).
+    loc = app["locales"][locale]
+    subject = urllib.parse.quote(f"{loc.get('shortName') or loc['name']} support")
     return f"""<section class="support" id="support">
     <h2>{e(s['heading'])}</h2>
     <p>{e(s['body'])}</p>
@@ -438,10 +443,14 @@ def app_html(app, locale):
     # Square icon, not a 9:16 screenshot: share cards center-crop portrait images badly.
     # Optional per-app `ogImage` (ideally 1200x630) overrides it.
     og_image = app.get("ogImage") or app["icon"]
-    title = f"{loc['name']} — {loc['tagline']}"
+    # Optional per-locale `title`, `description` and `ogDescription` let a page keep
+    # hand-tuned SEO text (sayit's pages were rewritten by hand); re-running the
+    # generator used to replace that text with the defaults below.
+    title = loc.get("title") or f"{loc['name']} — {loc['tagline']}"
     head = seo_meta(
         title, locale, f"/{locale}/{app['id']}/",
-        description=loc.get("promo") or loc["tagline"],
+        description=loc.get("description") or loc.get("promo") or loc["tagline"],
+        og_description=loc.get("ogDescription"),
         image=og_image,
         app_store_url=None if app.get("comingSoon") else app.get("appStoreUrl"),
         icon=app.get("icon"),
