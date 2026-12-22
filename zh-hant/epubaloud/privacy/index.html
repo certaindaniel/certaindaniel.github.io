@@ -38,7 +38,7 @@
       <li><strong>廣告（Google AdMob）。</strong>免費版在閱讀器顯示橫幅廣告，也提供可自行選擇觀看的獎勵影片。看完一支獎勵廣告可增加 15 分鐘聆聽時間，並受每日上限限制。Google Mobile Ads SDK 可能將 IP 位址（可用來推估大致位置）、App 與廣告互動、診斷資料，以及裝置或帳戶識別碼（例如廣告 ID 和 App Set ID）傳給 Google，用於廣告、分析與防範詐欺。Google 會加密傳輸這些資料。詳見 <a href="https://developers.google.com/admob/android/privacy/play-data-disclosure">Google SDK 資料揭露說明</a>。</li>
       <li><strong>廣告同意與隱私選項。</strong>免費版使用 Google User Messaging Platform（UMP）確認同意要求，並在必要時顯示表單。UMP 允許要求廣告時，App 才會初始化廣告 SDK 並要求廣告。需要提供隱私選項時，可以在「設定」重新開啟選項並調整你的選擇。</li>
       <li><strong>付款（Google Play Billing）。</strong>你可以一次買斷完整版，移除廣告並不限時間聆聽。付款由 Google Play 處理。App 會查詢購買狀態，必要時使用購買權杖確認購買，並將解鎖狀態保存在裝置上。開發者不會取得你的付款資料。</li>
-      <li><strong>你選擇分享的問題回報。</strong>在回報表單點選「分享」時，Android 會開啟分享選擇器。App 會準備你輸入的訊息、App 版本與建置編號、Android 版本與 API 級別、裝置製造商及型號、App 語言和所選語音。回報不會附上書籍檔案、內文或書名。你選擇的接收對象會依其條款處理分享的內容。解除安裝 EpubAloud 不會移除已分享的副本。</li>
+      <li><strong>你送出的問題回報。</strong>從 1.0.2 版起，在回報表單按下「傳送」時，App 會傳送你輸入的訊息、App 版本與建置編號、Android 版本與 API 級別、裝置製造商及型號、App 語言和所選語音。這些內容經由我們在 Cloudflare 上的轉送服務，送到開發者 Slack 工作區中的私人頻道。回報不會附上書籍檔案、內文或書名，表單也沒有姓名或電子郵件欄位。轉送服務會短暫使用你的 IP 位址來限制送出頻率，我們的轉送程式不會儲存你的訊息或 IP 位址。Cloudflare（<a href="https://www.cloudflare.com/privacypolicy/">隱私權政策</a>）與 Slack（<a href="https://slack.com/trust/privacy/privacy-policy">隱私權政策</a>）以服務供應商的身分代我們處理。回報只保留到回覆並修正問題所需的時間；如需刪除某則回報，請寄信至 <a href="mailto:certain.daniel+support@gmail.com">certain.daniel+support@gmail.com</a>。1.0.1 以前的版本改用 Android 分享選擇器，由你選擇接收對象。</li>
       <li><strong>網路存取。</strong>Android 發行版會透過 Google Mobile Ads 相依套件取得網際網路存取及查詢網路狀態的權限。廣告、同意流程與 Play 購買功能會使用 Google 服務。選用需要連線的語音時，語音合成可能會使用網路。</li>
     </ul>
     <h2>兒童</h2>
