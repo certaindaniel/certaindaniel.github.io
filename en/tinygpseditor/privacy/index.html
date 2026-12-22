@@ -14,8 +14,8 @@
   <nav class="lang-switch" aria-label="Language"><a href="/en/tinygpseditor/privacy/" class="current" aria-current="page" lang="en">English</a><a href="/zh-hant/tinygpseditor/privacy/" lang="zh-hant">繁體中文</a><a href="/zh-hans/tinygpseditor/privacy/" lang="zh-hans">简体中文</a></nav>
   <div class="legal">
     <h1>TinyGPSEditor — Privacy Policy</h1>
-    <p class="updated">Last updated: December 13, 2026</p>
-    <p>TinyGPSEditor is a photo GPS and EXIF metadata editor that runs entirely on your device.</p>
+    <p class="updated">Last updated: December 22, 2026</p>
+    <p>TinyGPSEditor is a photo GPS and EXIF metadata editor that runs entirely on your device. The iOS/macOS app collects no data; the Android app collects only the feedback you choose to send (see "Android version" below).</p>
     <h2>Photos</h2>
     <p>When you choose a photo, the app reads and writes its GPS, EXIF, and date metadata on your device only. Photos are never uploaded to us or any third party.</p>
     <h2>GPS location</h2>
@@ -23,17 +23,18 @@
     <h2>Local storage</h2>
     <p>App preferences, location presets, and favorites are stored locally on your device only. There is no account and no cloud sync.</p>
     <h2>Personal information</h2>
-    <p>TinyGPSEditor does not require registration and does not collect or request any personal identifier information. The app makes no network requests to the developer, and uses no analytics, advertising, tracking, or third-party SDKs.</p>
+    <p>TinyGPSEditor does not require registration and does not collect or request any personal identifier information. The iOS/macOS app makes no network requests to the developer; the Android app contacts our feedback relay only when you tap Send (see "Android version" below). Neither uses analytics, advertising, tracking, or third-party SDKs.</p>
     <h2>Payments</h2>
     <p>TinyGPSEditor is a one-time paid app purchased through Apple's App Store. There are no in-app purchases or subscriptions, and we never see or store your payment information.</p>
     <h2>Children</h2>
-    <p>TinyGPSEditor is suitable for all ages and collects no data from anyone, including children.</p>
+    <p>TinyGPSEditor is suitable for all ages and collects no data from anyone, including children, other than text a user chooses to send as feedback on Android.</p>
     <h2 id="android">Android version</h2>
     <ul>
       <li><strong>Photos &amp; metadata.</strong> The Android app reads and writes photo GPS, EXIF, XMP, and date metadata entirely on your device. Photos are never uploaded to us or any third party.</li>
       <li><strong>Maps &amp; place search.</strong> The Android app uses Google Maps SDK for Android to display the map and Android's built-in Geocoder to search place names and look up addresses. Map tile requests and place queries go directly to Google or your device's system geocoding provider.</li>
       <li><strong>Current location.</strong> Only when you tap "Current Location" does the app request foreground location permission and read your location once to center the map. Background location is never requested.</li>
-      <li><strong>Feedback &amp; reviews.</strong> "Send Feedback" opens a draft in your own email app with only the app version, Android version, and device model. The app may show Google Play's in-app review prompt, which is handled by Google Play.</li>
+      <li><strong>Send Feedback.</strong> Only when you tap Send, the app sends the text you typed, plus the app version and build, Android API level, device maker and model, and language/locale, over HTTPS to our feedback relay (feedback.certaindaniel.com, a Cloudflare Worker), which forwards it to our private Slack channel. If a screenshot is attached, it is sent too. No account, token, advertising ID, or other identifier is sent, and your photos, file names, and coordinates are never included. Cloudflare and Slack process this data on our behalf; it is not shared with anyone else. Do not put personal information in your message. To have a message deleted, email us and describe it (for example, its approximate send time).</li>
+      <li><strong>Reviews.</strong> The app may show Google Play's in-app review prompt, which is handled by Google Play.</li>
       <li><strong>No ads, no analytics, no accounts.</strong> The Android app contains no advertising, analytics, or tracking SDKs. It is a one-time paid app on Google Play; Google Play processes the payment and we never see your payment details.</li>
     </ul>
     <h2>Contact</h2>
