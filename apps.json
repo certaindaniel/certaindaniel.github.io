@@ -47,27 +47,27 @@
         "en": {
           "name": "AquaStep: Walk to Hatch Fish",
           "tagline": "Walk to hatch, breed rare mythic fish & unwind with Lo-Fi ambient soundscapes.",
-          "promo": "Turn your daily steps into a serene underwater sanctuary. Sync with Apple Health to hatch 1,176 species, discover 146 secret genetic mutation recipes, focus with ambient Lo-Fi water sounds, and trade fish peer-to-peer via Apple Multipeer without servers.",
+          "promo": "Turn your daily steps into a serene underwater sanctuary. Connect Apple Health (iOS) or Health Connect (Android) to hatch 1,176 species, discover 146 secret genetic mutation recipes, focus with ambient Lo-Fi water sounds, and trade fish peer-to-peer with nearby players — Apple Multipeer on iOS, Google Nearby on Android — without servers.",
           "cta": "Download on the App Store",
           "features": [
-            "Apple HealthKit Integration — Hatch fish eggs effortlessly with your daily walking steps & calorie burn",
+            "Apple HealthKit / Android Health Connect — Hatch fish eggs effortlessly with your daily walking steps (Android can also use the phone's step sensor)",
             "1,176-Species Vault — From Japanese Tancho Koi and Amazon plecos to abyssal creatures and cosmic star leviathans",
             "Anatomy-Accurate Pixel Art — Dedicated species silhouettes: koi barbels, seahorse tails, jellyfish bells, anglerfish lures and flowing dorsal fins",
             "Secret Genetic Breeding Lab — Crossbreed adult pairs across 146 rare mutation recipes",
             "Lo-Fi Focus & White Noise — Original ambient water soundscapes and Pomodoro timer for stress-free focus & sleep",
-            "Serverless P2P Nearby Trade — Tap & trade rare fish directly with nearby friends using Apple Multipeer Connectivity",
-            "iOS 17+ Interactive & Lock Screen Widgets — Tap to feed directly from your Home Screen, monitor egg step progress on Lock Screen, and sync with iCloud",
+            "Serverless P2P Nearby Trade — Trade rare fish directly with nearby friends using Apple Multipeer Connectivity on iOS or Google Nearby on Android (iOS and Android cannot trade with each other)",
+            "Widgets — iOS 17+: interactive Home Screen and Lock Screen widgets (tap to feed, egg step progress) and iCloud sync. Android: Home Screen widget with one-tap feed; no Lock Screen widget and no iCloud sync",
             "36 Achievements — 4 categories (Collection / Action / Breeding / Interaction), passive no-daily-reset tracking + 3 exclusive achievement-only decor items",
             "Free with rewarded ads; coin packs and the Pro unlock are one-time purchases — no subscription"
           ],
           "qa": [
             {
               "q": "Do I need to keep the app open to track steps?",
-              "a": "No — TinyAquarium reads your steps in the background via Apple HealthKit and CoreMotion. Walk normally and your eggs will continue to hatch."
+              "a": "No — TinyAquarium reads your steps in the background: via Apple HealthKit and CoreMotion on iOS, via Health Connect (or the phone's step sensor) on Android. Walk normally and your eggs will continue to hatch."
             },
             {
               "q": "How does Nearby Trade work?",
-              "a": "It uses Apple Multipeer Connectivity over local Bluetooth and Wi-Fi. No accounts, no servers, and 100% private."
+              "a": "It uses Apple Multipeer Connectivity on iOS and Google Nearby on Android, over local Bluetooth and Wi-Fi. No accounts, no servers, and 100% private. iOS and Android devices cannot trade with each other."
             },
             {
               "q": "Does crossbreeding consume my adult fish?",
@@ -75,38 +75,38 @@
             },
             {
               "q": "Is my data stored on the cloud?",
-              "a": "Your progress syncs seamlessly across your iPhone, iPad and Mac using Apple iCloud Key-Value Store."
+              "a": "On iOS and Mac, your progress syncs across your iPhone, iPad and Mac using Apple iCloud Key-Value Store. Android has no iCloud sync; your save is covered only by Android's system backup."
             },
             {
               "q": "Which devices are supported?",
-              "a": "Supports iPhone and iPad running iOS 17.0 or later, and Mac."
+              "a": "Supports iPhone and iPad running iOS 17.0 or later, Mac, and Android 9.0 (API 28) or later."
             }
           ]
         },
         "zh-hant": {
           "name": "走路水族館：步數孵蛋的療癒水族箱",
           "tagline": "走路步數孵化、基因繁育千種神魚，沈浸於 Lo-Fi 水聲的療癒水族箱。",
-          "promo": "把每一步的健康步伐，化作掌心靈動的治癒深海。連動 Apple HealthKit 步數孵化破殼、探索 1,176 種全球水族與山海經星空神魚、解鎖 146 組秘密基因突變繁育、在 Lo-Fi 白噪音中沉浸專注，並透過 iOS 互動桌面與鎖定畫面小組件隨時守護。",
+          "promo": "把每一步的健康步伐，化作掌心靈動的治癒深海。連動 Apple HealthKit（iOS）或 Health Connect（Android）步數孵化破殼、探索 1,176 種全球水族與山海經星空神魚、解鎖 146 組秘密基因突變繁育、在 Lo-Fi 白噪音中沉浸專注，並透過 iOS 互動桌面與鎖定畫面小組件、Android 桌面小組件隨時守護。",
           "cta": "App Store 免費下載",
           "features": [
-            "Apple HealthKit 步數連動 — 日常健走每一步都在為水族箱注入生命活力，加速魚卵孵化",
+            "Apple HealthKit／Android Health Connect 步數連動 — 日常健走每一步都在為水族箱注入生命活力，加速魚卵孵化（Android 亦可用手機計步感測器）",
             "1,176 種全水域神魚圖鑑 — 涵蓋東亞江戶名門、亞馬遜狂野黑水、大堡礁珊瑚、萬米深淵至山海經與宇宙星宿",
             "解剖級像素外觀 — 錦鯉龍鬚、海龍馬尾、水母鐘體、鮟鱇引燈與流體擺動背鰭，每個魚種都有專屬輪廓",
             "秘密基因繁育實驗室 — 將成年親代放入繁育室，探索 146 組隱藏突變配方",
             "Lo-Fi 專注番茄鐘與水聲白噪音 — 原創深海平靜曲目與環境音效，助你高效工作與放鬆入眠",
-            "無伺服器近場 P2P 神魚交易 — 透過 Apple Multipeer 免註冊秒速近場交換珍稀魚卵，極致隱私安全",
-            "iOS 17+ 互動桌面與鎖定畫面 Widget — 支援桌面一鍵投餵，鎖定畫面即時查看孵蛋步數與水族動態",
+            "無伺服器近場 P2P 神魚交易 — iOS 透過 Apple Multipeer、Android 透過 Google Nearby 免註冊近場交換珍稀魚卵，極致隱私安全（iOS 與 Android 之間無法互相交易）",
+            "Widget — iOS 17+ 支援互動桌面與鎖定畫面小組件與 iCloud 同步；Android 提供桌面小組件（一鍵投餵），無鎖定畫面小組件、無 iCloud 同步",
             "36 條成就系統 — 收集／行動／繁育進化／互動四組，純被動累計無每日重置，含 3 件限定成就飾品（商城不賣）",
             "免費含獎勵式廣告；金幣包與 Pro 解鎖為一次購買，無訂閱"
           ],
           "qa": [
             {
               "q": "需要一直開啟 App 才能記錄步數嗎？",
-              "a": "完全不需要！TinyAquarium 透過 Apple HealthKit 與 CoreMotion 系統後台自動讀取步數，日常通勤走路即可持續累積孵化進度。"
+              "a": "完全不需要！iOS 版透過 Apple HealthKit 與 CoreMotion、Android 版透過 Health Connect（或手機計步感測器）在系統後台讀取步數，日常通勤走路即可持續累積孵化進度。"
             },
             {
               "q": "近場神魚交易（P2P Trade）需要網路嗎？",
-              "a": "不需要外部網際網路！只要兩台裝置在數公尺內，打開藍牙與 Wi-Fi，即可透過 Apple Multipeer 點對點加密直連交換。"
+              "a": "不需要外部網際網路！只要兩台裝置在數公尺內，打開藍牙與 Wi-Fi，即可點對點直連交換：iOS 使用 Apple Multipeer，Android 使用 Google Nearby。iOS 與 Android 之間無法互相交易。"
             },
             {
               "q": "基因繁育會消耗掉親代魚嗎？",
@@ -114,38 +114,38 @@
             },
             {
               "q": "支援跨裝置存檔同步嗎？",
-              "a": "支援！透過 Apple iCloud 雲端鍵值儲存（KVS），進度會自動無縫備份與同步至你的 iPhone、iPad 與 Mac。"
+              "a": "iOS／Mac 版支援：透過 Apple iCloud 雲端鍵值儲存（KVS），進度會自動同步至你的 iPhone、iPad 與 Mac。Android 版不支援 iCloud 跨裝置同步，存檔僅納入 Android 系統備份。"
             },
             {
               "q": "支援哪些裝置？",
-              "a": "支援運行 iOS 17.0+ 的 iPhone、iPad 與 Mac。"
+              "a": "支援運行 iOS 17.0+ 的 iPhone、iPad 與 Mac，以及 Android 9.0（API 28）以上的裝置。"
             }
           ]
         },
         "zh-hans": {
           "name": "走路水族馆：步数孵蛋的治愈水族箱",
           "tagline": "走路步数孵化、基因繁育千种神鱼，沉浸于 Lo-Fi 水声的治愈水族箱。",
-          "promo": "把每一步的健康步伐，化作掌心灵动的治愈深海。联动 Apple HealthKit 步数孵化破壳、探索 1,176 种全球水族与山海经星空神鱼、解锁 146 组秘密基因突变繁育、在 Lo-Fi 白噪音中沉浸专注，并通过 iOS 互动桌面与锁定屏幕小组件随时守护。",
+          "promo": "把每一步的健康步伐，化作掌心灵动的治愈深海。联动 Apple HealthKit（iOS）或 Health Connect（Android）步数孵化破壳、探索 1,176 种全球水族与山海经星空神鱼、解锁 146 组秘密基因突变繁育、在 Lo-Fi 白噪音中沉浸专注，并通过 iOS 互动桌面与锁定屏幕小组件、Android 桌面小组件随时守护。",
           "cta": "App Store 免费下载",
           "features": [
-            "Apple HealthKit 步数联动 — 日常健走每一步都在为水族箱注入生命活力，加速鱼卵孵化",
+            "Apple HealthKit／Android Health Connect 步数联动 — 日常健走每一步都在为水族箱注入生命活力，加速鱼卵孵化（Android 亦可用手机计步传感器）",
             "1,176 种全水域神鱼图鉴 — 涵盖东亚江户名门、亚马逊狂野黑水、大堡礁珊瑚、万米深渊至山海经与宇宙星宿",
             "解剖级像素外观 — 锦鲤龙须、海龙马尾、水母钟体、鮟鱇引灯与流体摆动背鳍，每个鱼种都有专属轮廓",
             "秘密基因繁育实验室 — 将成年亲代放入繁育室，探索 146 组隐藏突变配方",
             "Lo-Fi 专注番茄钟与水声白噪音 — 原创深海平静曲目与环境音效，助你高效工作与放松入眠",
-            "无服务器近场 P2P 神鱼交易 — 通过 Apple Multipeer 免注册秒速近场交换珍稀鱼卵，极致隐私安全",
-            "iOS 17+ 互动桌面与锁定屏幕 Widget — 支持桌面一键投喂，锁定屏幕实时查看孵蛋步数与水族动态",
+            "无服务器近场 P2P 神鱼交易 — iOS 通过 Apple Multipeer、Android 通过 Google Nearby 免注册近场交换珍稀鱼卵，极致隐私安全（iOS 与 Android 之间无法互相交易）",
+            "Widget — iOS 17+ 支持互动桌面与锁定屏幕小组件与 iCloud 同步；Android 提供桌面小组件（一键投喂），无锁定屏幕小组件、无 iCloud 同步",
             "36 条成就系统 — 收集／行动／繁育进化／互动四组，纯被动累计无每日重置，含 3 件限定成就饰品（商城不卖）",
             "免费含奖励式广告；金币包与 Pro 解锁为一次购买，无订阅"
           ],
           "qa": [
             {
               "q": "需要一直开启 App 才能记录步数吗？",
-              "a": "完全不需要！TinyAquarium 通过 Apple HealthKit 与 CoreMotion 系统后台自动读取步数，日常通勤走路即可持续累积孵化进度。"
+              "a": "完全不需要！iOS 版通过 Apple HealthKit 与 CoreMotion、Android 版通过 Health Connect（或手机计步传感器）在系统后台读取步数，日常通勤走路即可持续累积孵化进度。"
             },
             {
               "q": "近场神鱼交易（P2P Trade）需要网络吗？",
-              "a": "不需要外部互联网！只要两台设备在数米内，打开蓝牙与 Wi-Fi，即可通过 Apple Multipeer 点对点加密直连交换。"
+              "a": "不需要外部互联网！只要两台设备在数米内，打开蓝牙与 Wi-Fi，即可点对点直连交换：iOS 使用 Apple Multipeer，Android 使用 Google Nearby。iOS 与 Android 之间无法互相交易。"
             },
             {
               "q": "基因繁育会消耗掉亲代鱼吗？",
@@ -153,11 +153,11 @@
             },
             {
               "q": "支持跨设备存档同步吗？",
-              "a": "支持！通过 Apple iCloud 云端键值存储（KVS），进度会自动无缝备份与同步至你的 iPhone、iPad 与 Mac。"
+              "a": "iOS／Mac 版支持：通过 Apple iCloud 云端键值存储（KVS），进度会自动同步至你的 iPhone、iPad 与 Mac。Android 版不支持 iCloud 跨设备同步，存档仅纳入 Android 系统备份。"
             },
             {
               "q": "支持哪些设备？",
-              "a": "支持运行 iOS 17.0+ 的 iPhone、iPad 与 Mac。"
+              "a": "支持运行 iOS 17.0+ 的 iPhone、iPad 与 Mac，以及 Android 9.0（API 28）以上的设备。"
             }
           ]
         }
@@ -644,6 +644,7 @@
             "Scan an ISBN barcode to auto-catalog the book",
             "Track buy price, sell price and profit per book",
             "Prices shown in your region's currency",
+            "App languages (iOS and Android): English, German, French, Japanese, Korean, Simplified Chinese and Traditional Chinese",
             "Sales statistics at a glance",
             "iOS full version: iCloud sync across your iPhone and iPad (not available on Android)",
             "Free for up to 20 books; one purchase unlocks unlimited — no subscription"
@@ -658,6 +659,7 @@
             "掃描 ISBN 條碼自動建檔",
             "記錄每本書的買入價、售出價與利潤",
             "金額以你所在地區的幣別顯示",
+            "App 介面語言（iOS 與 Android）：英文、德文、法文、日文、韓文、簡體中文、繁體中文",
             "銷售統計一目了然",
             "iOS 完整版：iCloud 跨裝置同步，iPhone 與 iPad 共用同一份書庫（Android 版不支援）",
             "免費版可建檔 20 本；一次購買解鎖無上限，無訂閱"
@@ -672,6 +674,7 @@
             "扫描 ISBN 条码自动建档",
             "记录每本书的买入价、售出价与利润",
             "金额以你所在地区的币别显示",
+            "App 界面语言（iOS 与 Android）：英文、德文、法文、日文、韩文、简体中文、繁体中文",
             "销售统计一目了然",
             "iOS 完整版：iCloud 跨设备同步，iPhone 与 iPad 共用同一份书库（Android 版不支持）",
             "免费版可建档 20 本；一次购买解锁无上限，无订阅"
@@ -1155,13 +1158,13 @@
         "en": {
           "name": "OneClickListen",
           "tagline": "Turn any webpage into audio — one-tap read aloud with background play.",
-          "promo": "Turn any webpage into audio! One-tap read aloud with background play and resume. Pay once, no subscription — works on iPhone, iPad, Mac, and Android.",
+          "promo": "Turn any webpage into audio! One-tap read aloud with background play and resume. Free daily listening time (watch rewarded ads for more); a one-time purchase unlocks unlimited listening and removes ads — no subscription. Works on iPhone, iPad, Mac, and Android.",
           "cta": "View on the App Store",
           "features": [
             "One tap turns any webpage into audio",
             "Background playback, resumes where you left off",
             "Works on iPhone, iPad, Mac and Android",
-            "Pay once, no subscription"
+            "Free daily listening time; one purchase unlocks unlimited and removes ads — no subscription"
           ],
           "qa": [
             {
@@ -1174,7 +1177,7 @@
             },
             {
               "q": "Is this a subscription?",
-              "a": "No, it's a one-time purchase with no subscription."
+              "a": "No. Listening is free for a daily time allowance (extendable with rewarded ads; Android shows banner ads); a one-time purchase unlocks unlimited listening and removes ads. No subscription."
             },
             {
               "q": "Do I need to create an account?",
@@ -1186,13 +1189,13 @@
         "zh-hant": {
           "name": "OneClickListen",
           "tagline": "網頁變有聲書，一鍵朗讀文章，支援背景播放與進度續播。",
-          "promo": "網頁變有聲書！文章、小說、新聞一鍵朗讀，支援背景播放與進度續播。買斷制無訂閱，內容不上傳，支援 iPhone/iPad/Mac 與 Android 全平台。",
+          "promo": "網頁變有聲書！文章、小說、新聞一鍵朗讀，支援背景播放與進度續播。每日免費收聽時長（觀看獎勵廣告可延長），一次買斷解鎖無限收聽並去除廣告，無訂閱；內容不上傳，支援 iPhone/iPad/Mac 與 Android 全平台。",
           "cta": "在 App Store 查看",
           "features": [
             "一鍵把任何網頁變成有聲內容",
             "支援背景播放、自動接續進度",
             "iPhone、iPad、Mac 與 Android 全平台支援",
-            "買斷制，無訂閱，內容不上傳"
+            "每日免費收聽，一次買斷解鎖無限並去廣告，無訂閱；內容不上傳"
           ],
           "qa": [
             {
@@ -1205,7 +1208,7 @@
             },
             {
               "q": "這是訂閱制嗎？",
-              "a": "不是，這是單次購買，無訂閱費。"
+              "a": "不是。每日有免費收聽時長（觀看獎勵廣告可延長，Android 版有橫幅廣告）；一次性購買即可解鎖無限收聽並去除廣告，無訂閱費。"
             },
             {
               "q": "需要建立帳號嗎？",
@@ -1217,13 +1220,13 @@
         "zh-hans": {
           "name": "OneClickListen",
           "tagline": "网页变有声书，一键朗读文章，支持后台播放与进度续播。",
-          "promo": "网页变有声书！文章、小说、新闻一键朗读，支持后台播放与进度续播。买断制无订阅，内容不上传，支持 iPhone/iPad/Mac 与 Android 全平台。",
+          "promo": "网页变有声书！文章、小说、新闻一键朗读，支持后台播放与进度续播。每日免费收听时长（观看奖励广告可延长），一次买断解锁无限收听并去除广告，无订阅；内容不上传，支持 iPhone/iPad/Mac 与 Android 全平台。",
           "cta": "在 App Store 查看",
           "features": [
             "一键把任何网页变成有声内容",
             "支持后台播放、自动接续进度",
             "iPhone、iPad、Mac 与 Android 全平台支持",
-            "买断制，无订阅，内容不上传"
+            "每日免费收听，一次买断解锁无限并去广告，无订阅；内容不上传"
           ],
           "qa": [
             {
@@ -1236,7 +1239,7 @@
             },
             {
               "q": "这是订阅制吗？",
-              "a": "不是，这是一次性购买，无订阅费。"
+              "a": "不是。每日有免费收听时长（观看奖励广告可延长，Android 版有横幅广告）；一次性购买即可解锁无限收听并去除广告，无订阅费。"
             },
             {
               "q": "需要创建账号吗？",
@@ -1530,7 +1533,7 @@
             "Random beautiful photo pulled fresh each time",
             "Paired with a curated inspirational quote",
             "Polaroid-style card design",
-            "Save to Photos or share anywhere",
+            "Share anywhere through the system share sheet (e.g. save to Photos)",
             "Offline mode supported"
           ],
           "qa": [
@@ -1562,7 +1565,7 @@
             "隨機抽取網路美圖",
             "搭配精選勵志名言",
             "拍立得風格卡片",
-            "可儲存到相簿或分享",
+            "透過系統分享選單分享或儲存（如存到相簿）",
             "支援離線模式"
           ],
           "qa": [
@@ -1594,7 +1597,7 @@
             "随机抽取网络美图",
             "搭配精选励志名言",
             "拍立得风格卡片",
-            "可保存到相册或分享",
+            "通过系统分享菜单分享或保存（如存到相册）",
             "支持离线模式"
           ],
           "qa": [
