@@ -270,6 +270,7 @@ LIGHTBOX_LABELS = {
         "prev": "Previous screenshot",
         "next": "Next screenshot",
         "counter": "Screenshot {n} of {total}",
+        "alt": "{name} screenshot {n}",
     },
     "zh-hant": {
         "enlarge": "放大第 {n} 張截圖，共 {total} 張",
@@ -278,6 +279,7 @@ LIGHTBOX_LABELS = {
         "prev": "上一張截圖",
         "next": "下一張截圖",
         "counter": "第 {n} / {total} 張",
+        "alt": "{name} 截圖 {n}",
     },
     "zh-hans": {
         "enlarge": "放大第 {n} 张截图，共 {total} 张",
@@ -286,6 +288,7 @@ LIGHTBOX_LABELS = {
         "prev": "上一张截图",
         "next": "下一张截图",
         "counter": "第 {n} / {total} 张",
+        "alt": "{name} 截图 {n}",
     },
 }
 
@@ -308,10 +311,13 @@ def app_html(app, locale):
             w, h = shot_img.size
         src = asset_url(f"assets/{app['id']}/{locale}/{os.path.basename(f)}")
         aria = labels["enlarge"].replace("{n}", str(i + 1)).replace("{total}", str(total_shots))
+        # Alt text in the page's own language, numbered so each shot is distinct
+        # (it used to be the English "<name> screenshot" on every shot of every locale).
+        alt = labels["alt"].replace("{name}", loc["name"]).replace("{n}", str(i + 1))
         shot_tags.append(
             f'<button type="button" class="shot" data-full="{e(src)}" aria-label="{e(aria)}">'
             f'<img src="{e(src)}" '
-            f'alt="{e(loc["name"])} screenshot" width="{w}" height="{h}" loading="lazy" decoding="async">'
+            f'alt="{e(alt)}" width="{w}" height="{h}" loading="lazy" decoding="async">'
             f"</button>"
         )
     shots = "".join(shot_tags)
@@ -498,11 +504,18 @@ for locale in LOCALES:
                 write(f"{locale}/{app['id']}/index.html", app_html(app, locale))
 
 # Sitemap for the pages this generator owns (hubs + flagship app pages + root).
+# An app with `siteUrl` gets only a noindex redirect at /{locale}/{id}/, and
+# listing a noindex page makes Search Console report "Submitted URL marked
+# 'noindex'"; list the app's own site instead when it lives on this domain.
 _sitemap_urls = ["", "/en/", "/zh-hant/", "/zh-hans/"]
 for locale in LOCALES:
     for app in APPS:
-        if app.get("flagship"):
+        if app.get("flagship") and not app.get("siteUrl"):
             _sitemap_urls.append(f"/{locale}/{app['id']}/")
+for app in APPS:
+    site_url = app.get("siteUrl") or ""
+    if app.get("flagship") and site_url.startswith("/") and not site_url.startswith("//"):
+        _sitemap_urls.append(site_url)
 _sitemap = ('<?xml version="1.0" encoding="UTF-8"?>\n'
             '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
             "".join(f'  <url><loc>{SITE_URL}{u}</loc></url>\n' for u in sorted(set(_sitemap_urls))) +
