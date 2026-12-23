@@ -14,7 +14,8 @@
   <nav class="lang-switch" aria-label="Language"><a href="/en/trailpop/privacy/" class="current" aria-current="page" lang="en">English</a><a href="/zh-hant/trailpop/privacy/" lang="zh-hant">繁體中文</a><a href="/zh-hans/trailpop/privacy/" lang="zh-hans">简体中文</a></nav>
   <div class="legal">
     <h1>TrailPop — Privacy Policy</h1>
-    <p class="updated">Last updated: October 1, 2026</p>
+    <p class="updated">Last updated: December 23, 2026</p>
+    <p>This policy covers the Mac, iPhone, iPad and Android versions. For Android, see <a href="#android">Android version</a> below; where it differs from another section, the Android section applies.</p>
     <p>TrailPop turns your trip photos into a travel video, running entirely on your device.</p>
     <h2>Photos &amp; GPS metadata</h2>
     <p>When you select photos, TrailPop reads the GPS coordinates and timestamp already embedded in each photo's EXIF data to build your travel route on a map, and renders your travel video on your device. Your photos are never uploaded. To draw road routes, show place names and load map imagery, TrailPop uses Apple Maps (MapKit), which sends the coordinates of your stops to Apple (see Third-party services below). TrailPop does not use your device's live location services; it only reads GPS metadata already saved inside photos you explicitly select.</p>
@@ -34,6 +35,17 @@
     <p>TrailPop offers optional PRO subscriptions (monthly/yearly) and a lifetime purchase, processed entirely by Apple through StoreKit. We do not receive or store your payment information.</p>
     <h2>Children</h2>
     <p>TrailPop itself does not collect personal data from any user, including children. Ads in the free iOS version are served by Google AdMob as described under Advertising above.</p>
+    <h2 id="android">Android version</h2>
+    <ul>
+      <li><strong>Photos and locations.</strong> You choose photos with Android's file picker. With your permission, the app reads the place and time saved inside those photos. It copies them into the app's private storage, makes the video on your device, and never uploads them. The app does not use your device's live location. GPX files you import are read on your device.</li>
+      <li><strong>Place names.</strong> To name a stop, the app sends its coordinates to your device's geocoding service. On most devices Google provides this service, under the <a href="https://policies.google.com/privacy">Google Privacy Policy</a>.</li>
+      <li><strong>Maps.</strong> Map data comes from <a href="https://openfreemap.org/">OpenFreeMap</a>, not Apple Maps. To load the map around your route, your device requests that area from OpenFreeMap, which can therefore see the area and your IP address. See <a href="https://openfreemap.org/privacy/">OpenFreeMap's privacy policy</a>.</li>
+      <li><strong>Ads.</strong> The free version includes one video a day. Another video, or a video that uses certain options, needs one short rewarded ad from Google AdMob. The ads SDK starts only when you choose to watch an ad; PRO never starts it. The SDK then collects and shares device identifiers (the Android advertising ID, the app set ID and, where applicable, identifiers related to accounts signed in on the device), your IP address (which can be used to estimate your approximate location), interactions with the app and ads, and diagnostics, to serve and measure ads, for analytics and to prevent fraud. See <a href="https://policies.google.com/technologies/partner-sites">how Google uses information from apps that use its services</a>. Your photos, videos and trip data are never shared with AdMob.</li>
+      <li><strong>Ad choices.</strong> Before the first ad, the app checks consent through Google's User Messaging Platform and shows a consent form where required. Where that applies, “Ad privacy options” appears in the app's Settings. You can reset or delete the advertising ID in Android Settings → Privacy → Ads.</li>
+      <li><strong>Payments.</strong> Google Play processes PRO subscriptions and the lifetime purchase. We do not receive your payment details. The app asks Google Play whether you own PRO and stores the answer on your device.</li>
+      <li><strong>Feedback.</strong> Only when you tap Send does the app send your message with the app version, Android version, device brand and model, and language. It goes through our relay on Cloudflare to the developer's Slack workspace. The relay briefly uses your IP address to limit how often messages can be sent and does not store your message or IP address. See the privacy policies of <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare</a> and <a href="https://slack.com/trust/privacy/privacy-policy">Slack</a>. To have a message deleted, email us.</li>
+      <li><strong>Deleting your data.</strong> The app turns off Android backup. Uninstalling it, or clearing its data, deletes your trips and videos in the app. Videos you saved to your gallery or shared stay where you put them.</li>
+    </ul>
     <h2>Contact</h2>
     <p>Questions about this policy: <a href="mailto:certain.daniel@gmail.com">certain.daniel@gmail.com</a></p>
     <a class="back-link" href="/en/trailpop/">← Back to TrailPop</a>
