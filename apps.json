@@ -1374,23 +1374,23 @@
       "locales": {
         "en": {
           "name": "Fruit Sudoku Adventure",
-          "tagline": "A sudoku game for kids 3–8 — no numbers required, 100-level adventure map.",
-          "promo": "A sudoku game designed for kids 3–8 — no numbers required to start. Explore 100 adventure levels across four themed worlds: meadow, ocean, volcano and Antarctica.",
+          "tagline": "Fruit sudoku for all ages — from fruit boards to classic 9x9, 100-level adventure map.",
+          "promo": "Sudoku anyone can pick up: start with fruit boards that need no numbers and work up to classic 9x9. Explore 100 levels across four themed worlds: meadow, ocean, volcano and Antarctica.",
           "cta": "View on the App Store",
           "features": [
-            "Playable by kids 3–8, no number recognition needed",
-            "Starts with cute fruit icons, progresses to real digit sudoku",
+            "Easy start for beginners and families, no numbers needed at first",
+            "Cute fruit boards lead into real number sudoku",
             "100-level adventure map across four themed worlds",
             "Fun fruit-rain animation on every line cleared"
           ]
         },
         "zh-hant": {
           "name": "水果數獨大冒險",
-          "tagline": "3歲就能玩的水果數獨，100關冒險地圖。",
-          "promo": "專為 3-8 歲小朋友設計的數獨遊戲，不用認識數字也能玩！草原、大海、火山、南極四大世界，100 關冒險地圖等你闖關。",
+          "tagline": "全家都能玩的水果數獨，100關冒險地圖。",
+          "promo": "從不用數字的水果盤開始，一路玩到經典 9x9！數獨新手、陪孩子動腦的爸媽、想放鬆的數獨老手都適合。草原、大海、火山、南極四大世界，100 關冒險地圖等你闖關。",
           "cta": "在 App Store 查看",
           "features": [
-            "3-8 歲小朋友也能玩，不用先認識數字",
+            "新手與全家都能輕鬆上手，一開始不用數字",
             "從可愛水果圖案過渡到真正的數字數獨",
             "100 關冒險地圖，四大世界主題",
             "連成一線就有水果雨動畫"
@@ -1398,11 +1398,11 @@
         },
         "zh-hans": {
           "name": "水果数独大冒险",
-          "tagline": "3岁就能玩的水果数独，100关冒险地图。",
-          "promo": "专为 3-8 岁小朋友设计的数独游戏，不用认识数字也能玩！草原、大海、火山、南极四大世界，100 关冒险地图等你闯关。",
+          "tagline": "全家都能玩的水果数独，100关冒险地图。",
+          "promo": "从不用数字的水果盘开始，一路玩到经典 9x9！数独新手、陪孩子动脑的爸妈、想放松的数独老手都适合。草原、大海、火山、南极四大世界，100 关冒险地图等你闯关。",
           "cta": "在 App Store 查看",
           "features": [
-            "3-8 岁小朋友也能玩，不用先认识数字",
+            "新手与全家都能轻松上手，一开始不用数字",
             "从可爱水果图案过渡到真正的数字数独",
             "100 关冒险地图，四大世界主题",
             "连成一线就有水果雨动画"
