@@ -16,3 +16,12 @@
 /quote /en/morningpic/ 302
 /trailpop https://apps.apple.com/app/id6794613502 302
 /kanban https://apps.apple.com/us/app/tinykanban-for-google-tasks/id6762180664 302
+# Parent paths of privacy-only directories: send to the app landing page (Search Console 404 fix).
+/en/epubaloud-android /en/epubaloud/ 301
+/en/epubaloud-android/ /en/epubaloud/ 301
+/zh-hant/epubaloud-android /zh-hant/epubaloud/ 301
+/zh-hant/epubaloud-android/ /zh-hant/epubaloud/ 301
+/zh-hans/epubaloud-android /zh-hans/epubaloud/ 301
+/zh-hans/epubaloud-android/ /zh-hans/epubaloud/ 301
+/tinycat /en/tinycat/ 301
+/tinycat/ /en/tinycat/ 301
