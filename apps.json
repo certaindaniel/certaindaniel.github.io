@@ -1054,7 +1054,8 @@
             "Lock camera focus in one tap — no more AF hunting",
             "Built for digiscoping, spotting scopes & birding",
             "Free to shoot photos",
-            "Unlock focus peaking & video recording anytime"
+            "Unlock focus peaking & video recording anytime",
+            "Time-lapse with focus, exposure and color locked (Pro, iOS; not on Android yet)"
           ],
           "qa": [
             {
@@ -1071,7 +1072,7 @@
             },
             {
               "q": "What does the Pro upgrade unlock?",
-              "a": "Focus peaking, AE/EV exposure lock, HD video recording, and volume-key shutter control."
+              "a": "Focus peaking, AE/EV exposure lock, HD video recording, and volume-key shutter control. On iOS, it also unlocks time-lapse (not on Android yet)."
             }
           ],
           "playCta": "Get it on Google Play"
@@ -1085,7 +1086,8 @@
             "一鍵鎖定對焦，不再自動對焦亂跳",
             "專為望遠鏡頭、觀鳥攝影設計",
             "拍照功能免費使用",
-            "峰值對焦與錄影功能可隨時解鎖"
+            "峰值對焦與錄影功能可隨時解鎖",
+            "縮時攝影，對焦、曝光和色彩全程鎖定（專業版；iOS 已支援，Android 尚未支援）"
           ],
           "qa": [
             {
@@ -1102,7 +1104,7 @@
             },
             {
               "q": "專業版能解鎖什麼？",
-              "a": "對焦輪廓、AE/EV 曝光鎖定、高畫質錄影，以及實體音量鍵快門。"
+              "a": "對焦輪廓、AE/EV 曝光鎖定、高畫質錄影，以及實體音量鍵快門。iOS 版另有縮時攝影，Android 版尚未支援。"
             }
           ],
           "playCta": "在 Google Play 下載"
@@ -1116,7 +1118,8 @@
             "一键锁定对焦，不再自动对焦乱跳",
             "专为望远镜头、观鸟摄影设计",
             "拍照功能免费使用",
-            "峰值对焦与录像功能可随时解锁"
+            "峰值对焦与录像功能可随时解锁",
+            "延时摄影，对焦、曝光和色彩全程锁定（专业版；iOS 已支持，Android 尚未支持）"
           ],
           "qa": [
             {
@@ -1133,7 +1136,7 @@
             },
             {
               "q": "专业版能解锁什么？",
-              "a": "对焦轮廓、AE/EV 曝光锁定、高清录像，以及实体音量键快门。"
+              "a": "对焦轮廓、AE/EV 曝光锁定、高清录像，以及实体音量键快门。iOS 版另有延时摄影，Android 版尚未支持。"
             }
           ],
           "playCta": "在 Google Play 下载"
