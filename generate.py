@@ -227,6 +227,12 @@ PLAY_STORE_LABEL = {
     "en": "Get it on Google Play", "zh-hant": "在 Google Play 下載", "zh-hans": "在 Google Play 下载",
 }
 
+# For an app whose Mac and iPhone versions are separate App Store records: `appStoreUrl`
+# is the main one, `iosAppStoreUrl` adds a second button.
+IOS_STORE_LABEL = {
+    "en": "Get it for iPhone and iPad", "zh-hant": "iPhone／iPad 版", "zh-hans": "iPhone／iPad 版",
+}
+
 # Apple rejects a Support URL that is only a marketing page (Guideline 1.5 — TrailPop
 # 1.1 was rejected for exactly this). Every app page carries a real support block with
 # a working contact address, so any page can be used as the Support URL.
@@ -406,6 +412,9 @@ def app_html(app, locale):
         (f'<span class="cta cta--disabled">{e(loc["cta"])}</span>'
          if not app.get("playStoreUrl") else "")
     )
+    ios_cta = ""
+    if app.get("iosAppStoreUrl") and not app.get("comingSoon"):
+        ios_cta = f'\n      <a class="cta" href="{e(app["iosAppStoreUrl"])}">{e(IOS_STORE_LABEL.get(locale, IOS_STORE_LABEL["en"]))}</a>'
     play_cta = ""
     if app.get("playStoreUrl") and not app.get("comingSoon"):
         play_label = loc.get("playCta") or PLAY_STORE_LABEL.get(locale, PLAY_STORE_LABEL["en"])
@@ -426,7 +435,7 @@ def app_html(app, locale):
     <p class="tagline">{e(loc['tagline'])}</p>
     <p class="promo">{e(loc['promo'])}</p>
     <div class="hero-actions">
-      {cta}{play_cta}{android_test_link}{live_demo_link}{guide_link}
+      {cta}{ios_cta}{play_cta}{android_test_link}{live_demo_link}{guide_link}
     </div>{legal_links}
   </section>
   <div class="screenshots">{shots}</div>{lightbox_block}
