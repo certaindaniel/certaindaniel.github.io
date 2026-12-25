@@ -14,10 +14,10 @@
   <nav class="lang-switch" aria-label="Language"><a href="/en/tinymsgviewer/privacy/" class="current" aria-current="page" lang="en">English</a><a href="/zh-hant/tinymsgviewer/privacy/" lang="zh-hant">繁體中文</a><a href="/zh-hans/tinymsgviewer/privacy/" lang="zh-hans">简体中文</a></nav>
   <div class="legal">
     <h1>Tiny MSG Viewer — Privacy Policy</h1>
-    <p class="updated">Last updated: November 11, 2026</p>
+    <p class="updated">Last updated: December 25, 2026</p>
     <p>Tiny MSG Viewer opens Outlook .msg and standard .eml email files on your Mac or Android device. No account is required, and the app contains no advertising or analytics. Your email files are processed on your device and are not sent to us. Data leaves your device only when you start it yourself: loading remote content in an email, or sending feedback (both described below).</p>
     <h2>Your email files</h2>
-    <p>All file processing happens locally. The app does not upload, transmit or share your .msg or .eml files or their contents with us or any third party, except a file you deliberately attach to Mac feedback (see below).</p>
+    <p>All file processing happens on your device. The app does not upload, transmit or share your .msg or .eml files, or their content, with us or any third party. Versions of the Mac app up to 1.6 let you attach a file to feedback; see "Earlier versions" below.</p>
     <h2>Remote content in emails</h2>
     <p>Emails can reference images, style sheets and fonts stored on internet servers, usually run by the sender or the sender's email service. The app blocks this remote content by default. When you choose "Load Remote Images" for an email, the app requests that content directly from those servers, which can then see:</p>
     <ul>
@@ -26,15 +26,16 @@
       <li>the user agent of the app's web view (software and operating-system version).</li>
     </ul>
     <p>These requests go from your device straight to the servers named in the email; we do not receive this data. On Android they are made over encrypted connections (HTTPS) only. If you do not choose "Load Remote Images", no such request is made.</p>
-    <h2>Feedback on Mac (sent through Slack)</h2>
-    <p>When you open Feedback in the Mac app and press Send, the app sends: the message you typed; one file, if you chose to attach one; and the app version and build number, macOS version, and language/region setting. It goes to a private channel in the developer's Slack workspace. Slack (Slack Technologies, LLC) delivers and stores it on our behalf as a service provider (processor), under <a href="https://slack.com/trust/privacy/privacy-policy">Slack's Privacy Policy</a>.</p>
-    <p>The attachment can be any file you pick, including an .msg or .eml email. Such an email may contain other people's names, email addresses and message content, so attach one only if you are allowed to share it with us. Nothing is sent until you press Send, and the form has no name or email field: we only get your contact details if you type them into the message. We keep reports only as long as needed to answer and fix the issue; to have one deleted, email <a href="mailto:certain.daniel+support@gmail.com">certain.daniel+support@gmail.com</a>.</p>
-    <h2>Feedback on Android (by email)</h2>
-    <p>When you choose "Send feedback", the app opens your own email app with a draft addressed to us. The draft contains the app version, the Android version and the device model, and nothing from the emails you view. Nothing is sent unless you send the draft from your email app. If you do, we receive your email address, your message, and that technical information, and use them only to answer you and fix problems.</p>
+    <h2>Feedback (Mac and Android)</h2>
+    <p>When you open Send Feedback and tap Send, the app sends the message you typed, the app version and build number, your operating system version, and your language and region setting. On Android it also sends the device maker and model. You cannot attach a file, and nothing from the emails you view is included. Nothing is sent until you tap Send.</p>
+    <p>The message goes over an encrypted connection (HTTPS) to our feedback server, which runs on Cloudflare, and is forwarded to a private channel in the developer's Slack workspace. Cloudflare, Inc. and Slack Technologies, LLC process it for us as service providers. The server uses your IP address to limit how many messages can be sent in a short time. It does not add the address to the message or keep its own copy of the message.</p>
+    <p>The form has no name or email field, so we do not get your contact details unless you write them in the message. We use feedback only to answer you and fix problems, and keep it only as long as needed for that. To have a message deleted, email <a href="mailto:certain.daniel+support@gmail.com">certain.daniel+support@gmail.com</a> and tell us roughly when you sent it.</p>
+    <h2>Earlier versions</h2>
+    <p>Mac versions up to 1.6 send feedback directly to Slack and let you attach one file of your choice, which may be an email containing other people's information. Android version 1.0 opens a draft in your own email app instead; if you send it, we receive your email address and the draft's content. Update the app to use the feedback form described above.</p>
     <h2>Usage data</h2>
     <p>We do not collect usage data. The app does not track your usage or send analytics to any server.</p>
     <h2>Third parties</h2>
-    <p>Slack delivers Mac feedback you choose to send. On Android, the email app and email service you choose deliver your feedback email. Servers referenced in an email receive the requests described above only if you choose "Load Remote Images". No other third-party services are used.</p>
+    <p>Cloudflare and Slack deliver the feedback you choose to send. Servers referenced in an email receive the requests described above only if you choose to load remote images. The app uses no other third-party services.</p>
     <h2>Children</h2>
     <p>The app is not directed at children under 13, and we do not knowingly collect personal information from them.</p>
     <h2>Changes to this policy</h2>
