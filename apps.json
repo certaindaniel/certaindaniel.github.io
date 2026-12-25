@@ -287,9 +287,11 @@
         "order": 1
       },
       "flagship": true,
-      "platform": "Mac",
+      "platform": "Mac + iOS + Android",
       "icon": "assets/canvastopdf/icon.png",
       "appStoreUrl": "https://apps.apple.com/us/app/web-to-ppt-editable/id6757536065",
+      "iosAppStoreUrl": "https://apps.apple.com/us/app/web-to-ppt-editable-mobile/id6758281740",
+      "playStoreUrl": "https://play.google.com/store/apps/details?id=com.daniel.canvastopdf",
       "locales": {
         "en": {
           "name": "Web to PPT (Editable)",
@@ -307,7 +309,7 @@
           "qa": [
             {
               "q": "Does this app need an internet connection?",
-              "a": "No — conversion, rendering, and export all happen on your Mac. An internet connection is only used if your own HTML content references external resources like images or fonts."
+              "a": "No — conversion, rendering, and export all happen on your device. An internet connection is only used if your own HTML content references external resources like images or fonts."
             },
             {
               "q": "Is my content uploaded anywhere?",
@@ -315,7 +317,7 @@
             },
             {
               "q": "Is this a subscription?",
-              "a": "No. Web to PPT (Editable) is a one-time purchase on the Mac App Store — no subscriptions or in-app purchases."
+              "a": "No. Web to PPT (Editable) is a one-time purchase on the Mac App Store, the App Store and Google Play — no subscriptions or in-app purchases."
             },
             {
               "q": "Does it use analytics or ads?",
@@ -339,7 +341,7 @@
           "qa": [
             {
               "q": "這個 App 需要網路連線嗎？",
-              "a": "不需要——轉換、渲染與匯出都在你的 Mac 上完成。只有當你自己的 HTML 內容引用外部資源（如圖片、字型）時才會用到網路。"
+              "a": "不需要——轉換、渲染與匯出都在你的裝置上完成。只有當你自己的 HTML 內容引用外部資源（如圖片、字型）時才會用到網路。"
             },
             {
               "q": "我的內容會被上傳到哪裡嗎？",
@@ -347,7 +349,7 @@
             },
             {
               "q": "這是訂閱制嗎？",
-              "a": "不是。網頁轉 PPT (可編輯) 是 Mac App Store 單次付費購買，沒有訂閱也沒有內購。"
+              "a": "不是。網頁轉 PPT (可編輯) 在 Mac App Store、App Store 和 Google Play 都是單次付費購買，沒有訂閱也沒有內購。"
             },
             {
               "q": "有分析工具或廣告嗎？",
@@ -371,7 +373,7 @@
           "qa": [
             {
               "q": "这个 App 需要网络连接吗？",
-              "a": "不需要——转换、渲染与导出都在你的 Mac 上完成。只有当你自己的 HTML 内容引用外部资源（如图片、字体）时才会用到网络。"
+              "a": "不需要——转换、渲染与导出都在你的设备上完成。只有当你自己的 HTML 内容引用外部资源（如图片、字体）时才会用到网络。"
             },
             {
               "q": "我的内容会被上传到哪里吗？",
@@ -379,7 +381,7 @@
             },
             {
               "q": "这是订阅制吗？",
-              "a": "不是。网页转 PPT (可编辑) 是 Mac App Store 一次性付费购买，没有订阅也没有内购。"
+              "a": "不是。网页转 PPT (可编辑) 在 Mac App Store、App Store 和 Google Play 都是一次性付费购买，没有订阅也没有内购。"
             },
             {
               "q": "有分析工具或广告吗？",
