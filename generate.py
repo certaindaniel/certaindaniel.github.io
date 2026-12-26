@@ -423,6 +423,25 @@ def app_html(app, locale):
     icon_src = asset_url(icon_path(app['icon'], 192))
     legal_links = "".join([f"\n    {l}" for l in [privacy_link, terms_link, support_link] if l])
 
+    # Cross-promotion: link sibling islands in the same group so a visitor
+    # landing from search/Threads can discover related apps, not just the hub.
+    RELATED_LABEL = {"en": "More islands nearby", "zh-hant": "附近的島", "zh-hans": "附近的岛"}
+    group = app.get("island", {}).get("group")
+    siblings = sorted(
+        (a for a in APPS if a["id"] != app["id"]
+         and a.get("island", {}).get("group") == group),
+        key=lambda a: a.get("island", {}).get("order", 999))
+    related_links = "".join(
+        f'<a class="related-link" href="/{locale}/{a["id"]}/">'
+        f'<img src="{e(asset_url(icon_path(a["icon"], 112)))}" alt="" width="40" height="40" loading="lazy" decoding="async">'
+        f'<span><strong>{e(a["locales"][locale]["name"])}</strong>'
+        f'<small>{e(a["locales"][locale]["tagline"])}</small></span></a>'
+        for a in siblings)
+    related_html = (
+        f'<nav class="related" aria-label="{e(RELATED_LABEL.get(locale, RELATED_LABEL["en"]))}">'
+        f'<h2>{e(RELATED_LABEL.get(locale, RELATED_LABEL["en"]))}</h2>{related_links}</nav>\n  '
+        if related_links else "")
+
     # Pages with no screenshots (e.g. coming-soon apps) get no dialog and no
     # script at all, so regenerating them leaves their HTML byte-identical.
     lightbox_block = f"\n  {lightbox}" if lightbox else ""
@@ -442,7 +461,7 @@ def app_html(app, locale):
   <ul class="features">{features}</ul>
   {qa_html}
   {support_html(app, locale)}
-  <a class="back-link" href="/{locale}/">← {e(hub['title'])}</a>
+  {related_html}<a class="back-link" href="/{locale}/">← {e(hub['title'])}</a>
 </div>{script_block}"""
     # Square icon, not a 9:16 screenshot: share cards center-crop portrait images badly.
     # Optional per-app `ogImage` (ideally 1200x630) overrides it.
@@ -450,7 +469,7 @@ def app_html(app, locale):
     title = f"{loc['name']} — {loc['tagline']}"
     head = seo_meta(
         title, locale, f"/{locale}/{app['id']}/",
-        description=loc.get("promo") or loc["tagline"],
+        description=loc.get("metaDescription") or loc.get("promo") or loc["tagline"],
         image=og_image,
         app_store_url=None if app.get("comingSoon") else app.get("appStoreUrl"),
         icon=app.get("icon"),
