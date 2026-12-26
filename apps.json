@@ -1442,8 +1442,8 @@
           ],
           "qa": [
             {
-              "q": "When can I download it?",
-              "a": "TinyCat is not on the App Store yet. This page will link to it when it is released."
+              "q": "Where can I download it?",
+              "a": "TinyCat is available on the App Store for iPhone and iPad."
             },
             {
               "q": "Do I need an account?",
@@ -1470,8 +1470,8 @@
           ],
           "qa": [
             {
-              "q": "什麼時候可以下載？",
-              "a": "TinyCat 還沒在 App Store 上架，推出後這一頁會放上下載連結。"
+              "q": "在哪裡可以下載？",
+              "a": "TinyCat 已在 App Store 上架，支援 iPhone 與 iPad。"
             },
             {
               "q": "需要註冊帳號嗎？",
@@ -1498,8 +1498,8 @@
           ],
           "qa": [
             {
-              "q": "什么时候可以下载？",
-              "a": "TinyCat 还没在 App Store 上架，推出后这一页会放上下载链接。"
+              "q": "在哪里可以下载？",
+              "a": "TinyCat 已在 App Store 上架，支持 iPhone 与 iPad。"
             },
             {
               "q": "需要注册账号吗？",
