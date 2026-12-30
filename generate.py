@@ -446,6 +446,12 @@ def app_html(app, locale):
     # script at all, so regenerating them leaves their HTML byte-identical.
     lightbox_block = f"\n  {lightbox}" if lightbox else ""
     script_block = f"\n{script}" if script else ""
+    # Interactive demo, discovered by convention: assets/{id}/demo/demo.js + demo.css.
+    demo_block = ""
+    if os.path.isfile(os.path.join(ROOT, "assets", app["id"], "demo", "demo.js")):
+        demo_dir = f"assets/{app['id']}/demo"
+        demo_block = f'\n  <section class="tpd" id="tp-demo"></section>\n  <link rel="stylesheet" href="{e(asset_url(demo_dir + "/demo.css"))}">'
+        script_block += f'\n<script src="{e(asset_url(demo_dir + "/demo.js"))}" defer></script>'
     body = f"""<div class="wrap">
   {lang_switch(locale, app_id=app['id'])}
   <section class="hero">
@@ -456,7 +462,7 @@ def app_html(app, locale):
     <div class="hero-actions">
       {cta}{ios_cta}{play_cta}{android_test_link}{live_demo_link}{guide_link}
     </div>{legal_links}
-  </section>
+  </section>{demo_block}
   <div class="screenshots">{shots}</div>{lightbox_block}
   <ul class="features">{features}</ul>
   {qa_html}
